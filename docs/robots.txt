@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jssuthahar.github.io/Tamil_Jathagam/sitemap.xml

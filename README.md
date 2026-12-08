@@ -2,7 +2,9 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-a3122a)](https://buymeacoffee.com/jssuthahar)
 
-A free, open Claude **skill** and **agent** for Tamil astrology (ஜாதகம்). It computes accurate charts with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) instead of guessing, and answers in Tamil.
+**Free Tamil jathagam (ஜாதகம்) generator, Tamil horoscope calculator and thirumana porutham (marriage matching) tool**, packaged as an open Claude **skill** and **agent**. Website: **[jssuthahar.github.io/Tamil_Jathagam](https://jssuthahar.github.io/Tamil_Jathagam/)**
+
+A free, open Claude skill and agent for Tamil astrology (ஜாதகம்). It computes accurate charts with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) instead of guessing, and answers in Tamil.
 
 இலவச தமிழ் ஜாதக skill மற்றும் agent. கிரக நிலைகளை ஊகிக்காமல் Swiss Ephemeris மூலம் லஹிரி அயனாம்சத்தில் துல்லியமாகக் கணக்கிட்டு, தமிழில் பலன் சொல்லும்.
 
@@ -66,6 +68,8 @@ skills/tamil-jathagam/
   assets/report.css      report styling
   examples/              readings.sample.json
 dist/                    tamil-jathagam-skill.zip (for claude.ai upload)
+docs/                    website (GitHub Pages): SEO meta, JSON-LD, sitemap, llms.txt
+llms.txt                 summary for AI answer engines
 LICENSE                  MIT
 ```
 
@@ -76,6 +80,35 @@ Sidereal zodiac with Lahiri (Chitrapaksha) ayanamsa, whole-sign houses from the 
 ## Disclaimer / குறிப்பு
 
 ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. The skill never predicts death, illness or disasters, and does not replace medical, legal or financial advice. Keep birth details private.
+
+## FAQ / அடிக்கடி கேட்கப்படும் கேள்விகள்
+
+**What is a Tamil jathagam? / ஜாதகம் என்றால் என்ன?**
+A Tamil jathagam (ஜாதகம், ஜாதகக் குறிப்பு) is a birth horoscope drawn in the South Indian square chart. It records the lagnam, rasi, nakshatram, planet positions, panchangam at birth and the Vimshottari dasa periods. This tool makes one for free from the date, time and place of birth.
+
+**How do I get my Tamil jathagam for free? / இலவசமாக ஜாதகம் பெறுவது எப்படி?**
+Install the plugin in Claude Code (`/plugin marketplace add jssuthahar/Tamil_Jathagam`) or upload the skill zip to Claude.ai, then type your birth details, for example "என் ஜாதகம்: 14/03/1998, காலை 6:45, மதுரை". You can also run `python jathagam.py` yourself without Claude.
+
+**Which ayanamsa does it use? / எந்த அயனாம்சம்?**
+Lahiri (Chitrapaksha), the Indian government standard used by Thirukanitha Tamil panchangams, on the sidereal zodiac. Positions come from the Swiss Ephemeris.
+
+**How do I find my rasi and nakshatram? / என் ராசி, நட்சத்திரம் எது?**
+Your rasi is the sign the Moon was in at birth, and your nakshatram is the Moon's star and pada. Run the tool with your birth date, time and place; both appear at the top of the report.
+
+**How is thirumana porutham calculated? / திருமணப் பொருத்தம் எப்படி பார்ப்பது?**
+The tool checks all 10 poruthams (தினம், கணம், மகேந்திரம், ஸ்திரீ தீர்க்கம், யோனி, ராசி, ராசி அதிபதி, வசியம், ரஜ்ஜு, வேதை), shows the total out of 10, requires rajju and vedhai to pass, and compares chevvai dosham and papa samyam when both full charts are given.
+
+**Does it check chevvai dosham? / செவ்வாய் தோஷம் உள்ளதா?**
+Yes. It counts Mars from the lagnam, Moon and Venus (houses 2, 4, 7, 8, 12) and lists the classical exceptions that reduce or cancel the dosham, along with rahu-ketu dosham, kala sarpa and punarphoo.
+
+**What is my current dasa and bhukti? / இப்போது என்ன தசை, புக்தி?**
+The report gives the balance of dasa at birth, every mahadasa with its bhuktis and antaras, and highlights the period running today.
+
+**Is it accurate? / துல்லியமானதா?**
+Planet positions are accurate to about an arc-second (Swiss Ephemeris), so the chart is as accurate as the birth time you give. If the lagnam is near a sign boundary the report warns you to check the time.
+
+**Is it free? / இலவசமா?**
+Yes. It is free and open source under the MIT licence. If it helped you, you can [buy me a coffee](https://buymeacoffee.com/jssuthahar).
 
 ## Support / ஆதரவு
 

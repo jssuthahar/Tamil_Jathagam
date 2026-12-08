@@ -130,7 +130,7 @@ def build(c: dict, rd: dict) -> str:
           ([("kelvi", "கேள்விகள்")] if qs else [])
     return f"""<!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
+<title>{e(title)}</title><meta name="robots" content="noindex, nofollow">
 <meta name="claude:search" content="A Tamil horoscope (jathagam) in the style of a printed horoscope booklet: panchangam, South Indian rasi and navamsa charts, planet positions, Vimshottari dasa timeline, doshams, yogas and readings. Turmeric yellow and kumkum red, written in Tamil.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <style>{css}</style></head><body>
