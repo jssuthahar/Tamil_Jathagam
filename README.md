@@ -6,6 +6,8 @@
 
 A free, open Claude skill and agent for Tamil astrology (ஜாதகம்). It computes accurate charts with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) instead of guessing, and answers in Tamil.
 
+**Install it as an app** on your phone (works offline), get **how is today** the moment you open it, and ask the built-in helper chat (no AI, nothing leaves your device) for your month and 12-month plan.
+
 **Try it free in your browser:** [jssuthahar.github.io/Tamil_Jathagam/jathagam/](https://jssuthahar.github.io/Tamil_Jathagam/jathagam/) (no sign-up, nothing leaves your browser). Also free: [marriage matching](https://jssuthahar.github.io/Tamil_Jathagam/porutham/) and [weekly rasi palan](https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/). Tamil and English; the Claude agent answers in any language.
 
 இலவச தமிழ் ஜாதக skill மற்றும் agent. கிரக நிலைகளை ஊகிக்காமல் Swiss Ephemeris மூலம் லஹிரி அயனாம்சத்தில் துல்லியமாகக் கணக்கிட்டு, தமிழில் பலன் சொல்லும்.

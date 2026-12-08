@@ -23,6 +23,7 @@ Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Ta
 - In-browser jathagam calculator (no data leaves the browser): https://jssuthahar.github.io/Tamil_Jathagam/jathagam/
 - Marriage matching (10 porutham) calculator: https://jssuthahar.github.io/Tamil_Jathagam/porutham/
 - Weekly rasi palan for all 12 rasis, computed from real transits, with chandrashtamam days: https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/
+- The home page shows how today looks (panchangam, Rahu kalam, personal tarabalam and chandrabalam, a Thirukkural) and a rule-based helper chat on every page gives today, any month and a 12-month plan from birth details kept only in the browser. The site installs as an offline app.
 - The calculator also answers questions (marriage timing, career, money, education, property, children, abroad, next 12 months), first checks past periods with the user, and exports a PDF. All tools are in Tamil and English (add ?lang=en).
 - Chevvai dosham: https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html
 - 10 thirumana poruthams: https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html

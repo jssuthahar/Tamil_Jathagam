@@ -15,6 +15,10 @@
 <meta property="og:locale" content="ta_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a3122a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="தமிழ் ஜாதகம்">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">
@@ -200,5 +204,6 @@ $("print").addEventListener("click",()=>window.print());
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(lastTxt);$("copied").textContent="நகலெடுக்கப்பட்டது."}catch(e){$("copied").textContent=lastTxt}});
 }
 </script>
+<script src="../assets/chat.js"></script>
 </body>
 </html>

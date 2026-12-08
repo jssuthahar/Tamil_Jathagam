@@ -6,6 +6,9 @@
 - **Monthly plan (மாத பலன்):** `forecast.py month` rates each of the next 12 months from dasa-bhukti and transits from the Moon, with focus areas, what supports, what needs care, sign changes with dates, chandrashtamam windows and good days.
 - **Chart image:** `chart_image.py` draws a shareable rasi + navamsa card (PNG or SVG).
 - **Report:** `report.py` pages now open with an overview, then today, the monthly plan and the past/present/future timeline; `--image` adds the chart card.
+- **Website, "how is today" on open:** the home page shows today's panchangam, Rahu kalam and a Thirukkural with a motivating line; with saved details it shows the person's own day (tarabalam, chandrabalam, chandrashtamam, running period).
+- **Website helper chat (no AI, no server):** on every page; asks for birth details, keeps them only in the browser, and answers today, tomorrow, this month, any month, a 12-month plan, and marriage/career/money/property/children/travel/education timing. Tamil and English. `docs/assets/forecast.js` is a JS port of `forecast.py`, checked against it.
+- **Install as an app:** web app manifest, icons and an offline service worker; install button in the chat and on the home page (iPhone instructions included).
 - Method reference `references/daily-monthly.md` (also in the directory edition); agents handle today and monthly requests and lead with an overview.
 
 ## 1.1.0 (2026-12)
