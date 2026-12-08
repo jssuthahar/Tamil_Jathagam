@@ -225,5 +225,49 @@
     return { saturn: RASI_TA[s], saturnFromMoon: sh, jupiter: RASI_TA[j], jupiterFromMoon: jh, sani, guruBalam: [2, 5, 7, 9, 11].includes(jh) };
   }
 
-  return { compute, sidereal, lagna, RASI_TA, RASI_EN, NAK_TA, PTA, LORD };
+  // Thirumana porutham (10 poruthams); mirrors scripts/porutham.py
+  const VEDHAI = [[0, 17], [1, 16], [2, 15], [3, 14], [5, 21], [6, 20], [7, 19], [8, 18], [9, 26], [10, 25], [11, 24], [12, 23], [4, 22], [4, 13], [13, 22]];
+  const YONI_ENEMY = [["குதிரை", "எருமை"], ["யானை", "சிங்கம்"], ["ஆடு", "குரங்கு"], ["பாம்பு", "கீரி"], ["நாய்", "மான்"], ["பூனை", "எலி"], ["பசு", "புலி"]];
+  const VASIYAM = { 0: [4, 7], 1: [3, 6], 2: [5], 3: [7, 8], 4: [6], 5: [1, 11], 6: [9, 5], 7: [3], 8: [11], 9: [0, 10], 10: [0], 11: [9] };
+  const starSign = (nak, pada) => Math.floor((nak * 4 + pada - 1) / 9);
+  const cnt = (a, b, n) => ((((b - a) % n) + n) % n) + 1;
+  function porutham(gNak, gPada, bNak, bPada) {
+    const gs = starSign(gNak, gPada), bs = starSign(bNak, bPada), c = cnt(gNak, bNak, 27), rows = [];
+    const add = (key, ta, ok, why, level) => rows.push({ key, ta, ok, level: level || (ok ? "உத்தமம்" : "இல்லை"), why });
+    const r = c % 9;
+    add("dinam", "தினப் பொருத்தம்", [2, 4, 6, 8, 0].includes(r), `பெண் நட்சத்திரத்திலிருந்து ஆண் நட்சத்திரம் ${c}வது; 9-ஆல் வகுத்த மீதி ${r}`);
+    const g = GANA[gNak], b = GANA[bNak];
+    let ok, lvl;
+    if (g === b) [ok, lvl] = [true, "உத்தமம்"];
+    else if ((g === "D" && b === "M") || (g === "M" && b === "D")) [ok, lvl] = [true, "மத்திமம்"];
+    else if (b === "R" && g !== "R") [ok, lvl] = [c > 14, c > 14 ? "மத்திமம் (14க்கு மேல்)" : "இல்லை"];
+    else [ok, lvl] = [false, "இல்லை"];
+    add("ganam", "கணப் பொருத்தம்", ok, `பெண் ${GANA_TA[g]}, ஆண் ${GANA_TA[b]}`, lvl);
+    add("mahendram", "மகேந்திரப் பொருத்தம்", [4, 7, 10, 13, 16, 19, 22, 25].includes(c), `எண்ணிக்கை ${c} (4, 7, 10, 13, 16, 19, 22, 25 ஆக இருக்க வேண்டும்)`);
+    add("stree_deergham", "ஸ்திரீ தீர்க்கப் பொருத்தம்", c > 7, `எண்ணிக்கை ${c} (13க்கு மேல் உத்தமம், 7க்கு மேல் மத்திமம்)`, c > 13 ? "உத்தமம்" : c > 7 ? "மத்திமம்" : "இல்லை");
+    const gy = YONI[gNak], by = YONI[bNak], enemy = YONI_ENEMY.some(([x, y]) => (x === gy && y === by) || (x === by && y === gy));
+    add("yoni", "யோனிப் பொருத்தம்", !enemy, `பெண் ${gy}, ஆண் ${by}${enemy ? " (பகை யோனி)" : ""}`, enemy ? "இல்லை" : gy === by ? "உத்தமம்" : "மத்திமம்");
+    const rc = cnt(gs, bs, 12);
+    if (rc === 1) [ok, lvl] = [gNak !== bNak, "மத்திமம்"];
+    else if (rc === 6 || rc === 8) [ok, lvl] = [false, "இல்லை (சஷ்டாஷ்டகம்)"];
+    else if (rc === 2 || rc === 12) [ok, lvl] = [false, "இல்லை (த்விர்த்வாதசம்)"];
+    else [ok, lvl] = [true, rc >= 7 ? "உத்தமம்" : "மத்திமம்"];
+    add("rasi", "ராசிப் பொருத்தம்", ok, `பெண் ${RASI_TA[gs]} முதல் ஆண் ${RASI_TA[bs]} ${rc}வது ராசி`, lvl);
+    const gl = LORD[gs], bl = LORD[bs];
+    if (gl === bl || (FR[gl].includes(bl) && FR[bl].includes(gl))) [ok, lvl] = [true, "உத்தமம்"];
+    else if (EN[gl].includes(bl) && EN[bl].includes(gl)) [ok, lvl] = [false, "இல்லை"];
+    else if (EN[gl].includes(bl) || EN[bl].includes(gl)) [ok, lvl] = [false, "இல்லை (ஒருபக்க பகை)"];
+    else [ok, lvl] = [true, "மத்திமம்"];
+    add("rasi_adhipathi", "ராசி அதிபதிப் பொருத்தம்", ok, `அதிபதிகள் ${PTA[gl]}, ${PTA[bl]}`, lvl);
+    add("vasiyam", "வசியப் பொருத்தம்", VASIYAM[gs].includes(bs) || VASIYAM[bs].includes(gs), `${RASI_TA[gs]}, ${RASI_TA[bs]}`);
+    const same = RAJJU[gNak] === RAJJU[bNak];
+    add("rajju", "ரஜ்ஜுப் பொருத்தம்", !same, `பெண் ${RAJJU_TA[RAJJU[gNak]]}, ஆண் ${RAJJU_TA[RAJJU[bNak]]}${same ? " (ஒரே ரஜ்ஜு)" : ""}`);
+    const ved = VEDHAI.some(([x, y]) => (x === gNak && y === bNak) || (x === bNak && y === gNak));
+    add("vedhai", "வேதைப் பொருத்தம்", !ved, `${NAK_TA[gNak]} - ${NAK_TA[bNak]}${ved ? " வேதை நட்சத்திரங்கள்" : " வேதை இல்லை"}`);
+    const score = rows.filter((x) => x.ok).length, must = rows.filter((x) => x.key === "rajju" || x.key === "vedhai").every((x) => x.ok);
+    const verdict = !must ? "ரஜ்ஜு அல்லது வேதை பொருந்தவில்லை; பொதுவாக பரிந்துரைக்கப்படுவதில்லை" : score >= 8 ? "உத்தமம் (மிக நல்ல பொருத்தம்)" : score >= 6 ? "மத்திமம் (நல்ல பொருத்தம்)" : "அதமம் (குறைவான பொருத்தம்)";
+    return { girl: { nak: gNak, pada: gPada, sign: gs }, boy: { nak: bNak, pada: bPada, sign: bs }, sameStar: gNak === bNak, rows, score, outOf: 10, rajjuVedhaiOk: must, verdict };
+  }
+
+  return { compute, porutham, starSign, sidereal, lagna, RASI_TA, RASI_EN, NAK_TA, NAK_EN, PTA, LORD };
 });

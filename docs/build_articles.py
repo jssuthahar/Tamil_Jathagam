@@ -160,7 +160,7 @@ def page(a):
 <div class="cta"><h3>உங்கள் ஜாதகத்தில் பாருங்கள்</h3><p>பிறந்த தேதி, நேரம், ஊர் கொடுத்து இலவசமாகக் கணிக்கவும். கணக்கீடு உங்கள் browser-லேயே நடக்கும்.</p>
 <p style="margin-top:10px"><a class="btn p" href="../jathagam/">இலவச ஜாதகம் கணிக்க</a></p></div>
 <div class="card" style="margin-top:14px"><h3>விரிவான பலன்</h3><p>கடந்த, நிகழ், எதிர்காலப் பலன்கள், திருமண காலம், பொருத்தம்: Claude-ல் எங்கள் இலவச <a href="https://github.com/jssuthahar/Tamil_Jathagam">Tamil Jathagam skill, agent</a>.</p></div>
-<div class="card" style="margin-top:14px"><h3>மேலும் படிக்க</h3><nav class="links">{others}</nav></div>
+<div class="card" style="margin-top:14px"><h3>மேலும் படிக்க</h3><nav class="links">{others}<a href="../porutham/">திருமணப் பொருத்தம் கணிப்பான்</a><a href="../rasi-palan/">இந்த வார ராசி பலன்</a></nav></div>
 </aside>
 </div></main>
 <footer class="band"><div class="wrap">
@@ -177,8 +177,8 @@ if __name__ == "__main__":
     for a in ARTICLES:
         (OUT / f"{a['slug']}.html").write_text(page(a), encoding="utf-8")
         print("wrote", a["slug"])
-    urls = ["", "jathagam/"] + [f"articles/{a['slug']}.html" for a in ARTICLES]
-    sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{'1.0' if u in ('', 'jathagam/') else '0.8'}</priority></url>\n" for u in urls)
+    urls = ["", "jathagam/", "porutham/", "rasi-palan/"] + [f"articles/{a['slug']}.html" for a in ARTICLES]
+    sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{'1.0' if u in ('', 'jathagam/', 'porutham/', 'rasi-palan/') else '0.8'}</priority></url>\n" for u in urls)
     (Path(__file__).parent / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     print("wrote sitemap.xml")

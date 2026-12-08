@@ -1,6 +1,6 @@
 # Tamil Jathagam (தமிழ் ஜாதகம்)
 
-> Free, open-source Tamil jathagam (horoscope) generator and thirumana porutham (marriage matching) calculator, packaged as a Claude skill and agent. It computes charts with the Swiss Ephemeris using the Lahiri (Chitrapaksha) ayanamsa and explains them in Tamil. MIT licensed.
+> Free, open-source Tamil jathagam (horoscope) generator and thirumana porutham (marriage matching) calculator, packaged as a Claude skill and agent. It computes charts with the Swiss Ephemeris using the Lahiri (Chitrapaksha) ayanamsa and explains them in Tamil, English or the user's own language. MIT licensed.
 
 Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Tamil, rasi kattam or navamsa chart, their rasi and nakshatram, current dasa and bhukti, chevvai dosham, rahu-ketu or kala sarpa dosham, sade sati (ஏழரைச் சனி), Tamil panchangam at birth, or 10-porutham marriage matching.
 
@@ -21,6 +21,9 @@ Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Ta
 
 ## Free web calculator and guides
 - In-browser jathagam calculator (no data leaves the browser): https://jssuthahar.github.io/Tamil_Jathagam/jathagam/
+- Marriage matching (10 porutham) calculator: https://jssuthahar.github.io/Tamil_Jathagam/porutham/
+- Weekly rasi palan for all 12 rasis, computed from real transits, with chandrashtamam days: https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/
+- The calculator also answers questions (marriage timing, career, money, education, property, children, abroad, next 12 months), first checks past periods with the user, and exports a PDF. All tools are in Tamil and English (add ?lang=en).
 - Chevvai dosham: https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html
 - 10 thirumana poruthams: https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html
 - 27 nakshatras: https://jssuthahar.github.io/Tamil_Jathagam/articles/27-nakshatrangal.html
