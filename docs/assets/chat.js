@@ -127,102 +127,186 @@
 
   // ------------------------------------------------------------ renderers
   const PN = (p) => (L() === "en" ? p : window.Jathagam.PTA[p] || p);
-  const tone = (i, month) => `<span class="tjc-tone t${i}">${esc((month ? window.JathagamForecast.TXT[L()].mtone : window.JathagamForecast.TXT[L()].tone)[i])}</span>`;
+  const GLYPH = { Sun: "☉", Moon: "☽", Mars: "♂", Mercury: "☿", Jupiter: "♃", Venus: "♀", Saturn: "♄", Rahu: "☊", Ketu: "☋" };
+  const TONE_IC = ["🌟", "😊", "🙂", "🙏"];
+  const tone = (i, month) => `<span class="tjc-tone t${i}">${TONE_IC[i]} ${esc((month ? window.JathagamForecast.TXT[L()].mtone : window.JathagamForecast.TXT[L()].tone)[i])}</span>`;
   const dmy = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${window.JathagamForecast.TXT[L()].monSh[m - 1]} ${y}`; };
+  const dm = (iso) => { const [, m, d] = iso.split("-").map(Number); return `${d} ${window.JathagamForecast.TXT[L()].monSh[m - 1]}`; };
+  const meter = (pct, cls) => `<div class="tjc-meter ${cls}" role="img" aria-label="${Math.round(pct)}%"><i style="width:${Math.max(6, Math.min(100, pct)).toFixed(0)}%"></i></div>`;
+  const W = { ta: { score: "மதிப்பெண்", timing: "இன்றைய நேரங்கள்", avoid: "தவிர்க்க", good: "நல்லது", calendar: "மாத நாள்காட்டி", legendG: "நல்ல நாள்", legendA: "சந்திராஷ்டமம்", legendT: "இன்று", wk: ["ஞா", "தி", "செ", "பு", "வி", "வெ", "ச"], forYou: "உங்களுக்கு", planets: "கிரக நகர்வுகள்", tap: "விவரத்துக்கு மாதத்தைத் தொடுங்கள்" },
+    en: { score: "Score", timing: "Today's timings", avoid: "Avoid", good: "Good", calendar: "Month at a glance", legendG: "Good day", legendA: "Chandrashtamam", legendT: "Today", wk: ["S", "M", "T", "W", "T", "F", "S"], forYou: "For you", planets: "Planet moves", tap: "Tap a month for details" } };
+  const w = () => W[L()];
 
   function dayHTML(d, name, place, head) {
-    const F = window.JathagamForecast, X = F.TXT[L()], x = t(), J = window.Jathagam;
+    const F = window.JathagamForecast, X = F.TXT[L()], x = t(), J = window.Jathagam, ww = w();
     const nakName = L() === "en" ? J.NAK_EN[d.nak] : J.NAK_TA[d.nak];
     const tithiName = L() === "en" ? tithiEn(d.tithi) : `${d.pan.paksha} ${d.pan.tithi}`;
     const upto = (u) => (L() === "en" ? `until ${F.untilTxt(u, "en")}` : `${F.untilTxt(u, "ta")} வரை`);
     const per = d.periods, mo = F.motivation({ y: +d.date.slice(0, 4), m: +d.date.slice(5, 7), d: +d.date.slice(8) }, d.tone, L());
-    const row = (k, v) => `<div class="tjc-kv"><span>${esc(k)}</span><b>${v}</b></div>`;
-    let h = `<div class="tjc-card"><div class="tjc-h">${esc(head)} <small>${esc(X.week[d.weekday])}, ${esc(dmy(d.date))}</small></div>`;
-    if (d.tone != null && d.tara != null) {
-      h += `<p>${tone(d.tone)}</p>`;
-      h += `<p><b>${esc(x.tara)}: ${esc(X.tara[d.tara])}</b> – ${esc(X.taraTxt[d.tara])}${d.taraNext ? ` <small>(${esc(x.from(F.untilTxt(d.taraNext.from, L()), X.tara[d.taraNext.tara]))})</small>` : ""}</p>`;
-      h += `<p><b>${esc(x.chandra(d.chandra))}</b> – ${esc(X.chandra[d.chandra])}</p>`;
-      if (d.ashtama.length) h += `<p class="tjc-warn"><b>${esc(x.ashtama)}:</b> ${esc(d.ashtama.map((a) => F.span(a[0], a[1], L())).join("; "))}</p>`;
+    const personal = d.tone != null && d.tara != null;
+    let h = `<div class="tjc-card tjc-day">`;
+    h += `<div class="tjc-hero t${personal ? d.tone : 2}"><div class="tjc-date"><b>${+d.date.slice(8)}</b><span>${esc(X.monSh[+d.date.slice(5, 7) - 1])}</span></div>`
+      + `<div class="tjc-hh"><div class="tjc-h">${esc(head)}</div><small>${esc(X.week[d.weekday])} • ${esc(d.pan.month)} ${d.pan.date} • 📍 ${esc(place)}</small>`
+      + (personal ? `<div>${tone(d.tone)}</div>${meter(((d.score + 3) / 5) * 100, "t" + d.tone)}` : "") + `</div></div>`;
+    if (personal) {
+      h += `<div class="tjc-grid2">`
+        + `<div class="tjc-tile ${d.taraGood ? "ok" : "warn"}"><span class="tjc-ic">⭐</span><b>${esc(X.tara[d.tara])}</b><p>${esc(X.taraTxt[d.tara])}</p>${d.taraNext ? `<small>${esc(x.from(F.untilTxt(d.taraNext.from, L()), X.tara[d.taraNext.tara]))}</small>` : ""}</div>`
+        + `<div class="tjc-tile ${d.chandraGood ? "ok" : d.chandra === 8 ? "bad" : "warn"}"><span class="tjc-ic">🌙</span><b>${esc(x.chandra(d.chandra))}</b><p>${esc(X.chandra[d.chandra])}</p></div></div>`;
+      if (d.ashtama.length) h += `<p class="tjc-alert">🌑 <b>${esc(x.ashtama)}:</b> ${esc(d.ashtama.map((a) => F.span(a[0], a[1], L())).join("; "))}</p>`;
     }
-    h += row(x.tithi, `${esc(tithiName)}${d.tithiUntil ? ` <small>(${esc(upto(d.tithiUntil))})</small>` : ""}`);
-    h += row(x.star, `${esc(nakName)}${d.nakUntil ? ` <small>(${esc(upto(d.nakUntil))})</small>` : ""}`);
-    h += row(`${x.rise} / ${x.set}`, `${d.sunrise} / ${d.sunset}`);
-    h += row(x.rahu, d.rahu) + row(x.yama, d.yama) + row(x.kuli, d.kuli);
-    h += row(x.abhijit, d.abhijit || `<small>${esc(x.noAbhijit)}</small>`);
-    if (per && per.dasa) h += row(x.period, esc(x.dasa(PN(per.dasa), PN(per.bhukti), per.antara && PN(per.antara))));
-    h += row(x.colour, esc(X.colour[d.dayLord]));
+    h += `<div class="tjc-sec">⏰ ${esc(ww.timing)}</div><div class="tjc-times">`
+      + `<div class="bad"><small>${esc(x.rahu)}</small><b>${d.rahu}</b></div><div class="bad"><small>${esc(x.yama)}</small><b>${d.yama}</b></div>`
+      + `<div class="warn"><small>${esc(x.kuli)}</small><b>${d.kuli}</b></div><div class="ok"><small>${esc(x.abhijit)}</small><b>${d.abhijit || "—"}</b></div></div>`;
+    h += `<div class="tjc-pills"><span>📿 ${esc(x.tithi)}: <b>${esc(tithiName)}</b>${d.tithiUntil ? ` <small>${esc(upto(d.tithiUntil))}</small>` : ""}</span>`
+      + `<span>✨ ${esc(x.star)}: <b>${esc(nakName)}</b>${d.nakUntil ? ` <small>${esc(upto(d.nakUntil))}</small>` : ""}</span>`
+      + `<span>🌅 ${d.sunrise} · 🌇 ${d.sunset}</span><span>🎨 ${esc(x.colour)}: <b>${esc(X.colour[d.dayLord])}</b></span>`
+      + (per && per.dasa ? `<span>🪐 ${esc(x.dasa(PN(per.dasa), PN(per.bhukti), per.antara && PN(per.antara)))}</span>` : "") + `</div>`;
     h += `<blockquote class="tjc-kural"><span>${esc(mo.kural).replace("\n", "<br>")}</span><small>— ${esc(x.kural(mo.no))}</small><p>${esc(mo.meaning)}</p></blockquote>`;
-    h += `<p class="tjc-tip">✨ ${esc(mo.tip)}</p><p class="tjc-small">${esc(x.at(place))}</p></div>`;
+    h += `<p class="tjc-tip">✨ ${esc(mo.tip)}</p></div>`;
     return h;
   }
+
+  function calendar(m) {
+    const ww = w(), first = new Date(Date.UTC(m.y, m.m - 1, 1)).getUTCDay(), days = new Date(Date.UTC(m.y, m.m, 0)).getUTCDate();
+    const np = nowPlace(), td = localDay(np.tz);
+    const ash = new Set();
+    for (const [a, b] of m.ashtama) for (let dd = 1; dd <= days; dd++) {
+      const s = Date.UTC(m.y, m.m - 1, dd), e = s + 864e5, ov = Math.min(e, b.getTime()) - Math.max(s, a.getTime());
+      if (ov > 3 * 36e5) ash.add(dd);
+    }
+    let h = `<div class="tjc-sec">📅 ${esc(ww.calendar)}</div><div class="tjc-cal">` + ww.wk.map((x) => `<b>${esc(x)}</b>`).join("");
+    for (let i = 0; i < first; i++) h += "<span></span>";
+    for (let dd = 1; dd <= days; dd++) {
+      const c = [ash.has(dd) ? "a" : m.good.includes(dd) ? "g" : "", td.y === m.y && td.m === m.m && td.d === dd ? "now" : ""].join(" ");
+      h += `<span class="${c}">${dd}</span>`;
+    }
+    return h + `</div><div class="tjc-legend"><span class="g">${esc(ww.legendG)}</span><span class="a">${esc(ww.legendA)}</span><span class="now">${esc(ww.legendT)}</span></div>`;
+  }
   function monthHTML(m) {
-    const F = window.JathagamForecast, X = F.TXT[L()], x = t(), p = m.periods;
-    const li = (k, v) => (v ? `<p><b>${esc(k)}:</b> ${v}</p>` : "");
-    let h = `<div class="tjc-card"><div class="tjc-h">${esc(x.monthH(`${X.mon[m.m - 1]} ${m.y}`))} ${tone(m.tone, true)}</div>`;
-    if (p.dasa) h += `<p class="tjc-small">${esc(x.dasa(PN(p.dasa), PN(p.bhukti), p.antara && PN(p.antara)))}</p>`;
-    h += li(x.focus, esc(m.focus.map((k) => X.area[k]).join("; ")));
-    h += li(x.support, esc(m.support.map(([k, n]) => X.support[k](n)).join("; ")));
-    h += li(x.care, esc(m.care.map((k) => X.care[k]).join("; ")));
-    h += li(x.chances, esc(m.events.map((k) => X.ev[k]).join(", ")));
-    h += li(x.ashtama, esc(m.ashtama.map((a) => F.span(a[0], a[1], L())).join("; ") || x.none));
-    h += li(x.good, esc(m.good.join(", ") || "-"));
-    if (m.moves.length) h += li(x.moves, esc(m.moves.map((v) => x.moveTxt(PN(v.planet), X.rasi[v.sign], dmy(v.date))).join("; ")));
+    const F = window.JathagamForecast, X = F.TXT[L()], x = t(), p = m.periods, ww = w();
+    let h = `<div class="tjc-card tjc-month"><div class="tjc-hero t${m.tone}"><div class="tjc-date mo"><b>${esc(X.monSh[m.m - 1])}</b><span>${m.y}</span></div>`
+      + `<div class="tjc-hh"><div class="tjc-h">${esc(x.monthH(`${X.mon[m.m - 1]} ${m.y}`))}</div>`
+      + (p.dasa ? `<small>🪐 ${esc(x.dasa(PN(p.dasa), PN(p.bhukti), p.antara && PN(p.antara)))}</small>` : "")
+      + `<div>${tone(m.tone, true)}</div>${meter(((m.score + 3) / 6.5) * 100, "t" + m.tone)}</div></div>`;
+    if (m.focus.length) h += `<div class="tjc-tags">🎯 ${m.focus.map((k) => `<span>${esc(X.area[k])}</span>`).join("")}</div>`;
+    if (m.events.length) h += `<div class="tjc-tags ev">🌱 ${m.events.map((k) => `<span>${esc(X.ev[k])}</span>`).join("")}</div>`;
+    h += `<div class="tjc-grid2">`;
+    h += `<div class="tjc-tile ok"><span class="tjc-ic">👍</span><b>${esc(x.support)}</b>${m.support.length ? `<ul>${m.support.map(([k, n]) => `<li>${esc(X.support[k](n))}</li>`).join("")}</ul>` : `<p>—</p>`}</div>`;
+    h += `<div class="tjc-tile warn"><span class="tjc-ic">⚠️</span><b>${esc(x.care)}</b>${m.care.length ? `<ul>${m.care.map((k) => `<li>${esc(X.care[k])}</li>`).join("")}</ul>` : `<p>—</p>`}</div></div>`;
+    h += calendar(m);
+    if (m.ashtama.length) h += `<p class="tjc-alert">🌑 <b>${esc(x.ashtama)}:</b> ${esc(m.ashtama.map((a) => F.span(a[0], a[1], L())).join("; "))}</p>`;
+    if (m.moves.length) h += `<div class="tjc-sec">🔄 ${esc(ww.planets)}</div><ol class="tjc-tl">${m.moves.map((v) => `<li><time>${esc(dm(v.date))}</time><span class="gl">${GLYPH[v.planet]}</span> ${esc(PN(v.planet))} → <b>${esc(X.rasi[v.sign])}</b> <small>(${v.house})</small></li>`).join("")}</ol>`;
     return h + "</div>";
   }
   function yearHTML(plan) {
     const X = window.JathagamForecast.TXT[L()], x = t();
-    const rows = plan.map((m, i) => `<tr><td><button type="button" class="tjc-link" data-month="${i}">${esc(X.monSh[m.m - 1])} ${m.y}</button></td><td>${tone(m.tone, true)}</td><td>${esc(m.focus.map((k) => X.area[k]).slice(0, 2).join("; ") || "-")}</td></tr>`).join("");
-    return `<div class="tjc-card"><div class="tjc-h">${esc(x.yearH)}</div><table class="tjc-t"><tbody>${rows}</tbody></table><p class="tjc-small">${esc(x.more)}</p></div>`;
+    const bars = plan.map((m, i) => {
+      const pct = Math.max(8, Math.min(100, ((m.score + 3) / 6.5) * 100));
+      return `<button type="button" class="tjc-yr t${m.tone}" data-month="${i}"><span class="mn">${esc(X.monSh[m.m - 1])}<small>${String(m.y).slice(2)}</small></span><span class="bar"><i style="width:${pct.toFixed(0)}%"></i></span><span class="lb">${TONE_IC[m.tone]} ${esc(X.mtone[m.tone])}</span></button>`;
+    }).join("");
+    return `<div class="tjc-card"><div class="tjc-h">📆 ${esc(x.yearH)}</div><div class="tjc-year">${bars}</div><p class="tjc-small">👆 ${esc(w().tap)}</p></div>`;
   }
   function overviewHTML(r) {
-    const c = r.dasa.cur, x = t();
-    return `<div class="tjc-card"><p>${x.ov(r, c.dasa ? esc(x.ovNow(PN(c.dasa.lord), PN(c.bhukti.lord), dmy(c.bhukti.end))) : "")}</p></div>`;
+    const c = r.dasa.cur, x = t(), en = L() === "en";
+    const tile = (ic, k, v) => `<div class="tjc-ov"><span>${ic}</span><small>${esc(k)}</small><b>${esc(v)}</b></div>`;
+    let h = `<div class="tjc-card"><div class="tjc-ovs">${tile("⬆️", en ? "Lagna" : "லக்னம்", en ? EN_R[r.lagna.sign] : r.lagna.ta)}${tile("🌙", en ? "Rasi" : "ராசி", en ? EN_R[r.rasi.sign] : r.rasi.ta)}${tile("⭐", en ? "Star" : "நட்சத்திரம்", `${en ? r.nakshatra.en : r.nakshatra.ta} ${r.nakshatra.pada}`)}</div>`;
+    if (c.dasa) h += `<p class="tjc-small">🪐 ${esc(x.ovNow(PN(c.dasa.lord), PN(c.bhukti.lord), dmy(c.bhukti.end)).trim())}</p>`;
+    return h + "</div>";
   }
   function eventsHTML(r, key) {
-    const X = window.JathagamForecast.TXT[L()], x = t();
+    const x = t();
     const tl = window.JathagamPredict.build(r, new Date(), 0, 12).filter((p) => p.when !== "past");
     const hits = tl.filter((p) => (key === "finance" ? p.areas.finance > 1.5 && p.tone <= 1 : p.events.includes(key))).slice(0, 3);
     if (!hits.length) return `<p>${esc(x.evNone)}</p>`;
-    return `<div class="tjc-card"><div class="tjc-h">${esc(x.ev[key])}</div><ul>${hits.map((p) => `<li><b>${esc(dmy(p.start))} – ${esc(dmy(p.end))}</b>: ${esc(x.dasa(PN(p.D), PN(p.B)))} ${tone(p.tone, true)}</li>`).join("")}</ul><p class="tjc-small">${esc(x.hint)}</p></div>`;
+    return `<div class="tjc-card"><div class="tjc-h">🌱 ${esc(x.ev[key])}</div><ol class="tjc-tl">${hits.map((p) => `<li><time>${esc(dmy(p.start))}<br>– ${esc(dmy(p.end))}</time><span>${esc(x.dasa(PN(p.D), PN(p.B)))}<br>${tone(p.tone, true)}</span></li>`).join("")}</ol><p class="tjc-small">${esc(x.hint)}</p></div>`;
   }
 
   // ------------------------------------------------------------ chat UI
   let ui = null, step = null, draft = {}, lastPlan = null, uid = 0;
   const CSS = `
-.tjc-fab{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:28px;border:2px solid #7a0d1f;background:#a3122a;color:#fff;font-weight:700;font-size:16px;line-height:1;font-family:inherit;box-shadow:0 6px 18px rgba(60,0,10,.35);cursor:pointer}
-.tjc-fab:focus-visible,.tjc button:focus-visible,.tjc input:focus-visible,.tjc select:focus-visible{outline:3px solid #f4b400;outline-offset:2px}
-.tjc{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(420px,calc(100vw - 24px));height:min(680px,calc(100vh - 32px));display:none;flex-direction:column;background:#fffdf5;color:#1d1013;border:2px solid #a3122a;border-radius:14px;box-shadow:0 12px 40px rgba(60,0,10,.35);overflow:hidden;font-size:15px;line-height:1.5}
+.tjc-fab{position:fixed;right:16px;bottom:16px;z-index:9998;display:flex;align-items:center;gap:8px;min-height:54px;padding:0 20px 0 14px;border-radius:28px;border:2px solid #ffd76a;background:linear-gradient(135deg,#c0183a,#7a0d1f);color:#fff;font-weight:700;font-size:16px;font-family:inherit;box-shadow:0 8px 22px rgba(90,0,20,.4);cursor:pointer}
+.tjc-fab .av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f4b400;font-size:19px}
+@media(prefers-reduced-motion:no-preference){.tjc-fab .av{animation:tjcGlow 2.4s ease-in-out infinite}@keyframes tjcGlow{50%{box-shadow:0 0 0 7px rgba(244,180,0,.25)}}}
+.tjc-fab:focus-visible,.tjc button:focus-visible,.tjc input:focus-visible,.tjc select:focus-visible,#tj-today button:focus-visible{outline:3px solid #f4b400;outline-offset:2px}
+.tjc{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(430px,calc(100vw - 24px));height:min(720px,calc(100vh - 32px));display:none;flex-direction:column;background:#fffdf5;color:#1d1013;border-radius:20px;box-shadow:0 20px 60px rgba(60,0,10,.4),0 0 0 2px #a3122a;overflow:hidden;font-size:15px;line-height:1.5}
 .tjc.on{display:flex}
-.tjc-top{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#a3122a;color:#fff}
-.tjc-top b{flex:1;font-size:17px}
-.tjc-top button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffd76a;background:transparent;color:#fff;font:inherit;cursor:pointer}
-.tjc-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;background:#fff8dc}
-.tjc-m{max-width:92%;padding:8px 12px;border-radius:12px;word-wrap:break-word}
-.tjc-m.bot{align-self:flex-start;background:#fff;border:1px solid #ecd9b0}
-.tjc-m.me{align-self:flex-end;background:#a3122a;color:#fff}
+@media(prefers-reduced-motion:no-preference){.tjc.on{animation:tjcUp .22s ease-out}@keyframes tjcUp{from{opacity:0;transform:translateY(16px) scale(.98)}}}
+.tjc-top{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#a3122a,#6e0b1c);color:#fff}
+.tjc-top .av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f4b400;font-size:22px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.tjc-top .nm{flex:1;min-width:0}.tjc-top .nm b{display:block;font-size:17px}.tjc-top .nm small{display:block;font-size:12px;color:#ffe3a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tjc-top button{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid rgba(255,215,106,.8);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:14px;cursor:pointer}
+.tjc-log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:12px;background:#fff8dc radial-gradient(circle at 20px 20px,rgba(163,18,42,.05) 2px,transparent 3px) 0 0/28px 28px}
+.tjc-m{max-width:94%;padding:9px 13px;border-radius:16px;word-wrap:break-word}
+@media(prefers-reduced-motion:no-preference){.tjc-m{animation:tjcIn .25s ease-out}@keyframes tjcIn{from{opacity:0;transform:translateY(6px)}}}
+.tjc-m.bot{align-self:flex-start;background:#fff;border:1px solid #f0e0b8;border-top-left-radius:4px;box-shadow:0 2px 6px rgba(120,60,0,.06)}
+.tjc-m.bot:has(.tjc-card){width:94%}
+.tjc-m.me{align-self:flex-end;background:linear-gradient(135deg,#b8163a,#8a0f24);color:#fff;border-top-right-radius:4px}
 .tjc-m p{margin:4px 0}
-.tjc-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-top:1px solid #ecd9b0;background:#fffdf5;scrollbar-width:thin}
-.tjc-chips button,.tjc-w button{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #a3122a;background:#fff8dc;color:#a3122a;font-weight:600;font-size:14px;line-height:1;font-family:inherit;cursor:pointer;white-space:nowrap}
-.tjc-in{display:flex;gap:6px;padding:8px 10px 10px;background:#fffdf5}
-.tjc-in input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1.5px solid #c9a96a;border-radius:22px;font:inherit;background:#fff}
-.tjc-in button{min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#a3122a;color:#fff;font-weight:700;font-size:15px;line-height:1;font-family:inherit;cursor:pointer}
-.tjc-w{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tjc-w input,.tjc-w select{min-height:40px;padding:0 8px;border:1.5px solid #c9a96a;border-radius:8px;font:inherit;background:#fff;max-width:100%}
+.tjc-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;background:#fff;border:1px solid #f0e0b8;border-radius:16px;border-top-left-radius:4px}
+.tjc-typing i{width:7px;height:7px;border-radius:50%;background:#c9a96a;animation:tjcDot 1s infinite}.tjc-typing i:nth-child(2){animation-delay:.15s}.tjc-typing i:nth-child(3){animation-delay:.3s}
+@keyframes tjcDot{50%{transform:translateY(-4px);background:#a3122a}}
+.tjc-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-top:1px solid #f0e0b8;background:#fffdf5;scrollbar-width:thin}
+.tjc-chips button,.tjc-w button{flex:none;min-height:38px;padding:0 14px;border-radius:19px;border:1.5px solid #e4c98a;background:#fff;color:#7a0d1f;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;white-space:nowrap;box-shadow:0 1px 0 #f0e0b8}
+.tjc-chips button:hover,.tjc-w button:hover{background:#fff4cc;border-color:#a3122a}
+.tjc-in{display:flex;gap:6px;padding:8px 10px 12px;background:#fffdf5}
+.tjc-in input{flex:1;min-width:0;min-height:46px;padding:0 16px;border:1.5px solid #e4c98a;border-radius:23px;font:inherit;background:#fff}
+.tjc-in button{min-width:46px;min-height:46px;padding:0 16px;border-radius:23px;border:0;background:linear-gradient(135deg,#c0183a,#7a0d1f);color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.tjc-w{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tjc-w input,.tjc-w select{min-height:40px;padding:0 8px;border:1.5px solid #e4c98a;border-radius:10px;font:inherit;background:#fff;max-width:100%}
 .tjc-card{display:block}
-.tjc-h{font-weight:800;color:#a3122a;font-size:16px;margin-bottom:4px}
-.tjc-h small{color:#6b5a5d;font-weight:600;font-size:13px}
-.tjc-kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #ecd9b0;padding:3px 0;font-size:14px}
-.tjc-kv span{color:#6b5a5d}.tjc-kv b{text-align:right;font-weight:600}
-.tjc-tone{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:10px;border:1px solid currentColor}
-.t0{color:#137333}.t1{color:#2e7d32}.t2{color:#9a6a00}.t3{color:#a3122a}
-.tjc-warn{background:#fdecee;border-radius:6px;padding:4px 8px}
-.tjc-kural{margin:10px 0 4px;padding:8px 12px;border-left:4px solid #f4b400;background:#fff4cc;border-radius:4px}
-.tjc-kural span{display:block;font-weight:600;color:#7a0d1f}.tjc-kural small{color:#6b5a5d}.tjc-kural p{margin:4px 0 0}
-.tjc-tip{font-weight:600}.tjc-small{font-size:13px;color:#6b5a5d}
-.tjc-t{width:100%;border-collapse:collapse;font-size:14px}.tjc-t td{padding:4px 4px;border-bottom:1px dashed #ecd9b0;vertical-align:top}
-.tjc-link{border:0;background:none;color:#a3122a;font-weight:700;font-size:14px;line-height:1.3;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
+.tjc-h{font-weight:800;color:#7a0d1f;font-size:16px;line-height:1.3}
+.tjc-hero{display:flex;gap:12px;align-items:center;margin:-9px -13px 10px;padding:12px 13px;border-radius:16px 16px 0 0;border-top-left-radius:4px;background:linear-gradient(135deg,#fff4cc,#ffe8a3)}
+.tjc-hero.t0{background:linear-gradient(135deg,#e6f6ea,#c9ecd2)}.tjc-hero.t1{background:linear-gradient(135deg,#eef8e6,#d7efc4)}.tjc-hero.t3{background:linear-gradient(135deg,#fdecee,#f8d3d8)}
+.tjc-date{flex:none;display:grid;place-items:center;width:58px;height:62px;border-radius:12px;background:#fff;box-shadow:0 2px 0 #a3122a,0 0 0 1.5px #a3122a;line-height:1.05;text-align:center}
+.tjc-date b{font:800 22px/1 Catamaran,sans-serif;color:#a3122a}.tjc-date.mo b{font-size:15px;line-height:1.2;padding:0 2px}.tjc-date span{font-size:12px;color:#6b5a5d}
+.tjc-hh{flex:1;min-width:0;display:grid;gap:3px}.tjc-hh small{color:#5b4a4d;font-size:12.5px}
+.tjc-tone{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:12px;background:#fff;border:1px solid currentColor}
+.t0 .tjc-tone,.tjc-tone.t0{color:#137333}.tjc-tone.t1{color:#2e7d32}.tjc-tone.t2{color:#9a6a00}.tjc-tone.t3{color:#a3122a}
+.tjc-meter{height:7px;border-radius:4px;background:rgba(0,0,0,.08);overflow:hidden}.tjc-meter i{display:block;height:100%;border-radius:4px;background:#d9a400}
+.tjc-meter.t0 i{background:linear-gradient(90deg,#7cc48d,#137333)}.tjc-meter.t1 i{background:linear-gradient(90deg,#a7d78a,#2e7d32)}.tjc-meter.t2 i{background:linear-gradient(90deg,#f4d27a,#c98a00)}.tjc-meter.t3 i{background:linear-gradient(90deg,#f2a3ad,#a3122a)}
+.tjc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.tjc-tile{position:relative;padding:8px 10px 8px 10px;border-radius:12px;background:#fffaf0;border:1px solid #f0e0b8;font-size:13.5px}
+.tjc-tile b{display:block;font-size:13.5px;line-height:1.3;padding-right:20px}.tjc-tile p{margin:3px 0 0}.tjc-tile small{color:#6b5a5d}
+.tjc-tile ul{margin:4px 0 0;padding-left:16px}.tjc-tile li{margin:2px 0}
+.tjc-tile .tjc-ic{position:absolute;right:8px;top:6px;font-size:15px}
+.tjc-tile.ok{background:#f1faf3;border-color:#bfe3c8}.tjc-tile.warn{background:#fff8e6;border-color:#f1d999}.tjc-tile.bad{background:#fdecee;border-color:#f2b8c0}
+.tjc-alert{background:#fdecee;border:1px solid #f2b8c0;border-radius:10px;padding:6px 10px;font-size:13.5px}
+.tjc-sec{margin:12px 0 6px;font-weight:800;font-size:13px;letter-spacing:.02em;color:#7a0d1f;text-transform:uppercase}
+.tjc-times{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tjc-times div{padding:6px 4px;border-radius:10px;text-align:center;background:#fffaf0;border:1px solid #f0e0b8}
+.tjc-times small{display:block;font-size:11.5px;color:#6b5a5d;line-height:1.2;min-height:2.4em}.tjc-times b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
+.tjc-times .bad{background:#fdecee;border-color:#f2b8c0}.tjc-times .warn{background:#fff8e6;border-color:#f1d999}.tjc-times .ok{background:#f1faf3;border-color:#bfe3c8}
+.tjc-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tjc-pills span{padding:4px 10px;border-radius:14px;background:#fff4cc;font-size:13px}.tjc-pills small{color:#6b5a5d}
+.tjc-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.tjc-tags span{padding:2px 10px;border-radius:12px;background:#fff4cc;border:1px solid #f1d999;font-size:13px;font-weight:600}
+.tjc-tags.ev span{background:#e9f5ff;border-color:#b9d8f2;color:#0b4f8a}
+.tjc-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12.5px}
+.tjc-cal b{font-size:11px;color:#6b5a5d}.tjc-cal span{display:grid;place-items:center;aspect-ratio:1/1;border-radius:8px;background:#fffaf0;font-variant-numeric:tabular-nums}
+.tjc-cal span:empty{background:none}.tjc-cal .g{background:#c9ecd2;color:#0d5a26;font-weight:700}.tjc-cal .a{background:#f8d3d8;color:#8a0f24;font-weight:700}
+.tjc-cal .now{box-shadow:0 0 0 2px #a3122a}
+.tjc-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:#5b4a4d}.tjc-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tjc-legend .g::before{background:#c9ecd2}.tjc-legend .a::before{background:#f8d3d8}.tjc-legend .now::before{box-shadow:inset 0 0 0 2px #a3122a}
+.tjc-tl{list-style:none;margin:4px 0 0;padding:0 0 0 12px;border-left:2px dashed #e4c98a}
+.tjc-tl li{position:relative;display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:13.5px}
+.tjc-tl li::before{content:"";position:absolute;left:-18px;top:10px;width:10px;height:10px;border-radius:50%;background:#f4b400;border:2px solid #fff;box-shadow:0 0 0 1px #c9a96a}
+.tjc-tl time{flex:none;min-width:52px;font-weight:700;color:#7a0d1f;font-size:12.5px}.tjc-tl .gl{font-size:15px;color:#a3122a}.tjc-tl small{color:#6b5a5d}
+.tjc-year{display:grid;gap:5px;margin-top:6px}
+.tjc-yr{display:grid;grid-template-columns:70px 1fr 9.8em;gap:8px;align-items:center;width:100%;min-height:36px;padding:4px 8px;border-radius:10px;border:1px solid #f0e0b8;background:#fffaf0;font:inherit;font-size:13px;color:inherit;text-align:left;cursor:pointer}
+.tjc-yr:hover{border-color:#a3122a;background:#fff4cc}
+.tjc-yr .mn{font-weight:700;color:#7a0d1f;white-space:nowrap}.tjc-yr .mn small{font-weight:400;color:#6b5a5d;margin-left:2px}
+.tjc-yr .bar{height:9px;border-radius:5px;background:rgba(0,0,0,.07);overflow:hidden}.tjc-yr .bar i{display:block;height:100%;border-radius:5px}
+.tjc-yr.t0 .bar i{background:#137333}.tjc-yr.t1 .bar i{background:#5aa864}.tjc-yr.t2 .bar i{background:#e0a800}.tjc-yr.t3 .bar i{background:#c0183a}
+.tjc-yr .lb{font-size:12px;color:#5b4a4d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tjc-ovs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tjc-ov{display:grid;justify-items:center;padding:8px 4px;border-radius:12px;background:linear-gradient(180deg,#fff4cc,#fffaf0);border:1px solid #f1d999;text-align:center}
+.tjc-ov span{font-size:18px}.tjc-ov small{font-size:11.5px;color:#6b5a5d}.tjc-ov b{font-size:14px;color:#7a0d1f;line-height:1.25}
+.tjc-kural{margin:12px 0 4px;padding:10px 12px 10px 14px;border-left:4px solid #f4b400;background:linear-gradient(135deg,#fff4cc,#fffaf0);border-radius:0 12px 12px 0}
+.tjc-kural span{display:block;font-weight:700;color:#7a0d1f;line-height:1.55}.tjc-kural small{color:#6b5a5d}.tjc-kural p{margin:4px 0 0;font-size:14px}
+.tjc-tip{font-weight:600;margin-top:8px!important}.tjc-small{font-size:13px;color:#6b5a5d}
+.tjc-link{border:0;background:none;color:#a3122a;font-weight:700;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
 .tjc ul{margin:4px 0;padding-left:20px}
-@media(max-width:560px){.tjc{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;border:0}.tjc-fab{right:12px;bottom:12px}}
+#tj-today .tjc-hero{margin:-16px -18px 12px;border-radius:10px 10px 0 0}
+@media(max-width:560px){.tjc{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;box-shadow:none}.tjc-fab{right:12px;bottom:12px}.tjc-times{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.tjc-grid2{grid-template-columns:1fr}}
 @media print{.tjc,.tjc-fab{display:none!important}}
 `;
   function build() {
@@ -232,7 +316,7 @@
     fab.type = "button"; fab.className = "tjc-fab"; fab.setAttribute("aria-haspopup", "dialog");
     const box = document.createElement("div");
     box.className = "tjc"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "false");
-    box.innerHTML = `<div class="tjc-top"><b></b><button type="button" class="tjc-lang"></button><button type="button" class="tjc-x"></button></div>
+    box.innerHTML = `<div class="tjc-top"><span class="av" aria-hidden="true">🪔</span><div class="nm"><b></b><small></small></div><button type="button" class="tjc-lang"></button><button type="button" class="tjc-x"></button></div>
 <div class="tjc-log" aria-live="polite"></div><div class="tjc-chips"></div>
 <form class="tjc-in"><input type="text" autocomplete="off" enterkeyhint="send"><button type="submit"></button></form>`;
     document.body.appendChild(fab); document.body.appendChild(box);
@@ -251,9 +335,10 @@
   function labels() {
     if (!ui) return;
     const x = t();
-    ui.fab.innerHTML = `<span aria-hidden="true">💬</span> ${esc(x.open)}`;
+    ui.fab.innerHTML = `<span class="av" aria-hidden="true">🪔</span> ${esc(x.open)}`;
     ui.box.setAttribute("aria-label", x.title);
-    ui.box.querySelector(".tjc-top b").textContent = "🪔 " + x.title;
+    ui.box.querySelector(".tjc-top .nm b").textContent = x.title;
+    ui.box.querySelector(".tjc-top .nm small").textContent = L() === "en" ? "No AI • runs on your device • free" : "AI இல்லை • உங்கள் கைபேசியிலேயே • இலவசம்";
     ui.box.querySelector(".tjc-lang").textContent = L() === "en" ? "தமிழ்" : "English";
     ui.box.querySelector(".tjc-x").textContent = x.close;
     ui.input.placeholder = x.ph; ui.form.querySelector("button").textContent = x.send;

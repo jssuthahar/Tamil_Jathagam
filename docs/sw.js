@@ -1,6 +1,6 @@
 /* Offline support for the Tamil Jathagam app. Pages: network first, then cache.
  * Scripts, styles and images: cache first, refreshed in the background. MIT License. */
-const VERSION = "tj-v1.2.0";
+const VERSION = "tj-v1.2.1";
 const CORE = [
   "./", "./index.html", "./jathagam/", "./porutham/", "./rasi-palan/", "./manifest.webmanifest",
   "./assets/astronomy.browser.min.js", "./assets/jathagam.js", "./assets/predict.js", "./assets/forecast.js",
