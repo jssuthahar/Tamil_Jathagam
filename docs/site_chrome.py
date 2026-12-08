@@ -49,6 +49,7 @@ def nav(pre: str) -> str:
    <li><a href="{pre}jathagam/" data-k="jathagam" data-en="Jathagam">ஜாதகம்</a></li>
    <li><a href="{pre}porutham/" data-k="porutham" data-en="Matching">பொருத்தம்</a></li>
    <li><a href="{pre}rasi-palan/" data-k="rasi-palan" data-en="Rasi palan">ராசி பலன்</a></li>
+   <li><a href="{pre}panchangam/" data-k="panchangam" data-en="Panchangam">பஞ்சாங்கம்</a></li>
    <li><a href="{pre}#learn" data-k="articles" data-en="Guides">கட்டுரைகள்</a></li>
   </ul>
   <div class="tjnav-act">
@@ -62,7 +63,12 @@ def nav(pre: str) -> str:
 <!--/tj:nav-->"""
 
 
+RASI = [("mesham", "♈ மேஷம்"), ("rishabam", "♉ ரிஷபம்"), ("mithunam", "♊ மிதுனம்"), ("kadagam", "♋ கடகம்"), ("simmam", "♌ சிம்மம்"), ("kanni", "♍ கன்னி"),
+        ("thulam", "♎ துலாம்"), ("viruchigam", "♏ விருச்சிகம்"), ("dhanusu", "♐ தனுசு"), ("makaram", "♑ மகரம்"), ("kumbam", "♒ கும்பம்"), ("meenam", "♓ மீனம்")]
+
+
 def footer(pre: str) -> str:
+    rasi = "".join(f'<a href="{pre}rasi/{s}/">{n}</a>' for s, n in RASI)
     arts = "".join(f'<li><a href="{pre}articles/{s}">{ta}</a></li>' for s, ta, _ in ARTICLES)
     return f"""<!--tj:foot-->
 <footer class="tjfoot">
@@ -76,6 +82,7 @@ def footer(pre: str) -> str:
    <li><a href="{pre}#inru" data-en="How is today?">இன்று எப்படி?</a></li>
    <li><a href="{pre}jathagam/" data-en="Jathagam calculator">ஜாதகம் கணிப்பு</a></li>
    <li><a href="{pre}porutham/" data-en="Marriage matching">திருமணப் பொருத்தம்</a></li>
+   <li><a href="{pre}panchangam/" data-en="Today's panchangam">இன்றைய பஞ்சாங்கம்</a></li>
    <li><a href="{pre}rasi-palan/" data-en="Weekly rasi palan">வார ராசி பலன்</a></li>
    <li><a href="{pre}?ask=year" data-en="12-month plan">12 மாத பலன்</a></li>
   </ul></div>
@@ -88,6 +95,7 @@ def footer(pre: str) -> str:
    <li><a href="{REPO}/issues" rel="noopener" data-en="Feedback">கருத்து, புகார்</a></li>
   </ul></div>
  </div>
+ <nav class="tjfoot-rasi" aria-label="ராசி பலன் (Rasi palan)"><b data-en="Rasi palan today:">இன்றைய ராசி பலன்:</b> {rasi}</nav>
  <div class="tjfoot-bot">
   <p data-en="Astrology is guidance, not certainty. It does not replace medical, legal or financial advice.">ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. மருத்துவ, சட்ட, நிதி ஆலோசனைக்கு மாற்று அல்ல.</p>
   <p>© 2026 Tamil Jathagam • <span data-en="Made with care for Tamil families">தமிழ் குடும்பங்களுக்காக அன்புடன்</span> 🪔</p>
@@ -97,7 +105,8 @@ def footer(pre: str) -> str:
 
 
 PAGES = [("index.html", ""), ("jathagam/index.html", "../"), ("porutham/index.html", "../"),
-         ("rasi-palan/index.html", "../"), ("privacy/index.html", "../"), ("404.html", "")]
+         ("rasi-palan/index.html", "../"), ("privacy/index.html", "../"), ("404.html", ""), ("panchangam/index.html", "../")] + \
+    [(f"rasi/{s}/index.html", "../../") for s, _ in RASI]
 
 
 def put(s: str, tag: str, block: str, anchor_re: str, before: bool) -> str:

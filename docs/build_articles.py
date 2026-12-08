@@ -186,8 +186,8 @@ if __name__ == "__main__":
         (OUT / f"{a['slug']}.html").write_text(page(a), encoding="utf-8")
         site_chrome.apply(OUT / f"{a['slug']}.html", "../")
         print("wrote", a["slug"])
-    urls = ["", "jathagam/", "porutham/", "rasi-palan/"] + [f"articles/{a['slug']}.html" for a in ARTICLES] + ["privacy/"]
-    sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{'1.0' if u in ('', 'jathagam/', 'porutham/', 'rasi-palan/') else '0.3' if u == 'privacy/' else '0.8'}</priority></url>\n" for u in urls)
+    urls = ["", "jathagam/", "porutham/", "rasi-palan/"] + [f"articles/{a['slug']}.html" for a in ARTICLES] + ["panchangam/"] + [f"rasi/{x}/" for x in ("mesham", "rishabam", "mithunam", "kadagam", "simmam", "kanni", "thulam", "viruchigam", "dhanusu", "makaram", "kumbam", "meenam")] + ["privacy/"]
+    sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><changefreq>{'daily' if u.startswith(('rasi/', 'panchangam/')) or u == '' else 'monthly'}</changefreq><priority>{'1.0' if u in ('', 'jathagam/', 'porutham/', 'rasi-palan/') else '0.3' if u == 'privacy/' else '0.9' if u.startswith(('rasi/', 'panchangam/')) else '0.8'}</priority></url>\n" for u in urls)
     (Path(__file__).parent / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     print("wrote sitemap.xml")

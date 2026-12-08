@@ -326,7 +326,7 @@
 .tjc-share a,.tjc-share button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;font-weight:700;font-size:14px;font-family:inherit;text-decoration:none;cursor:pointer}
 .tjc-share .wa{background:#25d366;color:#05371b;border:0}.tjc-share .sh{background:#fff;color:#7a0d1f;border:1.5px solid #e4c98a}
 #tj-rasi12{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
-#tj-rasi12 .rz{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1.5px solid #f0e0b8;background:#fffdf5;color:#1d1013;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+#tj-rasi12 .rz{position:relative;display:grid;text-decoration:none;gap:4px;justify-items:start;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1.5px solid #f0e0b8;background:#fffdf5;color:#1d1013;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
 #tj-rasi12 .rz:hover,#tj-rasi12 .rz:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(122,13,31,.14);border-color:#a3122a;outline:none}
 #tj-rasi12 .rz .zs{position:absolute;right:12px;top:8px;font-size:30px;color:#a3122a;opacity:.85}
 #tj-rasi12 .rz b{font:800 18px/1.2 Catamaran,"Noto Sans Tamil",sans-serif;color:#7a0d1f}
@@ -376,10 +376,10 @@
   function setLang(l) {
     lang = l === "en" ? "en" : "ta";
     if (window.TJLang) window.TJLang.set(lang); else { try { localStorage.setItem(KEY.lang, lang); } catch (e) {} }
-    labels(); renderHome(); navRefresh();
+    labels(); renderHome(); navRefresh(); renderRasiPage(); renderPanchangam();
     const lb = document.getElementById("lang"); if (lb && !window.TJLang) lb.textContent = lang === "en" ? "தமிழ்" : "English";
   }
-  document.addEventListener("tj-lang", (e) => { if (e.detail && e.detail !== lang) { lang = e.detail; labels(); renderHome(); navRefresh(); } });
+  document.addEventListener("tj-lang", (e) => { if (e.detail && e.detail !== lang) { lang = e.detail; labels(); renderHome(); navRefresh(); renderRasiPage(); renderPanchangam(); } });
 
   function save() {
     const items = [...ui.log.querySelectorAll(".tjc-m")].slice(-40).map((n) => ({ c: n.classList.contains("me") ? "me" : "bot", h: n.dataset.keep || n.innerHTML }));
@@ -742,7 +742,7 @@
     const nav = document.querySelector(".tjnav"); if (!nav) return;
     const path = location.pathname.replace(/index\.html$/, "");
     nav.querySelectorAll("ul a").forEach((a) => {
-      const k = a.dataset.k, hit = k === "jathagam" ? /\/jathagam\/$/.test(path) : k === "porutham" ? /\/porutham\/$/.test(path) : k === "rasi-palan" ? /\/rasi-palan\/$/.test(path) : k === "articles" ? /\/articles\//.test(path) : false;
+      const k = a.dataset.k, hit = k === "jathagam" ? /\/jathagam\/$/.test(path) : k === "porutham" ? /\/porutham\/$/.test(path) : k === "rasi-palan" ? /\/(rasi-palan|rasi\/[a-z]+)\/$/.test(path) : k === "panchangam" ? /\/panchangam\/$/.test(path) : k === "articles" ? /\/articles\//.test(path) : false;
       if (hit) a.setAttribute("aria-current", "page");
       a.addEventListener("click", () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); });
     });
@@ -789,10 +789,97 @@
       let sc = [1, 3, 6, 7, 10, 11].includes(ch) ? 1 : { 8: -2, 12: -1, 4: -0.5, 5: -0.5 }[ch] || 0;
       sc += [2, 5, 7, 9, 11].includes(jh) ? 1 : 0; sc += [3, 6, 11].includes(sh) ? 0.5 : [12, 1, 2, 8].includes(sh) ? -0.5 : 0;
       const tn = sc >= 2 ? 0 : sc >= 1 ? 1 : sc >= -0.5 ? 2 : 3, mine = p && p.rasi === r || (p && p.lat != null && chart() && chart().rasi.sign === r);
-      cards.push(`<button type="button" class="rz t${tn}${mine ? " mine" : ""}" data-rasi="${r}"><span class="zs" aria-hidden="true">${ZS[r]}</span><b>${esc(en ? EN_R[r] : J.RASI_TA[r])}</b>${mine ? `<em>${en ? "Your rasi" : "உங்கள் ராசி"}</em>` : ""}<span class="tjc-tone t${tn}">${TONE_IC[tn]} ${esc(X.mtone[tn])}</span><small>${esc(ch === 8 ? (en ? "Chandrashtamam today" : "இன்று சந்திராஷ்டமம்") : X.chandra[ch])}</small></button>`);
+      cards.push(`<a class="rz t${tn}${mine ? " mine" : ""}" href="${new URL(`rasi/${SLUGS[r]}/`, ROOT).href}"><span class="zs" aria-hidden="true">${ZS[r]}</span><b>${esc(en ? EN_R[r] : J.RASI_TA[r])}</b>${mine ? `<em>${en ? "Your rasi" : "உங்கள் ராசி"}</em>` : ""}<span class="tjc-tone t${tn}">${TONE_IC[tn]} ${esc(X.mtone[tn])}</span><small>${esc(ch === 8 ? (en ? "Chandrashtamam today" : "இன்று சந்திராஷ்டமம்") : X.chandra[ch])}</small></a>`);
     }
     return cards.join("");
   }
+
+  // ------------------------------------------------------------ rasi pages and panchangam page
+  const SLUGS = ["mesham", "rishabam", "mithunam", "kadagam", "simmam", "kanni", "thulam", "viruchigam", "dhanusu", "makaram", "kumbam", "meenam"];
+  const firstStar = (r) => { for (let n = 0; n < 27; n++) if ([1, 2, 3, 4].some((p) => window.Jathagam.starSign(n, p) === r)) return n; return 0; };
+  const fakeChart = (r) => ({ nakshatra: { i: firstStar(r) }, rasi: { sign: r }, dasa: { list: [] } });
+  function rasiScore(r, moonSign, when) {
+    const J = window.Jathagam, js = Math.floor(J.sidereal("Jupiter", when) / 30), ss = Math.floor(J.sidereal("Saturn", when) / 30);
+    const hf = (a, b) => ((b - a + 12) % 12) + 1, ch = hf(r, moonSign), jh = hf(r, js), sh = hf(r, ss);
+    let sc = [1, 3, 6, 7, 10, 11].includes(ch) ? 1 : { 8: -2, 12: -1, 4: -0.5, 5: -0.5 }[ch] || 0;
+    sc += [2, 5, 7, 9, 11].includes(jh) ? 1 : 0; sc += [3, 6, 11].includes(sh) ? 0.5 : [12, 1, 2, 8].includes(sh) ? -0.5 : 0;
+    return { tone: sc >= 2 ? 0 : sc >= 1 ? 1 : sc >= -0.5 ? 2 : 3, ch, jh, sh, score: sc };
+  }
+  function addDays(day, n) { const t0 = new Date(Date.UTC(day.y, day.m - 1, day.d) + n * 864e5); return { y: t0.getUTCFullYear(), m: t0.getUTCMonth() + 1, d: t0.getUTCDate() }; }
+  function timesHTML(d) {
+    const x = t();
+    return `<div class="tjc-times"><div class="bad"><small>${esc(x.rahu)}</small><b>${d.rahu}</b></div><div class="bad"><small>${esc(x.yama)}</small><b>${d.yama}</b></div>`
+      + `<div class="warn"><small>${esc(x.kuli)}</small><b>${d.kuli}</b></div><div class="ok"><small>${esc(x.abhijit)}</small><b>${d.abhijit || "—"}</b></div></div>`;
+  }
+  function rasiDayHTML(r, d, np) {
+    const F = window.JathagamForecast, X = F.TXT[L()], x = t(), J = window.Jathagam, en = L() === "en";
+    const sc = rasiScore(r, (r + d.chandra - 1) % 12, new Date());
+    const mo = F.motivation({ y: +d.date.slice(0, 4), m: +d.date.slice(5, 7), d: +d.date.slice(8) }, sc.tone, L());
+    const name = en ? EN_R[r] : J.RASI_TA[r];
+    let h = `<div class="tjc-hero t${sc.tone}"><div class="tjc-date"><b>${+d.date.slice(8)}</b><span>${esc(X.monSh[+d.date.slice(5, 7) - 1])}</span></div><div class="tjc-hh"><div class="tjc-h">${esc(en ? `${name}: today` : `${name}: இன்று`)}</div><small>${esc(X.week[d.weekday])} • ${esc(d.pan.month)} ${d.pan.date} • 📍 ${esc(np.name)}</small><div>${tone(sc.tone)}</div>${meter(((sc.score + 3) / 5.5) * 100, "t" + sc.tone)}</div></div>`;
+    h += `<div class="tjc-grid2"><div class="tjc-tile ${d.chandraGood ? "ok" : d.chandra === 8 ? "bad" : "warn"}"><span class="tjc-ic">🌙</span><b>${esc(x.chandra(d.chandra))}</b><p>${esc(X.chandra[d.chandra])}</p></div>`
+      + `<div class="tjc-tile ${[2, 5, 7, 9, 11].includes(sc.jh) ? "ok" : "warn"}"><span class="tjc-ic">🪐</span><b>${esc(en ? `Jupiter ${sc.jh}th, Saturn ${sc.sh}th` : `குரு ${sc.jh}ம் இடம், சனி ${sc.sh}ம் இடம்`)}</b><p>${esc([2, 5, 7, 9, 11].includes(sc.jh) ? (en ? "Guru balam: support from Jupiter." : "குரு பலம் உண்டு.") : (en ? "Steady effort brings results." : "நிதான உழைப்பு பலன் தரும்."))}${[12, 1, 2].includes(sc.sh) ? esc(en ? " Sade sati: patience." : " ஏழரைச் சனி: பொறுமை.") : ""}</p></div></div>`;
+    if (d.ashtama.length) h += `<p class="tjc-alert">🌑 <b>${esc(x.ashtama)}:</b> ${esc(d.ashtama.map((a) => F.span(a[0], a[1], L())).join("; "))}</p>`;
+    h += `<div class="tjc-sec">⏰ ${esc(w().timing)}</div>` + timesHTML(d);
+    h += `<blockquote class="tjc-kural"><span>${esc(mo.kural).replace("\n", "<br>")}</span><small>— ${esc(x.kural(mo.no))}</small><p>${esc(mo.meaning)}</p></blockquote><p class="tjc-tip">✨ ${esc(mo.tip)}</p>`;
+    h += shareBar([`${ZS[r]} ${name} ${en ? "today" : "இன்று"} (${dmy(d.date)}): ${TONE_IC[sc.tone]} ${X.mtone[sc.tone]}`, `🌙 ${X.chandra[d.chandra]}`, `⏰ ${x.rahu}: ${d.rahu}`, d.abhijit ? `✅ ${x.abhijit}: ${d.abhijit}` : ""].filter(Boolean).join("\n"))
+      .replace(encodeURIComponent(SITE + "?utm_source=whatsapp"), encodeURIComponent(SITE + `rasi/${SLUGS[r]}/?utm_source=whatsapp`)).replace(`${SITE}?utm_source=whatsapp`, `${SITE}rasi/${SLUGS[r]}/?utm_source=whatsapp`);
+    return h;
+  }
+  async function renderRasiPage() {
+    const root = document.getElementById("rp-root"); if (!root) return;
+    await ready();
+    const F = window.JathagamForecast, X = F.TXT[L()], x = t(), en = L() === "en";
+    const r = +root.dataset.rasi, np = nowPlace(), day = localDay(np.tz), fc = fakeChart(r);
+    document.getElementById("rp-today").innerHTML = rasiDayHTML(r, F.today(fc, day, np), np);
+    let rows = "";
+    for (let i = 0; i < 7; i++) {
+      const dd = addDays(day, i), d = F.today(fc, dd, np), sc = rasiScore(r, (r + d.chandra - 1) % 12, new Date(Date.UTC(dd.y, dd.m - 1, dd.d, 6)));
+      rows += `<tr><td><b>${esc(X.week[d.weekday].slice(0, en ? 3 : 10))}</b><br><small>${esc(dmy(d.date))}</small></td><td>${tone(sc.tone, true)}<br><small>${esc(d.chandra === 8 ? (en ? "🌑 Chandrashtamam" : "🌑 சந்திராஷ்டமம்") : X.chandra[d.chandra])}</small></td><td><small>${esc(x.rahu)}</small><br>${d.rahu}</td></tr>`;
+    }
+    document.getElementById("rp-week").innerHTML = `<table class="rp-week"><tbody>${rows}</tbody></table>`;
+    const m = F.monthPlan(fc, { y: day.y, m: day.m }, 1, np)[0];
+    const days = new Date(Date.UTC(m.y, m.m, 0)).getUTCDate(), good = [];
+    for (let dd = 1; dd <= days; dd++) { const t0 = new Date(Date.UTC(m.y, m.m - 1, dd, 7) - np.tz * 36e5), ch = ((Math.floor(window.Jathagam.sidereal("Moon", t0) / 30) - r + 12) % 12) + 1; if ([1, 3, 6, 7, 10, 11].includes(ch)) good.push(dd); }
+    m.good = good;
+    document.getElementById("rp-month").innerHTML = monthHTML(m).replace('<div class="tjc-card tjc-month">', '<div class="tjc-card tjc-month">');
+  }
+  async function renderPanchangam() {
+    const root = document.getElementById("pc-root"); if (!root) return;
+    await ready();
+    const sel = document.getElementById("pc-place"), dt = document.getElementById("pc-date");
+    if (!sel.options.length) {
+      sel.innerHTML = PLACES.map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join("");
+      const np = nowPlace(), i = PLACES.findIndex((q) => q[0] === np.name); sel.value = String(i >= 0 ? i : 0);
+      const d = localDay(nowPlace().tz); dt.value = `${d.y}-${String(d.m).padStart(2, "0")}-${String(d.d).padStart(2, "0")}`;
+      sel.addEventListener("change", () => { const q = PLACES[+sel.value]; store.set(KEY.now, { name: q[0], lat: q[1], lon: q[2], tz: ZONE8.includes(q[0]) ? 8 : 5.5 }); renderPanchangam(); });
+      dt.addEventListener("change", () => renderPanchangam());
+    }
+    const F = window.JathagamForecast, J = window.Jathagam, X = F.TXT[L()], x = t(), en = L() === "en";
+    const q = PLACES[+sel.value], np = { name: q[0], lat: q[1], lon: q[2], tz: ZONE8.includes(q[0]) ? 8 : 5.5 };
+    const [y, m, d0] = dt.value.split("-").map(Number), day = { y, m, d: d0 };
+    const d = F.today(fakeChart(0), day, np);
+    const g = Object.assign({}, d, { tone: null, tara: null, periods: {} });
+    document.getElementById("pc-day").innerHTML = dayHTML(g, "", np.name, x.generalH) + `<p class="tjc-small">${esc(en ? "Yoga" : "யோகம்")}: ${esc(d.pan.yoga)} • ${esc(en ? "Karana" : "கரணம்")}: ${esc(d.pan.karana)} • ${esc(d.pan.year)} ${en ? "year" : "வருடம்"}</p>`;
+    // chandrashtamam rasi today: the Moon's sign is the 8th from that rasi
+    const mid = new Date(Date.UTC(y, m - 1, d0) - np.tz * 36e5), rise = J.sunEvent(mid, np.lat, np.lon, +1), nrise = J.sunEvent(new Date(mid.getTime() + 864e5), np.lat, np.lon, +1);
+    const ms0 = Math.floor(J.sidereal("Moon", rise) / 30), ms1 = Math.floor(J.sidereal("Moon", nrise) / 30);
+    let change = null;
+    if (ms1 !== ms0) { let lo = rise.getTime(), hi = nrise.getTime(); while (hi - lo > 6e4) { const md = (lo + hi) / 2; if (Math.floor(J.sidereal("Moon", new Date(md)) / 30) === ms0) lo = md; else hi = md; } change = new Date(hi); }
+    const ashR = (s) => (s + 5) % 12;
+    const starsOf = (r) => { const out = []; for (let n = 0; n < 27; n++) if ([1, 2, 3, 4].some((p) => J.starSign(n, p) === r)) out.push(en ? J.NAK_EN[n] : J.NAK_TA[n]); return out.join(", "); };
+    const rn = (r) => (en ? EN_R[r] : J.RASI_TA[r]), link = (r) => `<a href="${new URL(`rasi/${SLUGS[r]}/`, ROOT).href}">${esc(rn(r))}</a>`;
+    let ah = `<div class="pc-ash">🌑 <b>${esc(en ? "Chandrashtamam today" : "இன்று சந்திராஷ்டமம்")}:</b> ${link(ashR(ms0))} ${esc(en ? "rasi" : "ராசி")} <small>(${esc(starsOf(ashR(ms0)))})</small>`;
+    if (change) ah += `<br>${esc(en ? `From ${local(change, np.tz)}: ` : `${local(change, np.tz)} முதல்: `)}${link(ashR(ms1))} <small>(${esc(starsOf(ashR(ms1)))})</small>`;
+    document.getElementById("pc-ash").innerHTML = ah + "</div>";
+    let rows = "";
+    for (let i = 0; i < 7; i++) {
+      const dd = addDays(day, i), e2 = F.today(fakeChart(0), dd, np), mm = Math.floor(J.sidereal("Moon", new Date(Date.UTC(dd.y, dd.m - 1, dd.d, 6) - np.tz * 36e5)) / 30);
+      rows += `<tr><td><b>${esc(X.week[e2.weekday].slice(0, en ? 3 : 10))}</b><br><small>${esc(dmy(e2.date))}</small></td><td><small>${esc(x.rahu)}</small><br>${e2.rahu}</td><td><small>${esc(x.yama)}</small><br>${e2.yama}</td><td><small>${esc(x.ashtama)}</small><br>${esc(rn(ashR(mm)))}</td></tr>`;
+    }
+    document.getElementById("pc-week").innerHTML = `<table class="rp-week"><tbody>${rows}</tbody></table>`;
+  }
+  const local = (d, tz) => new Date(d.getTime() + tz * 36e5).toISOString().slice(11, 16);
 
   // ------------------------------------------------------------ home page card
   async function renderHome() {
@@ -817,14 +904,15 @@
     const rz = document.getElementById("tj-rasi12");
     if (rz) {
       rz.innerHTML = rasi12HTML(day, np);
-      rz.querySelectorAll("[data-rasi]").forEach((b) => b.addEventListener("click", () => onboard("star", +b.dataset.rasi)));
+
     }
   }
 
   function init() {
     build(); navInit();
     const q = new URLSearchParams(location.search).get("ask");
-    renderHome().catch(() => {});
+    renderHome().catch(() => {}); renderRasiPage().catch(() => {}); renderPanchangam().catch(() => {});
+    document.querySelectorAll("[data-onboard-rasi]").forEach((b) => b.addEventListener("click", () => onboard("star", +b.dataset.onboardRasi)));
     if (q && T.ta.chips[q]) open(q);
     else if (isHome() && !profile() && !store.get(KEY.onb) && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) setTimeout(() => { if (!profile()) onboard(1); }, 1800);
     document.addEventListener("click", async (e) => {

@@ -1,13 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/jathagam/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/porutham/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/27-nakshatrangal.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/ezharai-sani.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/dasa-bhukti.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
-  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/privacy/</loc><lastmod>2026-12-08</lastmod><priority>0.3</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/jathagam/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/porutham/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/27-nakshatrangal.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/ezharai-sani.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/dasa-bhukti.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/panchangam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/mesham/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/rishabam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/mithunam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/kadagam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/simmam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/kanni/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/thulam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/viruchigam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/dhanusu/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/makaram/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/kumbam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi/meenam/</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/privacy/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
 </urlset>
