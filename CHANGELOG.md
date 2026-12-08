@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (2026-12)
+### Added
+- **How is today (இன்று எப்படி?):** `forecast.py today` gives the day's panchangam with end times, Rahu kalam, Yamagandam, Kuligai, Abhijit, and for the person tarabalam, chandrabalam, chandrashtamam, the running dasa-bhukti-antara and a day rating.
+- **Monthly plan (மாத பலன்):** `forecast.py month` rates each of the next 12 months from dasa-bhukti and transits from the Moon, with focus areas, what supports, what needs care, sign changes with dates, chandrashtamam windows and good days.
+- **Chart image:** `chart_image.py` draws a shareable rasi + navamsa card (PNG or SVG).
+- **Report:** `report.py` pages now open with an overview, then today, the monthly plan and the past/present/future timeline; `--image` adds the chart card.
+- Method reference `references/daily-monthly.md` (also in the directory edition); agents handle today and monthly requests and lead with an overview.
+
 ## 1.1.0 (2026-12)
 ### Added
 - **Predictions:** `predict.py` scores every dasa-bhukti period for career, finance, marriage, education, property, children, travel and health, using planet strength, house lordship, the dasa-bhukti relation and Jupiter/Saturn transits, and labels it past, present or future.

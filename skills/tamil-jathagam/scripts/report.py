@@ -3,9 +3,13 @@
 and optionally as an A4 PDF.
 
   python report.py chart.json --readings readings.json --out jathagam.html [--pdf jathagam.pdf]
+        [--image] [--months 12] [--date YYYY-MM-DD] [--place Chennai] [--no-forecast]
+
+By default the page has an overview, "today" (இன்று எப்படி?), a 12-month plan and a
+past/present/future dasa timeline (forecast.py, predict.py). --image adds the chart card.
 
 readings.json (optional, written by the agent in Tamil):
-  {"palan": [{"title": "குணம் (Character)", "text": "..."}, ...],
+  {"overview": "two or three lines", "palan": [{"title": "குணம் (Character)", "text": "..."}, ...],
    "questions": [{"q": "1. திருமணம் எப்போது?", "a": "..."}, ...],
    "remedies": "...", "note": "..."}
 Text may contain <b>..</b>; everything else is escaped.
@@ -70,7 +74,8 @@ def kv(rows) -> str:
         f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in rows) + "</tbody></table></div>"
 
 
-def build(c: dict, rd: dict) -> str:
+def build(c: dict, rd: dict, fx: dict | None = None) -> str:
+    fx = fx or {}
     i, p, L, nk, ra, d = c["input"], c["panchangam"], c["lagna"], c["nakshatra"], c["rasi"], c["dasa"]
     cur = d["current"]
     gender = {"F": "பெண்", "M": "ஆண்"}.get(i["gender"].upper()[:1], "") if i["gender"] else ""
@@ -123,9 +128,76 @@ def build(c: dict, rd: dict) -> str:
     if L["near_cusp"]:
         cusp = (f'<p class="note">குறிப்பு: லக்னம் {L["ta"]} ராசியின் எல்லைக்கு அருகில் ({jc.dms(L["deg_in_sign"])}) உள்ளது. '
                 "பிறந்த நேரம் சில நிமிடங்கள் மாறினால் லக்னம் மாறலாம்; நேரத்தை உறுதிப்படுத்தவும்.</p>")
-    css = (HERE.parent / "assets" / "report.css").read_text(encoding="utf-8")
+    extra_css = """
+.ov{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,32px)}
+.tone{display:inline-block;font-size:13px;font-weight:700;padding:1px 9px;border-radius:10px;border:1px solid currentColor}
+.t0{color:#137333}.t1{color:#2e7d32}.t2{color:#9a6a00}.t3{color:#a3122a}
+tr.nowrow td{font-weight:600;background:#fff4cc}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:16px}
+.mcards .card p{font-size:14px}
+@media(max-width:820px){.ov{grid-template-columns:minmax(0,1fr)}}
+@media print{.card,.mcards .card{break-inside:avoid}h2{break-after:avoid}#inru .grid2{break-inside:avoid}}
+"""
+    TONES = {"மிகச் சிறப்பு": 0, "நல்லது": 1, "கலப்பு": 2, "கவனம் தேவை": 3, "மிக நல்ல நாள்": 0, "நல்ல நாள்": 1,
+             "சாதாரண நாள்": 2, "கவனமாக இருக்க வேண்டிய நாள்": 3}
+    tone = lambda t: f'<span class="tone t{TONES.get(t, 2)}">{e(t)}</span>'
+    ov = tdy = mon = tlh = ""
+    tlp = fx.get("timeline") or []
+    if tlp or rd.get("overview"):
+        now_p = next((x for x in tlp if x["when"] == "present"), None)
+        nxt_good = [x for x in tlp if x["when"] == "future" and x["score"] >= 1][:2]
+        pts = [f"<li><b>{e(L['ta'])} லக்னம், {e(ra['ta'])} ராசி, {e(nk['ta'])} {nk['pada']}ம் பாதம்.</b></li>"]
+        if now_p:
+            pts.append(f"<li>இப்போது {e(now_p['dasa_ta'])} தசை, {e(now_p['bhukti_ta'])} புக்தி ({tdate(now_p['start'])} – {tdate(now_p['end'])}): {tone(now_p['tone'])}"
+                       + (f"; வலுவான துறைகள்: {e(', '.join(now_p['top_areas_ta']))}" if now_p.get('top_areas_ta') else "") + ".</li>")
+        for x in nxt_good:
+            pts.append(f"<li>அடுத்த நல்ல காலம்: {e(x['dasa_ta'])}–{e(x['bhukti_ta'])} ({tdate(x['start'])} – {tdate(x['end'])})"
+                       + (f": {e(', '.join(x['top_areas_ta']))}" if x.get('top_areas_ta') else "") + ".</li>")
+        if fx.get("today"):
+            t = fx["today"]
+            pts.append(f"<li>இன்று ({tdate(t['date'])}): {tone(t['tone'])}; {e(t['tarabalam']['name'])}, ராசிக்கு {t['chandrabalam']['house_from_moon']}ம் இடத்தில் சந்திரன்.</li>")
+        ov = (f'<section class="band" id="overview"><div class="wrap ov"><div><h2>சுருக்கம் (Overview)</h2>'
+              + (f'<p style="font-size:17px">{e(rd["overview"])}</p>' if rd.get("overview") else "")
+              + f'<ul>{"".join(pts)}</ul></div>'
+              + (f'<div><img src="{e(fx["image"])}" alt="ராசி, நவாம்ச கட்டம்" style="width:100%;border:1px solid #e6d6d2;border-radius:8px"></div>' if fx.get("image") else "")
+              + '</div></section>')
+    if fx.get("today"):
+        t = fx["today"]
+        tb, cb, pr = t["tarabalam"], t["chandrabalam"], t["periods"]
+        rows = [("கிழமை, தமிழ் தேதி", f"{t['weekday_ta']}, {t['tamil_date']}"),
+                ("திதி", t["tithi"] + (f" ({t['tithi_until']} வரை)" if t["tithi_until"] else "")),
+                ("நட்சத்திரம்", t["nakshatra"] + (f" ({t['nakshatra_until']} வரை)" if t["nakshatra_until"] else "")),
+                ("சூரிய உதயம், அஸ்தமனம்", f"{t['sunrise']}, {t['sunset']}"),
+                ("ராகு காலம்", t["rahu_kalam"]), ("எமகண்டம்", t["yamagandam"]), ("குளிகை", t["kuligai"]),
+                ("அபிஜித் முகூர்த்தம்", t["abhijit"] or "புதன்கிழமை தவிர்க்கப்படுகிறது")]
+        tdy = (f'<section class="band alt" id="inru"><div class="wrap"><h2>இன்று எப்படி? ({tdate(t["date"])})</h2><div class="grid2"><div>{kv(rows)}</div>'
+               f'<div class="cards" style="grid-template-columns:minmax(0,1fr)"><div class="card">{tone(t["tone"])}<h3 style="margin-top:6px">தாராபலம்: {e(tb["name"])}</h3><p>{e(tb["text"])}</p></div>'
+               f'<div class="card"><h3>சந்திரபலம்: ராசிக்கு {cb["house_from_moon"]}ம் இடம்</h3><p>{e(cb["text"])}</p></div>'
+               f'<div class="card"><h3>நடப்பு காலம்</h3><p>{e(pr.get("dasa", ""))} தசை, {e(pr.get("bhukti", ""))} புக்தி, {e(pr.get("antara", ""))} அந்தரம். '
+               + ("சந்திராஷ்டமம்: " + e("; ".join(t["chandrashtamam"])) + ". " if t["chandrashtamam"] else "")
+               + f'உகந்த நிறம்: {e(t["colour"])}.</p></div></div></div></div></section>')
+    if fx.get("months"):
+        ms = fx["months"]
+        mrows = "".join(f"<tr><td>{e(m['month_ta'])}</td><td>{e(m['dasa'])}–{e(m['bhukti'])}–{e(m['antara'])}</td><td>{tone(m['tone'])}</td><td>{e('; '.join(m['focus']) or '-')}</td></tr>" for m in ms)
+        mc = "".join(
+            f'<div class="card"><h3>{e(m["month_ta"])} {tone(m["tone"])}</h3>'
+            + (f'<p><b>சாதகம்:</b> {e("; ".join(m["support"]))}</p>' if m["support"] else "")
+            + (f'<p><b>கவனம்:</b> {e("; ".join(m["caution"]))}</p>' if m["caution"] else "")
+            + (f'<p><b>வாய்ப்புகள்:</b> {e(", ".join(m["events"]))}</p>' if m["events"] else "")
+            + f'<p><b>சந்திராஷ்டமம்:</b> {e("; ".join(m["chandrashtamam"]) or "இல்லை")}</p>'
+            + f'<p><b>நல்ல நாட்கள்:</b> {e(", ".join(map(str, m["good_days"])) or "-")}</p></div>' for m in ms)
+        mon = (f'<section class="band" id="maadham"><div class="wrap"><h2>மாதாந்திர பலன் ({e(ms[0]["month_ta"])} – {e(ms[-1]["month_ta"])})</h2>'
+               f'<div class="scroll"><table class="stack"><thead><tr><th>மாதம்</th><th>தசை–புக்தி–அந்தரம்</th><th>மதிப்பீடு</th><th>முக்கிய துறைகள்</th></tr></thead><tbody>{mrows}</tbody></table></div>'
+               f'<div class="mcards">{mc}</div></div></section>')
+    if tlp:
+        lab = {"past": " (கடந்தது)", "present": " ◀ இப்போது", "future": ""}
+        trs = "".join(f"<tr{' class=nowrow' if x['when'] == 'present' else ''}><td>{tdate(x['start'])} – {tdate(x['end'])}{lab[x['when']]}</td><td>{e(x['dasa_ta'])}–{e(x['bhukti_ta'])}</td><td>{tone(x['tone'])}</td><td>{e(', '.join(x.get('top_areas_ta') or []) or '-')}</td><td>{e(', '.join(x.get('events_ta') or []) or '-')}</td></tr>" for x in tlp)
+        tlh = (f'<section class="band alt" id="kaalam"><div class="wrap"><h2>கடந்த, நிகழ், எதிர்கால காலவரிசை</h2>'
+               f'<div class="scroll"><table class="stack"><thead><tr><th>காலம்</th><th>தசை–புக்தி</th><th>மதிப்பீடு</th><th>வலுவான துறைகள்</th><th>வாய்ப்புகள்</th></tr></thead><tbody>{trs}</tbody></table></div></div></section>')
+    css = (HERE.parent / "assets" / "report.css").read_text(encoding="utf-8") + extra_css
     title = f"{i['name']} ஜாதகம்" if i["name"] else "ஜாதகம்"
-    nav = [("kattam", "ராசி கட்டம்"), ("panchangam", "பஞ்சாங்கம்"), ("graha", "கிரக நிலை"), ("dasa", "தசா புக்தி"),
+    nav = ([("overview", "சுருக்கம்")] if ov else []) + ([("inru", "இன்று")] if tdy else []) + ([("maadham", "மாத பலன்")] if mon else []) + \
+          ([("kaalam", "காலவரிசை")] if tlh else []) + [("kattam", "ராசி கட்டம்"), ("panchangam", "பஞ்சாங்கம்"), ("graha", "கிரக நிலை"), ("dasa", "தசா புக்தி"),
            ("dosham", "தோஷம், யோகம்")] + ([("palan", "பலன்கள்")] if palan else []) + \
           ([("kelvi", "கேள்விகள்")] if qs else [])
     return f"""<!DOCTYPE html>
@@ -138,6 +210,7 @@ def build(c: dict, rd: dict) -> str:
 <p style="font-size:14px">{e(p['tamil_year_ta'])} வருடம், {e(p['tamil_month_ta'])} {p['tamil_date']} • திருக்கணித முறை, லஹிரி அயனாம்சம் {e(c['ayanamsa_dms'])}</p></div>
 <div class="facts">{''.join(f'<div><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in facts)}</div></div></header>
 <nav class="scroll">{''.join(f'<a href="#{k}">{v}</a>' for k, v in nav)}</nav>
+{ov}{tdy}{mon}{tlh}
 <section class="band" id="kattam"><div class="wrap"><div class="charts">
 <div>{kattam(c, 'sign', 'ராசி')}<p class="cap">ராசி கட்டம் (D-1). மூலைவிட்டக் கோடு உள்ள கட்டம் லக்னம். (வ) = வக்ரம்.</p></div>
 <div>{kattam(c, 'navamsa', 'நவாம்சம்')}<p class="cap">நவாம்ச கட்டம் (D-9).</p></div></div>{cusp}</div></section>
@@ -183,17 +256,63 @@ def to_pdf(html_path: Path, pdf_path: Path) -> None:
     print(f"wrote {pdf_path}")
 
 
+def forecast_extras(c: dict, day, months: int = 12, place: str | None = None, image: str | None = None) -> dict:
+    """Today, monthly plan and dasa timeline for build(); image is a path/URL to embed."""
+    import datetime as dt
+    import forecast
+    import predict
+    inp = c["input"]
+    lat, lon, tz, pname = inp["lat"], inp["lon"], inp.get("tz", 5.5), inp.get("place", "")
+    if place:
+        pl = jc.find_place(place)
+        if not pl:
+            raise SystemExit(f"{place!r} is not in the place list")
+        lat, lon, pname = pl[0], pl[1], place
+    born = dt.date.fromisoformat(inp["date"][:10])
+    t = predict.build(c, max(born, day.replace(year=day.year - 12)), day.replace(year=day.year + 15), day)
+    names = t["event_names_ta"]
+    for x in t["periods"]:
+        x["events_ta"] = [names[k] for k in x["events"]]
+    return {"today": forecast.today(c, day, lat, lon, tz, pname),
+            "months": forecast.month_plan(c, day.replace(day=1), months, tz, lat, lon) if months else [],
+            "timeline": t["periods"], "image": image}
+
+
 def main():
+    import datetime as dt
     ap = argparse.ArgumentParser()
     ap.add_argument("chart", help="chart JSON from jathagam.py --format json")
-    ap.add_argument("--readings", help="readings JSON (palan, questions, remedies, note)")
+    ap.add_argument("--readings", help="readings JSON (overview, palan, questions, remedies, note)")
     ap.add_argument("--out", default="jathagam.html")
     ap.add_argument("--pdf", help="also write an A4 PDF (needs Chrome/Chromium; install Noto Sans Tamil font)")
+    ap.add_argument("--no-forecast", action="store_true", help="leave out overview, today, monthly plan and timeline")
+    ap.add_argument("--months", type=int, default=12, help="months in the monthly plan (0 to leave out)")
+    ap.add_argument("--date", help="the 'today' date YYYY-MM-DD (default today)")
+    ap.add_argument("--place", help="where the person lives now, for today's timings (default birth place)")
+    ap.add_argument("--image", action="store_true", help="make a chart image (PNG beside the HTML) and show it")
     a = ap.parse_args()
     c = json.loads(Path(a.chart).read_text(encoding="utf-8"))
     rd = json.loads(Path(a.readings).read_text(encoding="utf-8")) if a.readings else {}
     out = Path(a.out)
-    out.write_text(build(c, rd), encoding="utf-8")
+    fx = None
+    img = None
+    if a.image:
+        import chart_image
+        png = out.with_suffix(".png")
+        svg = chart_image.build_svg(c)
+        if chart_image.to_png(svg, png):
+            img = png.name
+        else:
+            png = out.with_suffix(".svg")
+            png.write_text(svg, encoding="utf-8")
+            img = png.name
+        print(f"wrote {png}")
+    if not a.no_forecast:
+        day = dt.date.fromisoformat(a.date) if a.date else dt.date.today()
+        fx = forecast_extras(c, day, a.months, a.place, img)
+    elif img:
+        fx = {"image": img}
+    out.write_text(build(c, rd, fx), encoding="utf-8")
     print(f"wrote {out}")
     if a.pdf:
         to_pdf(out, Path(a.pdf))

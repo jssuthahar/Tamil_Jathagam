@@ -23,8 +23,11 @@ A free, open Claude skill and agent for Tamil astrology (ஜாதகம்). It
 - **திருமணப் பொருத்தம்**: all 10 poruthams with the total, rajju/vedhai check and dosha samyam
 - **Life questions**: marriage timing, spouse direction and profession, family, parents, career, education (method in `references/interpretation.md`)
 - **கடந்த, நிகழ், எதிர்காலம் (predictions)**: every dasa-bhukti period scored for career, finance, marriage, education, property, children, travel and health from planet strength, house lordship and Jupiter/Saturn transits; the agent checks a few past periods with you first, then tells you the present and what is next, and offers follow-up topics
+- **இன்று எப்படி? (how is today)**: the day's panchangam with end times, Rahu kalam, Yamagandam, Kuligai, Abhijit, and for you tarabalam, chandrabalam, chandrashtamam and a day rating
+- **மாத பலன் (monthly plan)**: the next 12 months rated from dasa-bhukti and transits, with focus areas, what supports, what needs care, sign changes, chandrashtamam dates and good days
+- **Chart image**: a rasi + navamsa card to share (PNG or SVG)
 - **நினைவு (memory)**: with your consent, saves family charts, life events and notes so the next reading continues where you left off
-- **Report**: a Tamil HTML jathagam (turmeric and kumkum booklet style) and an A4 PDF
+- **Report**: a Tamil HTML jathagam (turmeric and kumkum booklet style) and an A4 PDF, opening with an overview, today, the monthly plan and the timeline
 
 ## Install / நிறுவுதல்
 
@@ -61,10 +64,13 @@ cd skills/tamil-jathagam/scripts
 
 python jathagam.py --name "Kavya" --gender F --date 14/03/1998 --time 6:45AM --place Madurai --format md
 python jathagam.py --date 1990-11-02 --time 21:10 --lat 13.08 --lon 80.27 --format json --out chart.json
-python report.py chart.json --readings ../examples/readings.sample.json --out jathagam.html --pdf jathagam.pdf
+python report.py chart.json --readings ../examples/readings.sample.json --out jathagam.html --pdf jathagam.pdf --image
 python porutham.py --girl "2000-04-12 07:15 Madurai" --boy "1996-09-30 18:40 Chennai"
 python porutham.py --girl-star Rohini:2 --boy-star Hasta:1
 python predict.py --date 14/03/1998 --time 6:45AM --place Madurai --from 2024 --to 2030
+python forecast.py today --birth-date 14/03/1998 --birth-time 6:45AM --birth-place Madurai --place Chennai
+python forecast.py month --chart chart.json --months 12
+python chart_image.py chart.json --out chart.png
 python profile.py save --name "Kumar" --chart chart.json --relation self   # only with consent
 python profile.py event "Kumar" --date 2023-06-01 --text "new job in Chennai"
 ```
@@ -81,8 +87,8 @@ For the PDF, Chrome or Chromium must be installed, along with a Tamil font such 
 agents/                  tamil-jathagam-astrologer.md
 skills/tamil-jathagam/
   SKILL.md               the skill instructions
-  scripts/               jathagam_core.py, jathagam.py, porutham.py, report.py, predict.py, profile.py
-  references/            interpretation.md, prediction.md, porutham.md, remedies.md
+  scripts/               jathagam_core.py, jathagam.py, porutham.py, report.py, predict.py, forecast.py, chart_image.py, profile.py
+  references/            interpretation.md, prediction.md, daily-monthly.md, porutham.md, remedies.md
   assets/report.css      report styling
   examples/              readings.sample.json
 dist/                    tamil-jathagam-skill.zip (for claude.ai upload)

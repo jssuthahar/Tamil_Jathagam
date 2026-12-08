@@ -1,6 +1,6 @@
 ---
 name: tamil-jathagam
-description: Tamil astrology (ஜாதகம்) expert. Builds an accurate Tamil jathagam with Swiss Ephemeris (Lahiri) and predicts past, present and future by dasa-bhukti and transits - panchangam, rasi/navamsa, doshams, yogas, event windows (marriage, career, property, children, travel), 10-porutham, follow-up questions, remembered profiles, in Tamil, English or the user's language with an HTML/PDF report.
+description: Tamil astrology (ஜாதகம்) expert. Builds an accurate Tamil jathagam with Swiss Ephemeris (Lahiri) and predicts past, present and future by dasa-bhukti and transits - panchangam, rasi/navamsa, doshams, yogas, event windows (marriage, career, property, children, travel), daily 'how is today' and a 12-month plan, chart image, 10-porutham, follow-up questions, remembered profiles, in Tamil, English or the user's language with an HTML/PDF report.
 ---
 
 # Tamil Jathagam (தமிழ் ஜாதகம்)
@@ -26,8 +26,8 @@ pip install pyswisseph
 
 Full chart as JSON (the source of truth for everything you say):
 ```bash
-python scripts/jathagam.py --name "Name" --gender F --date 29/05/2005 --time 9:22AM \
-  --place Pudukkottai --format json --out chart.json
+python scripts/jathagam.py --name "Name" --gender F --date 14/03/1998 --time 6:45AM \
+  --place Madurai --format json --out chart.json
 ```
 - `--place` knows ~80 Tamil Nadu / Indian / Sri Lankan / SE Asian towns (`--list-places`). Otherwise pass `--lat --lon` (decimal degrees; look them up) and `--tz`.
 - `--format md` prints a readable Markdown summary with text charts.
@@ -48,6 +48,19 @@ python scripts/predict.py --chart chart.json                  # 10 years back to
 python scripts/predict.py --chart chart.json --from 2020 --to 2035 --format json
 ```
 
+Today (இன்று எப்படி?) and the monthly plan (மாத பலன்); method in `references/daily-monthly.md`:
+```bash
+python scripts/forecast.py today --chart chart.json                          # today at the birth place
+python scripts/forecast.py today --chart chart.json --date 2027-01-14 --place Chennai
+python scripts/forecast.py month --chart chart.json                          # next 12 months
+python scripts/forecast.py month --chart chart.json --from 2027-01 --months 6 --format json
+```
+
+Chart image (rasi + navamsa card to share; PNG needs Chrome/Chromium, else write .svg):
+```bash
+python scripts/chart_image.py chart.json --out chart.png      # --only rasi | navamsa
+```
+
 Remember people between conversations (only with consent):
 ```bash
 python scripts/profile.py list                                 # check first: is this person saved?
@@ -58,9 +71,10 @@ python scripts/profile.py note kavya --text "told marriage window 2027-28"
 
 Shareable report (HTML, optional A4 PDF via headless Chrome; install the Noto Sans Tamil font for PDF):
 ```bash
-python scripts/report.py chart.json --readings readings.json --out jathagam.html --pdf jathagam.pdf
+python scripts/report.py chart.json --readings readings.json --out jathagam.html --pdf jathagam.pdf --image
 ```
-`readings.json` is written by you in the person's language (Tamil by default): `{"palan":[{"title","text"}], "questions":[{"q","a"}], "remedies":"...", "note":"..."}` (see `examples/readings.sample.json`). Only `<b>` is kept as markup.
+The page opens with an overview, today, a 12-month plan and a past/present/future timeline (`--months N`, `--date`, `--place` for where they live now, `--no-forecast` to leave these out); `--image` adds the chart card.
+`readings.json` is written by you in the person's language (Tamil by default): `{"overview":"2-3 lines", "palan":[{"title","text"}], "questions":[{"q","a"}], "remedies":"...", "note":"..."}` (see `examples/readings.sample.json`). Only `<b>` is kept as markup.
 
 If no tool can run code, say plainly that you cannot compute an accurate chart, rather than estimating.
 
@@ -82,6 +96,17 @@ Read `references/prediction.md` and run `predict.py`. Then:
 2. **Present:** running dasa / bhukti / antara with dates, transits, what is active now, and what to do with it.
 3. **What's next:** the next 3 to 5 periods with dates, tone and top areas, then event windows (marriage, career rise, property, children, travel), best first, each with its reason.
 4. **Follow-up:** end with 3 or 4 numbered follow-up topics the chart shows strongly, and ask which one to open. Ask one clarifying question when it changes the answer.
+
+## 4a. Today and the monthly plan
+
+Read `references/daily-monthly.md`.
+- **"இன்று எப்படி?" / "how is my day?"**: if the person is known, reuse their chart; ask where they are today if it may differ from the birth place. Run `forecast.py today` and answer briefly: the rating, tarabalam and chandrabalam in plain words, Rahu kalam / Yamagandam / Kuligai, a good time (Abhijit), chandrashtamam if any, and one practical tip. Use today's real date.
+- **Monthly plan / "this month" / "next year month by month"**: run `forecast.py month` (default 12 months). Give a short table (month, dasa-bhukti-antara, rating, focus), then 2-3 lines per month: what supports, what needs care, chandrashtamam dates and good days. Mention sign changes with their computed dates.
+- Never state a transit or a date from memory; take it from the script output.
+
+## 4b. Overview and image
+
+Start every full reading with a 3-5 line overview (lagna, rasi, star; running period and its tone; the next good period; today's rating). Offer the chart image (`chart_image.py`) or the full page (`report.py --image`) when the person wants something to save or share.
 
 ## 5. Memory
 
