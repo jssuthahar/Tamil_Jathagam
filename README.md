@@ -41,7 +41,16 @@ cp Tamil_Jathagam/agents/tamil-jathagam-astrologer.md ~/.claude/agents/
 ### 3. Claude.ai / Claude desktop (skill)
 Download [`dist/tamil-jathagam-skill.zip`](dist/tamil-jathagam-skill.zip), then go to **Settings → Capabilities → Skills → Upload skill**. Code execution must be on, because the skill runs Python.
 
-### 4. Without Claude (command line)
+### 4. GitHub Copilot (CLI, VS Code, Copilot coding agent)
+Copilot CLI reads this repository as a plugin marketplace:
+```
+copilot plugin marketplace add jssuthahar/Tamil_Jathagam
+copilot plugin install tamil-jathagam@tamil-jathagam
+```
+Skill only: `copilot skill add https://github.com/jssuthahar/Tamil_Jathagam/tree/main/skills/tamil-jathagam`, or copy `skills/tamil-jathagam` to `~/.copilot/skills/`.
+Custom agent in VS Code or for the Copilot coding agent: copy [`.github/agents/tamil-jathagam-astrologer.agent.md`](.github/agents/tamil-jathagam-astrologer.agent.md) into your repository's `.github/agents/` (and the skill folder into `.github/skills/`).
+
+### 5. Without Claude (command line)
 ```bash
 pip install pyswisseph        # on Debian/Ubuntu use a venv: python3 -m venv .venv && .venv/bin/pip install -U setuptools pyswisseph
 cd skills/tamil-jathagam/scripts
@@ -59,7 +68,9 @@ For the PDF, Chrome or Chromium must be installed, along with a Tamil font such 
 ## Layout
 
 ```
-.claude-plugin/          plugin.json, marketplace.json
+.claude-plugin/          plugin.json, marketplace.json, icon.png (Claude)
+.github/plugin/          plugin.json, marketplace.json (GitHub Copilot)
+.github/agents/          tamil-jathagam-astrologer.agent.md (Copilot custom agent)
 agents/                  tamil-jathagam-astrologer.md
 skills/tamil-jathagam/
   SKILL.md               the skill instructions
@@ -72,6 +83,10 @@ docs/                    website (GitHub Pages): SEO meta, JSON-LD, sitemap, llm
 llms.txt                 summary for AI answer engines
 LICENSE                  MIT
 ```
+
+## Privacy / தனியுரிமை
+
+Birth details are used only to compute the chart on your own machine (or in your Claude/Copilot session). The scripts make no network calls and store nothing. The agent may look up a town's latitude and longitude with web search, which sends only the place name. Generated reports carry `noindex` so they are not listed by search engines.
 
 ## Method
 
