@@ -171,19 +171,23 @@ def page(a):
 <p style="margin:0">ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. மரபுகள் இடத்துக்கு இடம் மாறலாம்.</p>
 <p style="margin:8px 0 0">பயனுள்ளதாக இருந்ததா? ஆதரிக்க ஒரு காபி ☕ <a href="https://buymeacoffee.com/jssuthahar">buymeacoffee.com/jssuthahar</a> • <a href="https://github.com/jssuthahar/Tamil_Jathagam">GitHub</a></p>
 </div></footer>
-<script src="../assets/chat.js"></script>
 </body>
 </html>
 """
 
 
 if __name__ == "__main__":
+    import site_chrome
+    for f, pre in site_chrome.PAGES:
+        if (site_chrome.DOCS / f).exists():
+            site_chrome.apply(site_chrome.DOCS / f, pre)
     OUT.mkdir(exist_ok=True)
     for a in ARTICLES:
         (OUT / f"{a['slug']}.html").write_text(page(a), encoding="utf-8")
+        site_chrome.apply(OUT / f"{a['slug']}.html", "../")
         print("wrote", a["slug"])
-    urls = ["", "jathagam/", "porutham/", "rasi-palan/"] + [f"articles/{a['slug']}.html" for a in ARTICLES]
-    sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><priority>{'1.0' if u in ('', 'jathagam/', 'porutham/', 'rasi-palan/') else '0.8'}</priority></url>\n" for u in urls)
+    urls = ["", "jathagam/", "porutham/", "rasi-palan/"] + [f"articles/{a['slug']}.html" for a in ARTICLES] + ["calendar/", "panchangam/"] + [f"rasi/{x}/" for x in ("mesham", "rishabam", "mithunam", "kadagam", "simmam", "kanni", "thulam", "viruchigam", "dhanusu", "makaram", "kumbam", "meenam")] + ["privacy/"]
+    sm = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{DATE}</lastmod><changefreq>{'daily' if u.startswith(('rasi/', 'panchangam/')) or u == '' else 'monthly'}</changefreq><priority>{'1.0' if u in ('', 'jathagam/', 'porutham/', 'rasi-palan/') else '0.3' if u == 'privacy/' else '0.9' if u.startswith(('rasi/', 'panchangam/')) else '0.8'}</priority></url>\n" for u in urls)
     (Path(__file__).parent / "sitemap.xml").write_text(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     print("wrote sitemap.xml")

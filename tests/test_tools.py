@@ -41,6 +41,9 @@ def test_forecast_today_json():
     assert d["tarabalam"]["name"].endswith("தாரை")
     assert 1 <= d["chandrabalam"]["house_from_moon"] <= 12
     assert d["tone"] and d["periods"]["dasa"]
+    # Gowri panchangam: Tuesday day starts with Rogam, night with Soram; 8 + 8 parts
+    assert [g["name"] for g in d["gowri"]["day"]][:2] == ["ரோகம்", "லாபம்"] and d["gowri"]["night"][0]["name"] == "சோரம்"
+    assert len(d["gowri"]["night"]) == 8 and d["nalla_neram"]["day"]
 
 
 def test_forecast_month_json():

@@ -52,6 +52,11 @@ CHANDRA_BAD = {8: -2, 12: -1, 4: -0.5, 5: -0.5}
 RAHU = {0: 2, 1: 7, 2: 5, 3: 6, 4: 4, 5: 3, 6: 8}
 YAMA = {0: 4, 1: 3, 2: 2, 3: 1, 4: 7, 5: 6, 6: 5}
 KULI = {0: 6, 1: 5, 2: 4, 3: 3, 4: 2, 5: 1, 6: 7}
+# Gowri panchangam (Tamil): 8 day and 8 night parts from sunrise / sunset, by weekday (Sun first)
+GOWRI_TA = {"U": "உத்தி", "A": "அமிர்தம்", "R": "ரோகம்", "L": "லாபம்", "D": "தனம்", "S": "சுகம்", "C": "சோரம்", "V": "விஷம்"}
+GOWRI_GOOD = set("UALDS")
+GOWRI_DAY = ["UARLDSCV", "AVRLDSCU", "RLDSCUVA", "LDSCVUAR", "DSCUAVRL", "SCUVARLD", "CUVARLDS"]
+GOWRI_NIGHT = ["DSCVUARL", "SCUAVRLD", "CUVARLDS", "UARLDSCV", "AVRLDSCU", "RLDSCUVA", "LDSCUVAR"]
 DAY_LORD = ["Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Sun"]
 COLOUR = {"Sun": "சிவப்பு, ஆரஞ்சு", "Moon": "வெள்ளை", "Mars": "சிவப்பு", "Mercury": "பச்சை",
           "Jupiter": "மஞ்சள்", "Venus": "வெள்ளை, இளஞ்சிவப்பு", "Saturn": "நீலம்"}
@@ -158,6 +163,23 @@ def today(chart: dict, day: dt.date, lat: float, lon: float, tz: float, place: s
     seg = lambda k: f"{hm(rise + (k - 1) * part, tz)}–{hm(rise + k * part, tz)}"
     wd = day.weekday()
     mid = (rise + sset) / 2
+    sun_wd = (wd + 1) % 7
+    npart = (nrise - sset) / 8
+    gday = [(GOWRI_DAY[sun_wd][k], rise + k * part, rise + (k + 1) * part) for k in range(8)]
+    gnight = [(GOWRI_NIGHT[sun_wd][k], sset + k * npart, sset + (k + 1) * npart) for k in range(8)]
+    bad_day = {RAHU[wd] - 1, YAMA[wd] - 1}
+    def good_spans(rows, skip):
+        out = []
+        for k, (c, a, b) in enumerate(rows):
+            if c in GOWRI_GOOD and k not in skip:
+                if out and abs(out[-1][1] - a) < 1e-6:
+                    out[-1][1] = b
+                else:
+                    out.append([a, b])
+        return [f"{hm(a, tz)}–{hm(b, tz)}" for a, b in out]
+    gowri = {"day": [{"name": GOWRI_TA[c], "time": f"{hm(a, tz)}–{hm(b, tz)}", "good": c in GOWRI_GOOD} for c, a, b in gday],
+             "night": [{"name": GOWRI_TA[c], "time": f"{hm(a, tz)}–{hm(b, tz)}", "good": c in GOWRI_GOOD} for c, a, b in gnight]}
+    nalla = {"day": good_spans(gday, bad_day), "night": good_spans(gnight, set())}
     abhijit = f"{hm(mid - (sset - rise) / 30, tz)}–{hm(mid + (sset - rise) / 30, tz)}"
     # personal
     birth_nak, moon_sign = chart["nakshatra"]["index"], chart["rasi"]["sign"]
@@ -186,6 +208,7 @@ def today(chart: dict, day: dt.date, lat: float, lon: float, tz: float, place: s
         "yoga": pan["yoga_ta"], "karana": pan["karana_ta"],
         "rahu_kalam": seg(RAHU[wd]), "yamagandam": seg(YAMA[wd]), "kuligai": seg(KULI[wd]),
         "abhijit": abhijit if wd != 2 else None,
+        "nalla_neram": nalla, "gowri": gowri,
         "tarabalam": {"name": tara[0], "good": tara[1] > 0, "text": tara[2], "after_star_change": later},
         "chandrabalam": {"house_from_moon": ch, "good": ch in CHANDRA_GOOD, "text": CHANDRA[ch]},
         "chandrashtamam": [f"{dmy(a, tz)} – {dmy(b, tz)}" for a, b in ashtama],
@@ -205,6 +228,7 @@ def today_md(name: str, d: dict) -> str:
              f"- யோகம்: {d['yoga']}; கரணம்: {d['karana']}",
              f"- சூரிய உதயம் {d['sunrise']}, அஸ்தமனம் {d['sunset']}",
              f"- ராகு காலம் {d['rahu_kalam']}; எமகண்டம் {d['yamagandam']}; குளிகை {d['kuligai']}",
+             f"- நல்ல நேரம் (கௌரி, ராகு/எமகண்டம் நீக்கி): பகல் {', '.join(d['nalla_neram']['day'])}; இரவு {', '.join(d['nalla_neram']['night'])}",
              f"- அபிஜித் முகூர்த்தம்: {d['abhijit']}" if d["abhijit"] else "- அபிஜித் முகூர்த்தம்: புதன்கிழமை தவிர்க்கப்படுகிறது",
              "", "## உங்களுக்கு",
              f"- தாராபலம்: {tb['name']} – {tb['text']}" + (

@@ -11,11 +11,8 @@
 <link rel="canonical" href="https://jssuthahar.github.io/Tamil_Jathagam/">
 <link rel="alternate" hreflang="ta" href="https://jssuthahar.github.io/Tamil_Jathagam/">
 <link rel="alternate" hreflang="en" href="https://jssuthahar.github.io/Tamil_Jathagam/">
-<meta name="theme-color" content="#a3122a">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="தமிழ் ஜாதகம்">
+<link rel="alternate" hreflang="x-default" href="https://jssuthahar.github.io/Tamil_Jathagam/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"தமிழ் ஜாதகம்","alternateName":["Tamil Jathagam","Free Tamil Jathagam","Tamil Horoscope"],"url":"https://jssuthahar.github.io/Tamil_Jathagam/","inLanguage":["ta","en"],"publisher":{"@type":"Person","name":"jssuthahar","url":"https://github.com/jssuthahar"}}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tamil Jathagam">
 <meta property="og:title" content="இலவச தமிழ் ஜாதகம் • Free Tamil Jathagam &amp; Porutham">
@@ -31,7 +28,6 @@
 <meta name="twitter:image" content="https://jssuthahar.github.io/Tamil_Jathagam/assets/og.png">
 <meta name="twitter:title" content="Free Tamil Jathagam • இலவச தமிழ் ஜாதகம்">
 <meta name="twitter:description" content="Accurate Tamil horoscope, dasa, dosham and porutham in Tamil. Open-source Claude skill and agent.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <script type="application/ld+json">
 {
@@ -140,8 +136,43 @@ footer a{color:#7a0d1f;font-weight:600}
 .today-card{background:#fffdf5;border:2px solid #a3122a;border-radius:12px;padding:16px 18px;box-shadow:6px 6px 0 #f4b400;min-height:200px}
 @media(max-width:820px){.today-wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<!--tj:head-->
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#a3122a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="தமிழ் ஜாதகம்">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<!--/tj:head-->
 </head>
 <body>
+<!--tj:nav-->
+<a class="tj-skip" href="#main" data-en="Skip to content">உள்ளடக்கத்துக்குச் செல்</a>
+<nav class="tjnav" aria-label="முதன்மை மெனு (Main menu)">
+ <div class="tjnav-in">
+  <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="36" height="36"><span>தமிழ் ஜாதகம்<small>FREE TAMIL JATHAGAM</small></span></a>
+  <ul id="tjnav-menu">
+   <li><a href="#inru" data-k="today" data-en="Today">இன்று</a></li>
+   <li><a href="jathagam/" data-k="jathagam" data-en="Jathagam">ஜாதகம்</a></li>
+   <li><a href="porutham/" data-k="porutham" data-en="Matching">பொருத்தம்</a></li>
+   <li><a href="rasi-palan/" data-k="rasi-palan" data-en="Rasi palan">ராசி பலன்</a></li>
+   <li><a href="calendar/" data-k="calendar" data-en="Calendar">காலண்டர்</a></li>
+   <li><a href="panchangam/" data-k="panchangam" data-en="Panchangam">பஞ்சாங்கம்</a></li>
+   <li><a href="#learn" data-k="articles" data-en="Guides">கட்டுரைகள்</a></li>
+  </ul>
+  <div class="tjnav-act">
+   <button type="button" id="lang" class="langbtn" aria-label="Show in English">English</button>
+   <button type="button" class="tj-install" data-ask="install" aria-label="Install app">📲 <span class="lbl" data-en="App">App</span></button>
+   <button type="button" class="tjnav-me" aria-haspopup="menu" aria-expanded="false">👤 <span class="lbl" data-en="Start">தொடங்கு</span></button>
+   <button type="button" class="tjnav-burger" aria-expanded="false" aria-controls="tjnav-menu" aria-label="மெனு (Menu)">☰</button>
+  </div>
+ </div>
+</nav>
+<!--/tj:nav-->
 <header class="band cover">
  <div class="wrap">
   <div class="txt">
@@ -162,6 +193,7 @@ footer a{color:#7a0d1f;font-weight:600}
  </div>
 </header>
 
+<main id="main">
 <section class="band alt" id="inru" aria-labelledby="inru-h">
  <div class="wrap today-wrap">
   <div>
@@ -173,7 +205,26 @@ footer a{color:#7a0d1f;font-weight:600}
  </div>
 </section>
 
-<main>
+<section class="band" id="rasi-inru" aria-labelledby="rasi-inru-h">
+ <div class="wrap">
+  <h2 id="rasi-inru-h">இன்றைய ராசி பலன்: 12 ராசிகளுக்கும் <small style="font-size:.6em;color:#6b5a5d">(Today's rasi palan for all 12 signs)</small></h2>
+  <p style="margin:0 0 16px">இன்றைய சந்திரன், குரு, சனி நிலைகளை வைத்துக் கணக்கிட்டது. உங்கள் ராசியைத் தொட்டு, நட்சத்திரத்தையும் சேர்த்தால் உங்களுக்கே உரிய இன்றைய, மாத பலன் கிடைக்கும். <a href="rasi-palan/">இந்த வார ராசி பலன் →</a></p>
+  <div id="tj-rasi12" aria-live="polite"></div>
+  <p style="margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="btn s" href="calendar/">🗓️ தமிழ் காலண்டர் →</a><a class="btn s" href="panchangam/">📅 இன்றைய பஞ்சாங்கம், ராகு காலம், நல்ல நேரம் →</a></p>
+ </div>
+</section>
+
+<section class="band alt tj-appband" id="app" aria-labelledby="app-h">
+ <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+  <div style="max-width:560px"><h2 id="app-h" style="margin:0" data-en="Get the free app">📲 இலவச app பதிவிறக்கம்</h2>
+   <p style="margin:8px 0 0" data-en="Install on Android or iPhone: opens in one tap, works offline, today's forecast every morning. No Play Store login, no ads, under 1 MB.">Android, iPhone இரண்டிலும் நிறுவலாம்: ஒரே தொடுதலில் திறக்கும், இணையம் இல்லாமலும் வேலை செய்யும், தினமும் காலையில் இன்றைய பலன். விளம்பரம் இல்லை, 1 MB-க்கும் குறைவு.</p></div>
+  <div class="tjapp light">
+   <button type="button" class="tjapp-b" data-app="android"><span class="ic" aria-hidden="true">🤖</span><span><small data-en="Free app for">இலவச app</small><b>Android</b></span><span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan with your phone camera, then tap Install">கைபேசி கேமராவில் scan செய்து Install தொடுங்கள்</em></span></button>
+   <button type="button" class="tjapp-b" data-app="ios"><span class="ic" aria-hidden="true">📱</span><span><small data-en="Free app for">இலவச app</small><b>iPhone</b></span><span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan, open in Safari, Share → Add to Home Screen">Scan செய்து Safari-ல் திறந்து, Share → Add to Home Screen</em></span></button>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="features">
  <div class="wrap">
   <h2>என்ன கிடைக்கும் (What you get)</h2>
@@ -233,13 +284,46 @@ footer a{color:#7a0d1f;font-weight:600}
  </div>
 </section>
 </main>
-
-<footer class="band">
- <div class="wrap">
-  <p style="margin:0">ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. பிறப்பு விவரங்கள் உங்கள் கணினியிலேயே கணக்கிடப்படுகின்றன.</p>
-  <p style="margin:8px 0 0">இந்த ஜோதிடம் பயனுள்ளதாக இருந்ததா? ஆதரிக்க ஒரு காபி ☕ <a href="https://buymeacoffee.com/jssuthahar">buymeacoffee.com/jssuthahar</a> • <a href="https://github.com/jssuthahar/Tamil_Jathagam">GitHub</a> • MIT License</p>
+<!--tj:foot-->
+<footer class="tjfoot">
+ <div class="tjfoot-in">
+  <div class="tjfoot-brand">
+   <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="44" height="44" loading="lazy"><span>தமிழ் ஜாதகம்<small>Free Tamil Jathagam</small></span></a>
+   <p data-en="Free, open-source Tamil horoscope: jathagam, daily and monthly forecast, marriage matching. Calculated on your device with the Swiss Ephemeris method (Lahiri). No sign-up, no ads.">இலவச, திறந்த மூல தமிழ் ஜாதகம்: ஜாதகம், இன்றைய, மாத பலன், திருமணப் பொருத்தம். லஹிரி அயனாம்சத்தில் உங்கள் கைபேசியிலேயே கணக்கு. பதிவு இல்லை, விளம்பரம் இல்லை.</p>
+   <div class="tjapp" aria-label="App">
+    <button type="button" class="tjapp-b" data-app="android"><span class="ic" aria-hidden="true">🤖</span><span><small data-en="Free app for">இலவச app</small><b>Android</b></span>
+     <span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan with your phone camera, then tap Install">கைபேசி கேமராவில் scan செய்து Install தொடுங்கள்</em></span></button>
+    <button type="button" class="tjapp-b" data-app="ios"><span class="ic" aria-hidden="true">📱</span><span><small data-en="Free app for">இலவச app</small><b>iPhone</b></span>
+     <span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan, open in Safari, Share → Add to Home Screen">Scan செய்து Safari-ல் திறந்து, Share → Add to Home Screen</em></span></button>
+   </div>
+   <p class="tjfoot-coffee"><a href="https://buymeacoffee.com/jssuthahar" rel="noopener">☕ <span data-en="Buy me a coffee">ஒரு காபி வாங்கிக் கொடுங்கள்</span></a></p>
+  </div>
+  <div><h2 data-en="Tools">கருவிகள்</h2><ul>
+   <li><a href="#inru" data-en="How is today?">இன்று எப்படி?</a></li>
+   <li><a href="jathagam/" data-en="Jathagam calculator">ஜாதகம் கணிப்பு</a></li>
+   <li><a href="porutham/" data-en="Marriage matching">திருமணப் பொருத்தம்</a></li>
+   <li><a href="calendar/" data-en="Tamil calendar">தமிழ் காலண்டர்</a></li>
+   <li><a href="panchangam/" data-en="Today's panchangam">இன்றைய பஞ்சாங்கம்</a></li>
+   <li><a href="rasi-palan/" data-en="Weekly rasi palan">வார ராசி பலன்</a></li>
+   <li><a href="?ask=year" data-en="12-month plan">12 மாத பலன்</a></li>
+  </ul></div>
+  <div><h2 data-en="Guides">கட்டுரைகள்</h2><ul><li><a href="articles/chevvai-dosham.html">செவ்வாய் தோஷம்</a></li><li><a href="articles/thirumana-porutham.html">10 திருமணப் பொருத்தங்கள்</a></li><li><a href="articles/27-nakshatrangal.html">27 நட்சத்திரங்கள்</a></li><li><a href="articles/ezharai-sani.html">ஏழரைச் சனி</a></li><li><a href="articles/dasa-bhukti.html">தசா புக்தி</a></li></ul></div>
+  <div><h2 data-en="About">பற்றி</h2><ul>
+   <li><a href="https://github.com/jssuthahar/Tamil_Jathagam" rel="noopener">GitHub</a></li>
+   <li><a href="https://github.com/jssuthahar/Tamil_Jathagam#install--நிறுவுதல்" rel="noopener" data-en="Claude plugin">Claude plugin</a></li>
+   <li><a href="privacy/" data-en="Privacy">தனியுரிமை</a></li>
+   <li><a href="https://github.com/jssuthahar/Tamil_Jathagam/blob/main/LICENSE" rel="noopener">MIT License</a></li>
+   <li><a href="https://github.com/jssuthahar/Tamil_Jathagam/issues" rel="noopener" data-en="Feedback">கருத்து, புகார்</a></li>
+  </ul></div>
+ </div>
+ <nav class="tjfoot-rasi" aria-label="ராசி பலன் (Rasi palan)"><b data-en="Rasi palan today:">இன்றைய ராசி பலன்:</b> <a href="rasi/mesham/">♈ மேஷம்</a><a href="rasi/rishabam/">♉ ரிஷபம்</a><a href="rasi/mithunam/">♊ மிதுனம்</a><a href="rasi/kadagam/">♋ கடகம்</a><a href="rasi/simmam/">♌ சிம்மம்</a><a href="rasi/kanni/">♍ கன்னி</a><a href="rasi/thulam/">♎ துலாம்</a><a href="rasi/viruchigam/">♏ விருச்சிகம்</a><a href="rasi/dhanusu/">♐ தனுசு</a><a href="rasi/makaram/">♑ மகரம்</a><a href="rasi/kumbam/">♒ கும்பம்</a><a href="rasi/meenam/">♓ மீனம்</a></nav>
+ <div class="tjfoot-bot">
+  <p data-en="Astrology is guidance, not certainty. It does not replace medical, legal or financial advice.">ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. மருத்துவ, சட்ட, நிதி ஆலோசனைக்கு மாற்று அல்ல.</p>
+  <p>© 2026 Tamil Jathagam • <span data-en="Made with care for Tamil families">தமிழ் குடும்பங்களுக்காக அன்புடன்</span> 🪔</p>
  </div>
 </footer>
+<!--/tj:foot-->
+
 <script>
 {
 const S=['மேஷம்','ரிஷபம்','மிதுனம்','கடகம்','சிம்மம்','கன்னி','துலாம்','விருச்சிகம்','தனுசு','மகரம்','கும்பம்','மீனம்'];
@@ -255,5 +339,6 @@ document.getElementById('kt').innerHTML=h;
 <script src="assets/predict.js"></script>
 <script src="assets/forecast.js"></script>
 <script src="assets/chat.js"></script>
+<script src="assets/lang.js"></script>
 </body>
 </html>
