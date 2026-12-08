@@ -1,0 +1,20 @@
+{
+  "name": "tamil-jathagam",
+  "version": "1.0.0",
+  "description": "Tamil astrology (ஜாதகம்) skill and agent: accurate Swiss Ephemeris charts (Lahiri), panchangam, South Indian rasi/navamsa, Vimshottari dasa, doshams, yogas, transits, 10-porutham matching and Tamil readings.",
+  "author": {
+    "name": "jssuthahar"
+  },
+  "homepage": "https://jssuthahar.github.io/Tamil_Jathagam/",
+  "repository": "https://github.com/jssuthahar/Tamil_Jathagam",
+  "keywords": [
+    "tamil",
+    "jathagam",
+    "horoscope",
+    "astrology",
+    "jyotish",
+    "porutham",
+    "panchangam"
+  ],
+  "license": "MIT"
+}
