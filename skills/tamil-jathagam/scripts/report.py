@@ -167,7 +167,8 @@ def build(c: dict, rd: dict) -> str:
 <h2 style="margin-top:28px">யோகங்கள்</h2><div class="cards">{yog or '<p>குறிப்பிடத்தக்க யோகங்கள் இல்லை.</p>'}</div></div></section>
 {f'<section class="band alt" id="palan"><div class="wrap"><h2>பொதுப் பலன்கள்</h2><div class="cards">{palan}</div>' + (f'<p class="note" style="margin-top:16px">{e(rd["remedies"])}</p>' if rd.get("remedies") else "") + '</div></section>' if palan else ''}
 {f'<section class="band" id="kelvi"><div class="wrap"><h2>கேள்விகளுக்கு ஜாதகப் பதில்கள்</h2><div class="cards">{qs}</div></div></section>' if qs else ''}
-<footer class="band"><div class="wrap">{e(rd.get('note') or 'ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. மருத்துவ, சட்ட, நிதி முடிவுகளுக்கு அந்தந்த நிபுணர்களை அணுகவும்.')}</div></footer>
+<footer class="band"><div class="wrap">{e(rd.get('note') or 'ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. மருத்துவ, சட்ட, நிதி முடிவுகளுக்கு அந்தந்த நிபுணர்களை அணுகவும்.')}
+<p style="margin:10px 0 0">இந்த ஜோதிடம் பயனுள்ளதாக இருந்ததா? ஆதரிக்க ஒரு காபி ☕ <a href="https://buymeacoffee.com/jssuthahar" style="color:#a3122a;font-weight:600">buymeacoffee.com/jssuthahar</a></p></div></footer>
 </body></html>"""
 
 

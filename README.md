@@ -1,5 +1,7 @@
 # தமிழ் ஜாதகம் • Tamil Jathagam
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-a3122a)](https://buymeacoffee.com/jssuthahar)
+
 A free, open Claude **skill** and **agent** for Tamil astrology (ஜாதகம்). It computes accurate charts with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) instead of guessing, and answers in Tamil.
 
 இலவச தமிழ் ஜாதக skill மற்றும் agent. கிரக நிலைகளை ஊகிக்காமல் Swiss Ephemeris மூலம் லஹிரி அயனாம்சத்தில் துல்லியமாகக் கணக்கிட்டு, தமிழில் பலன் சொல்லும்.
@@ -64,6 +66,7 @@ skills/tamil-jathagam/
   assets/report.css      report styling
   examples/              readings.sample.json
 dist/                    tamil-jathagam-skill.zip (for claude.ai upload)
+LICENSE                  MIT
 ```
 
 ## Method
@@ -73,3 +76,12 @@ Sidereal zodiac with Lahiri (Chitrapaksha) ayanamsa, whole-sign houses from the 
 ## Disclaimer / குறிப்பு
 
 ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. The skill never predicts death, illness or disasters, and does not replace medical, legal or financial advice. Keep birth details private.
+
+## Support / ஆதரவு
+
+இந்த ஜோதிடம் உங்களுக்குப் பிடித்திருந்தால் ஒரு காபி வாங்கிக் கொடுத்து ஆதரியுங்கள் ☕
+If this tool helped you, you can support it at **[buymeacoffee.com/jssuthahar](https://buymeacoffee.com/jssuthahar)**.
+
+## License
+
+[MIT](LICENSE) © 2026 jssuthahar
