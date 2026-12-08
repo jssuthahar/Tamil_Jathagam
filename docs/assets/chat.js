@@ -9,7 +9,8 @@
   const PLACES = [["Chennai", 13.0827, 80.2707], ["Madurai", 9.9252, 78.1198], ["Coimbatore", 11.0168, 76.9558], ["Tiruchirappalli", 10.7905, 78.7047], ["Salem", 11.6643, 78.146], ["Tirunelveli", 8.7139, 77.7567], ["Thanjavur", 10.787, 79.1378], ["Pudukkottai", 10.3797, 78.8205], ["Vellore", 12.9165, 79.1325], ["Erode", 11.341, 77.7172], ["Tiruppur", 11.1085, 77.3411], ["Thoothukudi", 8.7642, 78.1348], ["Dindigul", 10.3673, 77.9803], ["Karur", 10.9601, 78.0766], ["Kanchipuram", 12.8342, 79.7036], ["Kumbakonam", 10.9617, 79.3881], ["Nagercoil", 8.1833, 77.4119], ["Kanyakumari", 8.0883, 77.5385], ["Sivakasi", 9.4533, 77.8024], ["Virudhunagar", 9.568, 77.9624], ["Ramanathapuram", 9.3639, 78.8395], ["Sivaganga", 9.8433, 78.4809], ["Karaikudi", 10.0735, 78.7732], ["Nagapattinam", 10.7672, 79.8449], ["Tiruvarur", 10.7661, 79.6344], ["Mayiladuthurai", 11.1018, 79.6521], ["Cuddalore", 11.748, 79.7714], ["Villupuram", 11.9401, 79.4861], ["Tiruvannamalai", 12.2253, 79.0747], ["Namakkal", 11.2189, 78.1674], ["Krishnagiri", 12.5186, 78.2137], ["Dharmapuri", 12.1211, 78.1582], ["Hosur", 12.7409, 77.8253], ["Ooty", 11.4102, 76.695], ["Theni", 10.0104, 77.4768], ["Perambalur", 11.232, 78.8806], ["Ariyalur", 11.1401, 79.0786], ["Puducherry", 11.9416, 79.8083], ["Kallakurichi", 11.7376, 78.9597], ["Tenkasi", 8.9594, 77.3152], ["Chengalpattu", 12.6819, 79.9888], ["Tiruvallur", 13.1231, 79.912], ["Ranipet", 12.9273, 79.3333], ["Tirupattur", 12.4955, 78.573], ["Bengaluru", 12.9716, 77.5946], ["Mumbai", 19.076, 72.8777], ["Delhi", 28.6139, 77.209], ["Hyderabad", 17.385, 78.4867], ["Kolkata", 22.5726, 88.3639], ["Thiruvananthapuram", 8.5241, 76.9366], ["Kochi", 9.9312, 76.2673], ["Mysuru", 12.2958, 76.6394], ["Tirupati", 13.6288, 79.4192], ["Pune", 18.5204, 73.8567], ["Colombo", 6.9271, 79.8612], ["Jaffna", 9.6615, 80.0255], ["Singapore", 1.3521, 103.8198], ["Kuala Lumpur", 3.139, 101.6869]];
   const ZONE8 = ["Singapore", "Kuala Lumpur"];
   const H = 36e5;
-  const KEY = { prof: "tj-last", now: "tj-now", log: "tj-chat", lang: "tj-lang" };
+  const KEY = { prof: "tj-last", star: "tj-star", now: "tj-now", log: "tj-chat", lang: "tj-lang", onb: "tj-onb" };
+  const SITE = "https://jssuthahar.github.io/Tamil_Jathagam/";
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -109,10 +110,10 @@
   const t = () => T[L()];
 
   // ------------------------------------------------------------ profile
-  const profile = () => store.get(KEY.prof);
+  const profile = () => store.get(KEY.prof) || store.get(KEY.star);
   function nowPlace() {
     const n = store.get(KEY.now); if (n) return n;
-    const p = profile(); if (p) return { name: placeName(p), lat: p.lat, lon: p.lon, tz: p.tz ?? 5.5 };
+    const p = profile(); if (p && p.lat != null) return { name: placeName(p), lat: p.lat, lon: p.lon, tz: p.tz ?? 5.5 };
     return { name: "Chennai", lat: 13.0827, lon: 80.2707, tz: 5.5 };
   }
   function placeName(p) { const x = PLACES[p.place]; return x ? x[0] : p.placeName || `${p.lat}, ${p.lon}`; }
@@ -120,8 +121,10 @@
   let chartCache = null;
   function chart() {
     const p = profile(); if (!p) return null;
-    const k = JSON.stringify(p);
-    if (!chartCache || chartCache.k !== k) chartCache = { k, r: window.Jathagam.compute(Object.assign({}, p, { on: new Date() })) };
+    const k = JSON.stringify(p), J = window.Jathagam;
+    if (!chartCache || chartCache.k !== k) chartCache = { k, r: p.lat == null
+      ? { starOnly: true, nakshatra: { i: p.nak, ta: J.NAK_TA[p.nak], en: J.NAK_EN[p.nak], pada: "" }, rasi: { sign: p.rasi, ta: J.RASI_TA[p.rasi] }, dasa: { list: [], cur: {} } }
+      : J.compute(Object.assign({}, p, { on: new Date() })) };
     return chartCache.r;
   }
 
@@ -162,7 +165,13 @@
       + `<span>🌅 ${d.sunrise} · 🌇 ${d.sunset}</span><span>🎨 ${esc(x.colour)}: <b>${esc(X.colour[d.dayLord])}</b></span>`
       + (per && per.dasa ? `<span>🪐 ${esc(x.dasa(PN(per.dasa), PN(per.bhukti), per.antara && PN(per.antara)))}</span>` : "") + `</div>`;
     h += `<blockquote class="tjc-kural"><span>${esc(mo.kural).replace("\n", "<br>")}</span><small>— ${esc(x.kural(mo.no))}</small><p>${esc(mo.meaning)}</p></blockquote>`;
-    h += `<p class="tjc-tip">✨ ${esc(mo.tip)}</p></div>`;
+    h += `<p class="tjc-tip">✨ ${esc(mo.tip)}</p>`;
+    if (personal) {
+      const X2 = X, lines = [`🌞 ${head} (${X.week[d.weekday]}, ${dmy(d.date)})`, `${TONE_IC[d.tone]} ${X.tone[d.tone]}`, `⭐ ${X2.tara[d.tara]}: ${X2.taraTxt[d.tara]}`,
+        `🌙 ${X.chandra[d.chandra]}`, `⏰ ${x.rahu}: ${d.rahu} • ${x.yama}: ${d.yama}`, d.abhijit ? `✅ ${x.abhijit}: ${d.abhijit}` : "", "", `📖 ${mo.kural.replace("\n", " ")}`];
+      h += shareBar(lines.filter((l) => l !== null).join("\n"));
+    }
+    h += `</div>`;
     return h;
   }
 
@@ -196,7 +205,15 @@
     h += calendar(m);
     if (m.ashtama.length) h += `<p class="tjc-alert">🌑 <b>${esc(x.ashtama)}:</b> ${esc(m.ashtama.map((a) => F.span(a[0], a[1], L())).join("; "))}</p>`;
     if (m.moves.length) h += `<div class="tjc-sec">🔄 ${esc(ww.planets)}</div><ol class="tjc-tl">${m.moves.map((v) => `<li><time>${esc(dm(v.date))}</time><span class="gl">${GLYPH[v.planet]}</span> ${esc(PN(v.planet))} → <b>${esc(X.rasi[v.sign])}</b> <small>(${v.house})</small></li>`).join("")}</ol>`;
+    h += shareBar([`📅 ${x.monthH(`${X.mon[m.m - 1]} ${m.y}`)}: ${TONE_IC[m.tone]} ${X.mtone[m.tone]}`, m.support.length ? `👍 ${m.support.map(([k, n]) => X.support[k](n)).join("; ")}` : "",
+      m.care.length ? `⚠️ ${m.care.map((k) => X.care[k]).join("; ")}` : "", m.good.length ? `✅ ${x.good}: ${m.good.join(", ")}` : "",
+      m.ashtama.length ? `🌑 ${x.ashtama}: ${m.ashtama.map((a) => F.span(a[0], a[1], L())).join("; ")}` : ""].filter(Boolean).join("\n"));
     return h + "</div>";
+  }
+  function shareBar(text) {
+    const en = L() === "en", tail = en ? `\n\nSee your own day and month free 👉 ${SITE}?utm_source=whatsapp` : `\n\nஉங்கள் இன்றைய, மாத பலனை இலவசமாகப் பாருங்கள் 👉 ${SITE}?utm_source=whatsapp`;
+    const full = text + tail;
+    return `<div class="tjc-share"><a class="wa" href="https://wa.me/?text=${encodeURIComponent(full)}" target="_blank" rel="noopener">🟢 ${en ? "Share on WhatsApp" : "WhatsApp-ல் பகிர்"}</a><button type="button" class="sh" data-share="${esc(full)}">🔗 ${en ? "Share" : "பகிர்"}</button></div>`;
   }
   function yearHTML(plan) {
     const X = window.JathagamForecast.TXT[L()], x = t();
@@ -209,7 +226,7 @@
   function overviewHTML(r) {
     const c = r.dasa.cur, x = t(), en = L() === "en";
     const tile = (ic, k, v) => `<div class="tjc-ov"><span>${ic}</span><small>${esc(k)}</small><b>${esc(v)}</b></div>`;
-    let h = `<div class="tjc-card"><div class="tjc-ovs">${tile("⬆️", en ? "Lagna" : "லக்னம்", en ? EN_R[r.lagna.sign] : r.lagna.ta)}${tile("🌙", en ? "Rasi" : "ராசி", en ? EN_R[r.rasi.sign] : r.rasi.ta)}${tile("⭐", en ? "Star" : "நட்சத்திரம்", `${en ? r.nakshatra.en : r.nakshatra.ta} ${r.nakshatra.pada}`)}</div>`;
+    let h = `<div class="tjc-card"><div class="tjc-ovs">${r.lagna ? tile("⬆️", en ? "Lagna" : "லக்னம்", en ? EN_R[r.lagna.sign] : r.lagna.ta) : ""}${tile("🌙", en ? "Rasi" : "ராசி", en ? EN_R[r.rasi.sign] : r.rasi.ta)}${tile("⭐", en ? "Star" : "நட்சத்திரம்", `${en ? r.nakshatra.en : r.nakshatra.ta} ${r.nakshatra.pada}`)}</div>`;
     if (c.dasa) h += `<p class="tjc-small">🪐 ${esc(x.ovNow(PN(c.dasa.lord), PN(c.bhukti.lord), dmy(c.bhukti.end)).trim())}</p>`;
     return h + "</div>";
   }
@@ -305,6 +322,18 @@
 .tjc-link{border:0;background:none;color:#a3122a;font-weight:700;font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
 .tjc ul{margin:4px 0;padding-left:20px}
 #tj-today .tjc-hero{margin:-16px -18px 12px;border-radius:10px 10px 0 0}
+.tjc-share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tjc-share a,.tjc-share button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;font-weight:700;font-size:14px;font-family:inherit;text-decoration:none;cursor:pointer}
+.tjc-share .wa{background:#25d366;color:#05371b;border:0}.tjc-share .sh{background:#fff;color:#7a0d1f;border:1.5px solid #e4c98a}
+#tj-rasi12{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+#tj-rasi12 .rz{position:relative;display:grid;gap:4px;justify-items:start;text-align:left;padding:14px 14px 12px;border-radius:16px;border:1.5px solid #f0e0b8;background:#fffdf5;color:#1d1013;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+#tj-rasi12 .rz:hover,#tj-rasi12 .rz:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(122,13,31,.14);border-color:#a3122a;outline:none}
+#tj-rasi12 .rz .zs{position:absolute;right:12px;top:8px;font-size:30px;color:#a3122a;opacity:.85}
+#tj-rasi12 .rz b{font:800 18px/1.2 Catamaran,"Noto Sans Tamil",sans-serif;color:#7a0d1f}
+#tj-rasi12 .rz small{font-size:13px;color:#5b4a4d;line-height:1.4}
+#tj-rasi12 .rz em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#a3122a;padding:1px 8px;border-radius:8px}
+#tj-rasi12 .rz.mine{border-color:#a3122a;box-shadow:0 0 0 2px #f4b400}
+#tj-rasi12 .rz.t0{background:linear-gradient(160deg,#eaf7ee,#fffdf5 60%)}#tj-rasi12 .rz.t3{background:linear-gradient(160deg,#fdecee,#fffdf5 60%)}
 @media(max-width:560px){.tjc{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0;box-shadow:none}.tjc-fab{right:12px;bottom:12px}.tjc-times{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:380px){.tjc-grid2{grid-template-columns:1fr}}
 @media print{.tjc,.tjc-fab{display:none!important}}
@@ -347,9 +376,10 @@
   function setLang(l) {
     lang = l === "en" ? "en" : "ta";
     if (window.TJLang) window.TJLang.set(lang); else { try { localStorage.setItem(KEY.lang, lang); } catch (e) {} }
-    labels(); renderHome();
+    labels(); renderHome(); navRefresh();
+    const lb = document.getElementById("lang"); if (lb && !window.TJLang) lb.textContent = lang === "en" ? "தமிழ்" : "English";
   }
-  document.addEventListener("tj-lang", (e) => { if (e.detail && e.detail !== lang) { lang = e.detail; labels(); renderHome(); } });
+  document.addEventListener("tj-lang", (e) => { if (e.detail && e.detail !== lang) { lang = e.detail; labels(); renderHome(); navRefresh(); } });
 
   function save() {
     const items = [...ui.log.querySelectorAll(".tjc-m")].slice(-40).map((n) => ({ c: n.classList.contains("me") ? "me" : "bot", h: n.dataset.keep || n.innerHTML }));
@@ -473,7 +503,7 @@
   function finish() {
     step = null;
     const p = { name: draft.name || "", gender: draft.gender || "F", y: draft.y, m: draft.m, d: draft.d, hh: draft.hh, mm: draft.mm, place: draft.place, lat: draft.lat, lon: draft.lon, tz: draft.tz, placeName: draft.placeName };
-    store.set(KEY.prof, p); store.del(KEY.now); chartCache = null;
+    store.set(KEY.prof, p); store.del(KEY.star); store.del(KEY.now); chartCache = null; navRefresh();
     const when = `${p.d}/${p.m}/${p.y}, ${String(p.hh).padStart(2, "0")}:${String(p.mm).padStart(2, "0")}, ${placeName(p)}`;
     bot(`<p>${esc(t().saved(when))}</p>`);
     bot(overviewHTML(chart()));
@@ -521,13 +551,14 @@
     if (k === "start" || k === "fresh") return startDetails();
     if (k === "calc") { location.href = new URL("jathagam/", ROOT).href; return; }
     if (k === "install") return installApp();
-    if (k === "forget") { [KEY.prof, KEY.now, KEY.log].forEach(store.del); chartCache = null; ui.log.innerHTML = ""; bot(`<p>${esc(x.forgot)}</p>`); renderHome(); return chips(); }
+    if (k === "forget") { [KEY.prof, KEY.star, KEY.now, KEY.log].forEach(store.del); chartCache = null; ui.log.innerHTML = ""; bot(`<p>${esc(x.forgot)}</p>`); renderHome(); navRefresh(); return chips(); }
     if (k === "thanks") { bot(`<p>${x.thanks}</p>`); return chips(); }
     if (k === "hello") { bot(`<p>${esc(x.hello(p && p.name))}</p>`); if (!p) return startDetails(); return chips(); }
     if (k === "place") { if (!p) return needDetails(); return ask("now"); }
     if (k === "unknown") { bot(`<p>${esc(x.unknown)}</p>`); return chips(); }
     const r = chart(); if (!r) return needDetails();
     const np = nowPlace();
+    if (r.starOnly && !["today", "tomorrow", "month", "next", "year"].includes(k)) { if (k === "chart") bot(overviewHTML(r)); bot(`<p>${esc(s().needFull)}</p>`); return startDetails(); }
     if (k === "today" || k === "tomorrow") {
       const day = localDay(np.tz, k === "tomorrow" ? 1 : 0);
       bot(dayHTML(F.today(r, day, np), p.name, np.name, (k === "today" ? x.todayH : x.tomorrowH)(p.name)));
@@ -560,6 +591,209 @@
     window.addEventListener("load", () => navigator.serviceWorker.register(new URL("sw.js", ROOT).href, { scope: new URL("./", ROOT).pathname }).catch(() => {}));
   }
 
+  // ------------------------------------------------------------ site menu and welcome dialog
+  const S = {
+    ta: {
+      welcome: "வணக்கம்! 🙏", sub: "உங்களுக்கான இன்றைய பலன், மாத பலன், 12 மாத திட்டம்: 30 வினாடிகளில் தொடங்கலாம். இலவசம், பதிவு தேவையில்லை.",
+      name: "உங்கள் பெயர்", namePh: "உதா: கவியா", next: "தொடரலாம் →", later: "பிறகு பார்க்கலாம்", back: "← பின்செல்",
+      how: (n) => `${n ? n + ", " : ""}எப்படித் தொடங்கலாம்?`,
+      optStar: "ராசி, நட்சத்திரம் மட்டும்", optStarS: "விரைவு: இன்றைய பலன், மாத பலன், சந்திராஷ்டமம்",
+      optDob: "பிறந்த தேதி, நேரம், ஊர்", optDobS: "முழு ஜாதகம்: லக்னம், தசா புக்தி, திருமணம், தொழில் காலங்களும்",
+      rasi: "உங்கள் ராசி", star: "உங்கள் நட்சத்திரம்", pick: "தேர்வு செய்யுங்கள்", pickRasi: "முதலில் ராசியைத் தேர்வு செய்யுங்கள்",
+      noStar: "ராசி, நட்சத்திரம் தெரியவில்லையா? பிறந்த விவரம் மூலம் கண்டுபிடிக்கலாம்",
+      date: "பிறந்த தேதி", time: "பிறந்த நேரம்", place: "பிறந்த ஊர்", gender: "பாலினம்", lat: "அட்சரேகை", lon: "தீர்க்கரேகை", other: "வேறு ஊர் (அட்ச/தீர்க்க ரேகை)",
+      save: "என் பலனைக் காட்டு ✨", errName: "", errStar: "ராசியும் நட்சத்திரமும் தேர்வு செய்யுங்கள்.", errDob: "பிறந்த தேதியும் நேரமும் தேவை.", errLL: "சரியான அட்ச, தீர்க்க ரேகை தாருங்கள்.",
+      priv: "உங்கள் விவரங்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும். எங்கும் அனுப்பப்படாது.",
+      hi: (n) => `வணக்கம் ${n}! உங்கள் இன்றைய பலன் தயார்.`, me: "தொடங்கு", close: "மூடு",
+      menu: { today: "🌞 இன்று எப்படி?", month: "📅 இந்த மாத பலன்", year: "📆 12 மாத திட்டம்", edit: "✏️ விவரம் மாற்று", full: "🪐 முழு ஜாதக விவரம் சேர்", forget: "🗑️ விவரங்களை நீக்கு" },
+      who: (p) => (p.lat != null ? `${p.d}/${p.m}/${p.y} • ${placeName(p)}` : `${window.Jathagam.RASI_TA[p.rasi]} ராசி • ${window.Jathagam.NAK_TA[p.nak]}`),
+      needFull: "இதற்கு பிறந்த தேதி, நேரம், ஊர் தேவை (லக்னம், தசை கணக்கிட). தருகிறீர்களா?",
+    },
+    en: {
+      welcome: "Welcome! 🙏", sub: "Your day, your month and a 12-month plan, in 30 seconds. Free, no sign-up.",
+      name: "Your name", namePh: "e.g. Kavya", next: "Continue →", later: "Maybe later", back: "← Back",
+      how: (n) => `${n ? n + ", h" : "H"}ow would you like to start?`,
+      optStar: "Just my rasi and star", optStarS: "Quick: today, this month, chandrashtamam",
+      optDob: "Birth date, time and place", optDobS: "Full jathagam: lagna, dasa, and timing for marriage and career too",
+      rasi: "Your rasi (Moon sign)", star: "Your nakshatra (star)", pick: "Choose", pickRasi: "Choose your rasi first",
+      noStar: "Don't know your rasi or star? Find them from your birth details",
+      date: "Date of birth", time: "Time of birth", place: "Place of birth", gender: "Gender", lat: "Latitude", lon: "Longitude", other: "Other place (lat/long)",
+      save: "Show my forecast ✨", errName: "", errStar: "Please choose your rasi and star.", errDob: "Date and time of birth are needed.", errLL: "Please give a valid latitude and longitude.",
+      priv: "Your details are saved only in this browser. Nothing is sent anywhere.",
+      hi: (n) => `Hello ${n}! Your day is ready.`, me: "Start", close: "Close",
+      menu: { today: "🌞 How is today?", month: "📅 This month", year: "📆 12-month plan", edit: "✏️ Change details", full: "🪐 Add full birth details", forget: "🗑️ Forget my details" },
+      who: (p) => (p.lat != null ? `${p.d}/${p.m}/${p.y} • ${placeName(p)}` : `${EN_R[p.rasi]} rasi • ${window.Jathagam.NAK_EN[p.nak]}`),
+      needFull: "This needs your birth date, time and place (for lagna and dasa). Shall we add them?",
+    },
+  };
+  const s = () => S[L()];
+  const isHome = () => !!document.getElementById("tj-today");
+
+  function toast(msg) {
+    const n = document.createElement("div"); n.className = "tj-toast"; n.setAttribute("role", "status"); n.textContent = msg;
+    document.body.appendChild(n); setTimeout(() => n.remove(), 3200);
+  }
+
+  let ob = { step: 1, name: "" };
+  async function onboard(startAt, rasi) {
+    await ready();
+    if (typeof HTMLDialogElement !== "function") return open("start");
+    let dlg = document.getElementById("tjo");
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.id = "tjo"; dlg.className = "tjo"; dlg.setAttribute("aria-labelledby", "tjo-h");
+      document.body.appendChild(dlg);
+      dlg.addEventListener("cancel", () => store.set(KEY.onb, 1));
+    }
+    const p = profile();
+    ob = { step: startAt || 1, name: (p && p.name) || ob.name || "", rasi };
+    store.set(KEY.onb, 1);
+    paint(dlg);
+    if (!dlg.open) dlg.showModal();
+  }
+  function paint(dlg) {
+    const x = s(), J = window.Jathagam, en = L() === "en", st = ob.step;
+    const dots = [1, 2, 3].map((i) => `<i class="${(st === "star" || st === "dob" ? 3 : st) >= i ? "on" : ""}"></i>`).join("");
+    let body = "";
+    if (st === 1) {
+      body = `<label for="tjo-name">${esc(x.name)}</label><input id="tjo-name" autocomplete="given-name" placeholder="${esc(x.namePh)}" value="${esc(ob.name)}" maxlength="60">
+<div class="tjo-btns"><button type="button" class="p" data-go="2">${esc(x.next)}</button><button type="button" class="l" data-go="close">${esc(x.later)}</button></div>`;
+    } else if (st === 2) {
+      body = `<h3>${esc(x.how(ob.name))}</h3><div class="tjo-opt">
+<button type="button" data-go="star"><span class="ic">⭐</span><b>${esc(x.optStar)}</b><small>${esc(x.optStarS)}</small></button>
+<button type="button" data-go="dob"><span class="ic">📅</span><b>${esc(x.optDob)}</b><small>${esc(x.optDobS)}</small></button></div>
+<div class="tjo-btns"><button type="button" class="l" data-go="1">${esc(x.back)}</button></div>`;
+    } else if (st === "star") {
+      const rs = (en ? EN_R : J.RASI_TA).map((r, i) => `<option value="${i}">${esc(r)}</option>`).join("");
+      body = `<div class="row"><div><label for="tjo-rasi">${esc(x.rasi)}</label><select id="tjo-rasi"><option value="">${esc(x.pick)}</option>${rs}</select></div>
+<div><label for="tjo-star">${esc(x.star)}</label><select id="tjo-star" disabled><option value="">${esc(x.pickRasi)}</option></select></div></div>
+<p class="hint"><button type="button" class="tjo-linkbtn" data-go="dob" style="border:0;background:none;color:#a3122a;text-decoration:underline;font:inherit;cursor:pointer;padding:0">${esc(x.noStar)}</button></p>
+<p class="tjo-err" role="alert"></p><div class="tjo-btns"><button type="button" class="p" data-save="star">${esc(x.save)}</button><button type="button" class="l" data-go="2">${esc(x.back)}</button></div>`;
+    } else if (st === "dob") {
+      const pl = PLACES.map((q, i) => `<option value="${i}">${esc(q[0])}</option>`).join("") + `<option value="x">${esc(x.other)}</option>`;
+      const g = en ? ["Female", "Male"] : ["பெண்", "ஆண்"];
+      body = `<div class="row"><div><label for="tjo-date">${esc(x.date)}</label><input id="tjo-date" type="date" min="1900-01-01" max="2100-12-31"></div>
+<div><label for="tjo-time">${esc(x.time)}</label><input id="tjo-time" type="time"></div></div>
+<div class="row"><div><label for="tjo-place">${esc(x.place)}</label><select id="tjo-place">${pl}</select></div>
+<div><label for="tjo-g">${esc(x.gender)}</label><select id="tjo-g"><option value="F">${esc(g[0])}</option><option value="M">${esc(g[1])}</option></select></div></div>
+<div class="row" id="tjo-ll" hidden><div><label for="tjo-lat">${esc(x.lat)}</label><input id="tjo-lat" inputmode="decimal" placeholder="10.38"></div><div><label for="tjo-lon">${esc(x.lon)}</label><input id="tjo-lon" inputmode="decimal" placeholder="78.82"></div></div>
+<p class="tjo-err" role="alert"></p><div class="tjo-btns"><button type="button" class="p" data-save="dob">${esc(x.save)}</button><button type="button" class="l" data-go="2">${esc(x.back)}</button></div>`;
+    }
+    dlg.innerHTML = `<div class="tjo-top"><button type="button" class="tjo-x" data-go="close" aria-label="${esc(x.close)}">✕</button>
+<img src="${new URL("icons/icon-192.png", ROOT).href}" alt="" width="64" height="64"><h2 id="tjo-h">${esc(st === 1 ? x.welcome : ob.name ? (en ? "Hi " : "வணக்கம் ") + ob.name + " 🙏" : x.welcome)}</h2><p>${esc(x.sub)}</p><div class="tjo-dots" aria-hidden="true">${dots}</div></div>
+<div class="tjo-body">${body}<div class="tjo-priv">🔒 <span>${esc(x.priv)}</span></div></div>`;
+    dlg.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(dlg, b.dataset.go)));
+    dlg.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => saveOb(dlg, b.dataset.save)));
+    const nm = dlg.querySelector("#tjo-name");
+    if (nm) { nm.addEventListener("keydown", (e) => { if (e.key === "Enter") go(dlg, "2"); }); setTimeout(() => nm.focus(), 30); }
+    const rs = dlg.querySelector("#tjo-rasi");
+    if (rs) rs.addEventListener("change", () => {
+      const sel = dlg.querySelector("#tjo-star"), r = rs.value;
+      if (r === "") { sel.disabled = true; sel.innerHTML = `<option value="">${esc(x.pickRasi)}</option>`; return; }
+      const opts = [];
+      for (let i = 0; i < 27; i++) if ([1, 2, 3, 4].some((pd) => J.starSign(i, pd) === +r)) opts.push(`<option value="${i}">${esc(en ? J.NAK_EN[i] : J.NAK_TA[i])}</option>`);
+      sel.innerHTML = `<option value="">${esc(x.pick)}</option>` + opts.join(""); sel.disabled = false; sel.focus();
+    });
+    if (rs && ob.rasi != null) { rs.value = String(ob.rasi); rs.dispatchEvent(new Event("change")); }
+    const pl = dlg.querySelector("#tjo-place");
+    if (pl) { const prev = profile(); if (prev && prev.place != null) pl.value = prev.place; pl.addEventListener("change", () => { dlg.querySelector("#tjo-ll").hidden = pl.value !== "x"; }); }
+  }
+  function go(dlg, to) {
+    const nm = dlg.querySelector("#tjo-name"); if (nm) ob.name = nm.value.trim().slice(0, 60);
+    if (to === "close") { dlg.close(); return; }
+    ob.step = /^\d$/.test(to) ? +to : to; paint(dlg);
+  }
+  function saveOb(dlg, kind) {
+    const x = s(), err = dlg.querySelector(".tjo-err");
+    if (kind === "star") {
+      const r = dlg.querySelector("#tjo-rasi").value, n = dlg.querySelector("#tjo-star").value;
+      if (r === "" || n === "") { err.textContent = x.errStar; return; }
+      store.set(KEY.star, { name: ob.name, rasi: +r, nak: +n }); store.del(KEY.prof);
+    } else {
+      const dv = dlg.querySelector("#tjo-date").value, tv = dlg.querySelector("#tjo-time").value, pv = dlg.querySelector("#tjo-place").value;
+      if (!dv || !tv) { err.textContent = x.errDob; return; }
+      const [y, m, d] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
+      let lat, lon, tz = 5.5, placeNm;
+      if (pv === "x") {
+        lat = parseFloat(dlg.querySelector("#tjo-lat").value); lon = parseFloat(dlg.querySelector("#tjo-lon").value);
+        if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 66 || Math.abs(lon) > 180) { err.textContent = x.errLL; return; }
+        placeNm = `${lat}, ${lon}`;
+      } else { const q = PLACES[+pv]; lat = q[1]; lon = q[2]; tz = ZONE8.includes(q[0]) ? 8 : 5.5; }
+      store.set(KEY.prof, { name: ob.name, gender: dlg.querySelector("#tjo-g").value, y, m, d, hh, mm, place: pv, lat, lon, tz, placeName: placeNm });
+      store.del(KEY.star);
+    }
+    store.del(KEY.now); chartCache = null; dlg.close();
+    const p = profile();
+    toast(x.hi(p.name || (L() === "en" ? "friend" : "நண்பரே")));
+    navRefresh(); renderHome();
+    if (isHome()) document.getElementById("inru").scrollIntoView({ behavior: "smooth", block: "start" });
+    else open("today");
+  }
+
+  // menu
+  function navRefresh() {
+    const me = document.querySelector(".tjnav-me"); if (!me) return;
+    const p = profile(), x = s();
+    if (p && p.name) me.innerHTML = `<span class="ini" aria-hidden="true">${esc(p.name.trim()[0].toUpperCase())}</span><span class="lbl">${esc(p.name.length > 12 ? p.name.slice(0, 11) + "…" : p.name)}</span>`;
+    else if (p) me.innerHTML = `<span class="ini" aria-hidden="true">🙂</span><span class="lbl">${esc(L() === "en" ? "Me" : "நான்")}</span>`;
+    else me.innerHTML = `👤 <span class="lbl">${esc(x.me)}</span>`;
+    document.querySelectorAll(".tj-install").forEach((b) => (b.hidden = isStandalone()));
+  }
+  function navInit() {
+    const nav = document.querySelector(".tjnav"); if (!nav) return;
+    const path = location.pathname.replace(/index\.html$/, "");
+    nav.querySelectorAll("ul a").forEach((a) => {
+      const k = a.dataset.k, hit = k === "jathagam" ? /\/jathagam\/$/.test(path) : k === "porutham" ? /\/porutham\/$/.test(path) : k === "rasi-palan" ? /\/rasi-palan\/$/.test(path) : k === "articles" ? /\/articles\//.test(path) : false;
+      if (hit) a.setAttribute("aria-current", "page");
+      a.addEventListener("click", () => { nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); });
+    });
+    const burger = nav.querySelector(".tjnav-burger");
+    burger.addEventListener("click", () => { const o = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", String(o)); });
+    const lb = document.getElementById("lang");
+    if (lb && !window.TJLang) lb.textContent = L() === "en" ? "தமிழ்" : "English";
+    if (lb) lb.addEventListener("click", () => setLang(L() === "en" ? "ta" : "en"));
+    nav.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => (b.dataset.ask === "install" ? installApp() : open(b.dataset.ask))));
+    const me = nav.querySelector(".tjnav-me");
+    const pop = document.createElement("div"); pop.className = "tjnav-pop"; pop.setAttribute("role", "menu"); nav.appendChild(pop);
+    const closePop = () => { pop.classList.remove("on"); me.setAttribute("aria-expanded", "false"); };
+    me.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const p = profile();
+      if (!p) return onboard(1);
+      const x = s(), items = ["today", "month", "year", "edit"].concat(p.lat == null ? ["full"] : [], ["forget"]);
+      pop.innerHTML = `<div class="who"><b>${esc(p.name || (L() === "en" ? "My forecast" : "என் பலன்"))}</b>${esc(x.who(p))}</div>` +
+        items.map((k) => `<button type="button" role="menuitem" data-m="${k}"${k === "forget" ? ' class="danger"' : ""}>${esc(x.menu[k])}</button>`).join("");
+      pop.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => {
+        closePop(); const k = b.dataset.m;
+        if (k === "edit") return onboard(1);
+        if (k === "full") return onboard("dob");
+        if (k === "forget") { [KEY.prof, KEY.star, KEY.now, KEY.log].forEach(store.del); chartCache = null; if (ui) ui.log.innerHTML = ""; navRefresh(); renderHome(); return toast(t().forgot); }
+        open(k);
+      }));
+      pop.classList.toggle("on"); me.setAttribute("aria-expanded", String(pop.classList.contains("on")));
+      const f = pop.querySelector("button"); if (f) f.focus();
+    });
+    document.addEventListener("click", (e) => { if (!pop.contains(e.target)) closePop(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closePop(); nav.classList.remove("open"); } });
+    navRefresh();
+  }
+
+  const ZS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+  function rasi12HTML(day, np) {
+    const F = window.JathagamForecast, J = window.Jathagam, X = F.TXT[L()], en = L() === "en", p = profile();
+    const d0 = F.today({ nakshatra: { i: 0 }, rasi: { sign: 0 }, dasa: { list: [] } }, day, np);
+    const moon = (d0.chandra - 1) % 12, now = new Date(), js = Math.floor(J.sidereal("Jupiter", now) / 30), ss = Math.floor(J.sidereal("Saturn", now) / 30);
+    const hf = (a, b) => ((b - a + 12) % 12) + 1;
+    const cards = [];
+    for (let r = 0; r < 12; r++) {
+      const ch = hf(r, moon), jh = hf(r, js), sh = hf(r, ss);
+      let sc = [1, 3, 6, 7, 10, 11].includes(ch) ? 1 : { 8: -2, 12: -1, 4: -0.5, 5: -0.5 }[ch] || 0;
+      sc += [2, 5, 7, 9, 11].includes(jh) ? 1 : 0; sc += [3, 6, 11].includes(sh) ? 0.5 : [12, 1, 2, 8].includes(sh) ? -0.5 : 0;
+      const tn = sc >= 2 ? 0 : sc >= 1 ? 1 : sc >= -0.5 ? 2 : 3, mine = p && p.rasi === r || (p && p.lat != null && chart() && chart().rasi.sign === r);
+      cards.push(`<button type="button" class="rz t${tn}${mine ? " mine" : ""}" data-rasi="${r}"><span class="zs" aria-hidden="true">${ZS[r]}</span><b>${esc(en ? EN_R[r] : J.RASI_TA[r])}</b>${mine ? `<em>${en ? "Your rasi" : "உங்கள் ராசி"}</em>` : ""}<span class="tjc-tone t${tn}">${TONE_IC[tn]} ${esc(X.mtone[tn])}</span><small>${esc(ch === 8 ? (en ? "Chandrashtamam today" : "இன்று சந்திராஷ்டமம்") : X.chandra[ch])}</small></button>`);
+    }
+    return cards.join("");
+  }
+
   // ------------------------------------------------------------ home page card
   async function renderHome() {
     const box = document.getElementById("tj-today"); if (!box) return;
@@ -579,15 +813,27 @@
     }
     h += `<div class="tjc-w"><button type="button" class="tj-install" data-ask="install"${isStandalone() ? " hidden" : ""}>${esc(x.chips.install)}</button></div>`;
     box.innerHTML = h;
-    box.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => open(b.dataset.ask)));
+    box.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => (b.dataset.ask === "start" ? onboard(1) : b.dataset.ask === "install" ? installApp() : open(b.dataset.ask))));
+    const rz = document.getElementById("tj-rasi12");
+    if (rz) {
+      rz.innerHTML = rasi12HTML(day, np);
+      rz.querySelectorAll("[data-rasi]").forEach((b) => b.addEventListener("click", () => onboard("star", +b.dataset.rasi)));
+    }
   }
 
   function init() {
-    build();
+    build(); navInit();
     const q = new URLSearchParams(location.search).get("ask");
     renderHome().catch(() => {});
     if (q && T.ta.chips[q]) open(q);
+    else if (isHome() && !profile() && !store.get(KEY.onb) && !/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) setTimeout(() => { if (!profile()) onboard(1); }, 1800);
+    document.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-share]"); if (!b) return;
+      const text = b.dataset.share;
+      if (navigator.share) { try { await navigator.share({ text }); } catch (er) {} return; }
+      try { await navigator.clipboard.writeText(text); toast(L() === "en" ? "Copied. Paste it anywhere to share." : "நகலெடுத்தேன். எங்கும் ஒட்டிப் பகிரலாம்."); } catch (er) {}
+    });
   }
-  window.TJChat = { open, install: installApp };
+  window.TJChat = { open, install: installApp, onboard };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();

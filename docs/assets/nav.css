@@ -1,0 +1,90 @@
+/* Site menu and welcome dialog. MIT License. */
+.tjnav{position:sticky;top:0;z-index:9000;background:linear-gradient(90deg,#6e0b1c,#a3122a 60%,#b8163a);color:#fff;box-shadow:0 2px 12px rgba(60,0,10,.25);font-family:"Noto Sans Tamil",Catamaran,system-ui,sans-serif}
+.tjnav-in{max-width:1180px;margin:0 auto;padding:0 max(3vw,12px);display:flex;align-items:center;gap:10px;min-height:62px}
+.tjnav a{color:#fff;text-decoration:none}
+.tjnav .brand{display:flex;align-items:center;gap:10px;font:800 19px/1.1 Catamaran,"Noto Sans Tamil",sans-serif;white-space:nowrap;margin-right:8px}
+.tjnav .brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 2px #f4b400}
+.tjnav .brand small{display:block;font:600 11px/1 "Noto Sans Tamil",sans-serif;color:#ffd76a;letter-spacing:.04em}
+.tjnav ul{display:flex;gap:2px;list-style:none;margin:0;padding:0;flex:1}
+.tjnav li a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:20px;font-weight:600;font-size:15px;white-space:nowrap}
+.tjnav li a:hover{background:rgba(255,255,255,.12)}
+.tjnav li a[aria-current=page]{background:#f4b400;color:#3b0610}
+.tjnav-act{display:flex;align-items:center;gap:6px;margin-left:auto}
+.tjnav-act button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(255,215,106,.7);background:rgba(255,255,255,.08);color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tjnav-act button:hover{background:rgba(255,255,255,.18)}
+.tjnav-act .tjnav-me{background:#fff8dc;color:#7a0d1f;border-color:#f4b400}
+.tjnav-me .ini{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#a3122a;color:#fff;font-size:13px;font-weight:800}
+.tjnav button:focus-visible,.tjnav a:focus-visible{outline:3px solid #f4b400;outline-offset:2px}
+.tjnav-burger{display:none!important}
+.tjnav-pop{position:absolute;right:max(3vw,12px);top:58px;min-width:230px;background:#fffdf5;color:#1d1013;border-radius:14px;box-shadow:0 14px 40px rgba(60,0,10,.3),0 0 0 1px #f0e0b8;padding:6px;display:none}
+.tjnav-pop.on{display:block}
+.tjnav-pop .who{padding:10px 12px;border-bottom:1px solid #f0e0b8;margin-bottom:4px;font-size:13px;color:#6b5a5d}
+.tjnav-pop .who b{display:block;font-size:16px;color:#7a0d1f}
+.tjnav-pop button{display:flex;width:100%;align-items:center;gap:10px;min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;color:#1d1013;font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.tjnav-pop button:hover{background:#fff4cc}
+.tjnav-pop .danger{color:#a3122a}
+.tjnav + header{border-top:0!important}
+@media(max-width:980px){
+ .tjnav .brand small{display:none}
+ .tjnav-burger{display:inline-flex!important;order:3}
+ .tjnav ul{display:none;position:absolute;left:0;right:0;top:62px;flex-direction:column;gap:0;padding:8px max(3vw,12px) 14px;background:#7a0d1f;box-shadow:0 12px 24px rgba(60,0,10,.3)}
+ .tjnav.open ul{display:flex}
+ .tjnav li a{min-height:48px;font-size:17px;border-radius:10px}
+ .tjnav-act .lbl{display:none}
+}
+@media(max-width:420px){.tjnav .brand span{font-size:16px}.tjnav-act button{padding:0 10px}.tjnav .brand img{width:30px;height:30px}}
+@media print{.tjnav,.tjo{display:none!important}}
+
+/* Welcome dialog */
+.tjo{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:22px;background:#fffdf5;color:#1d1013;box-shadow:0 30px 80px rgba(60,0,10,.45);font:16px/1.55 "Noto Sans Tamil",Catamaran,system-ui,sans-serif;overflow:auto}
+.tjo::backdrop{background:rgba(40,5,12,.55);backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:no-preference){.tjo[open]{animation:tjoIn .28s ease-out}@keyframes tjoIn{from{opacity:0;transform:translateY(18px) scale(.97)}}}
+.tjo-top{position:relative;padding:26px 24px 20px;background:linear-gradient(135deg,#a3122a,#6e0b1c);color:#fff;text-align:center}
+.tjo-top img{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 3px #f4b400,0 8px 20px rgba(0,0,0,.25)}
+.tjo-top h2{margin:12px 0 4px;color:#fff;font:800 24px/1.2 Catamaran,"Noto Sans Tamil",sans-serif}
+.tjo-top p{margin:0 auto;color:#ffe3a0;font-size:14.5px;max-width:34em}
+.tjo-x{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,215,106,.7);background:rgba(255,255,255,.1);color:#fff;font-size:18px;cursor:pointer}
+.tjo-dots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.tjo-dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);transition:width .2s}
+.tjo-dots i.on{width:22px;background:#f4b400}
+.tjo-body{padding:22px 24px 24px}
+.tjo-body h3{margin:0 0 6px;font-size:19px;color:#7a0d1f}
+.tjo-body .hint{font-size:13.5px;color:#6b5a5d;margin:6px 0 0}
+.tjo label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px;color:#3b2a2d}
+.tjo input,.tjo select{width:100%;min-height:48px;padding:0 14px;border:1.5px solid #e4c98a;border-radius:12px;background:#fff;color:#1d1013;font:inherit;font-size:16px}
+.tjo input:focus,.tjo select:focus{outline:none;border-color:#a3122a;box-shadow:0 0 0 3px rgba(163,18,42,.15)}
+.tjo .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tjo-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.tjo-btns .p{flex:1;min-height:50px;border:0;border-radius:25px;background:linear-gradient(135deg,#c0183a,#7a0d1f);color:#fff;font:700 17px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(122,13,31,.3)}
+.tjo-btns .s{min-height:50px;padding:0 18px;border:1.5px solid #e4c98a;border-radius:25px;background:#fff;color:#7a0d1f;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.tjo-btns .l{border:0;background:none;color:#6b5a5d;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.tjo-opt{display:grid;gap:12px;margin-top:14px}
+.tjo-opt button{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center;text-align:left;padding:16px;border-radius:16px;border:1.5px solid #f0e0b8;background:linear-gradient(135deg,#fff,#fff8e6);color:#1d1013;font:inherit;cursor:pointer}
+.tjo-opt button:hover,.tjo-opt button:focus-visible{border-color:#a3122a;box-shadow:0 6px 18px rgba(122,13,31,.15);outline:none}
+.tjo-opt .ic{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff4cc;font-size:26px}
+.tjo-opt b{font-size:16.5px;color:#7a0d1f}.tjo-opt small{color:#5b4a4d;font-size:13.5px}
+.tjo-err{color:#a3122a;font-size:14px;margin:10px 0 0;min-height:1em}
+.tjo-priv{display:flex;gap:8px;align-items:flex-start;margin-top:16px;padding:10px 12px;border-radius:12px;background:#f1faf3;color:#0d5a26;font-size:13px}
+.tjo button:focus-visible{outline:3px solid #f4b400;outline-offset:2px}
+.tj-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9500;padding:12px 20px;border-radius:24px;background:#1d1013;color:#fff;font:600 15px/1.3 "Noto Sans Tamil",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+@media(max-width:480px){.tjo .row{grid-template-columns:1fr}.tjo-top{padding:22px 18px 16px}.tjo-body{padding:18px}}
+
+/* Footer */
+.tj-skip{position:absolute;left:-999px;top:8px;z-index:9999;padding:10px 16px;border-radius:8px;background:#f4b400;color:#1d1013;font-weight:700}
+.tj-skip:focus{left:8px}
+.tjfoot{background:#2a070f;color:#f6e7d8;border-top:6px solid #f4b400;font:15px/1.6 "Noto Sans Tamil",Catamaran,system-ui,sans-serif}
+.tjfoot a{color:#ffd76a;text-decoration:none}.tjfoot a:hover{text-decoration:underline}
+.tjfoot-in{max-width:1180px;margin:0 auto;padding:44px max(5vw,16px) 26px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.tjfoot h2{margin:4px 0 10px;color:#fff;font:800 16px/1.2 Catamaran,"Noto Sans Tamil",sans-serif;letter-spacing:.03em}
+.tjfoot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tjfoot .brand{display:flex;align-items:center;gap:12px;color:#fff;font:800 21px/1.1 Catamaran,"Noto Sans Tamil",sans-serif}
+.tjfoot .brand img{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 2px #f4b400}
+.tjfoot .brand small{display:block;font:600 12px/1.2 "Noto Sans Tamil",sans-serif;color:#ffd76a}
+.tjfoot-brand p{margin:12px 0 0;color:#e9d6c6;font-size:14.5px;max-width:36em}
+.tjfoot-coffee a{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:21px;background:#f4b400;color:#2a070f!important;font-weight:700}
+.tjfoot-bot{max-width:1180px;margin:0 auto;padding:16px max(5vw,16px) 26px;border-top:1px solid rgba(255,215,106,.2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13.5px;color:#cdb8a8}
+.tjfoot-bot p{margin:0;max-width:none}
+@media(max-width:900px){.tjfoot-in{grid-template-columns:1fr 1fr}.tjfoot-brand{grid-column:1/-1}}
+@media(max-width:480px){.tjfoot-in{grid-template-columns:1fr}}
+@media print{.tjfoot{display:none}}
+.tjnav .tjnav-act #lang{position:static;margin:0;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid rgba(255,215,106,.7);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:14px;line-height:1;box-shadow:none}

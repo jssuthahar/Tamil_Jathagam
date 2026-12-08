@@ -1,10 +1,10 @@
 /* Offline support for the Tamil Jathagam app. Pages: network first, then cache.
  * Scripts, styles and images: cache first, refreshed in the background. MIT License. */
-const VERSION = "tj-v1.2.1";
+const VERSION = "tj-v1.3.0";
 const CORE = [
   "./", "./index.html", "./jathagam/", "./porutham/", "./rasi-palan/", "./manifest.webmanifest",
   "./assets/astronomy.browser.min.js", "./assets/jathagam.js", "./assets/predict.js", "./assets/forecast.js",
-  "./assets/chat.js", "./assets/calc.js", "./assets/rasipalan.js", "./assets/lang.js", "./assets/site.css",
+  "./assets/chat.js", "./assets/nav.css", "./privacy/", "./assets/calc.js", "./assets/rasipalan.js", "./assets/lang.js", "./assets/site.css",
   "./icons/icon-192.png", "./icons/icon-512.png",
 ];
 self.addEventListener("install", (e) => {

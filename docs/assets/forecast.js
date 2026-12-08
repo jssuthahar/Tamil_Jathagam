@@ -92,7 +92,7 @@
   function monthPlan(r, first, months, place) {
     const tz = place.tz ?? 5.5, ms = r.rasi.sign, birth = r.nakshatra.i;
     const firstD = new Date(Date.UTC(first.y, first.m - 1, 1));
-    const tl = PR.build(r, firstD, 1, Math.ceil(months / 12) + 1);
+    const tl = r.P ? PR.build(r, firstD, 1, Math.ceil(months / 12) + 1) : []; // star-only profiles: transits only
     const out = [];
     let y = first.y, m = first.m;
     for (let i = 0; i < months; i++) {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (2026-12)
+### Website
+- Site-wide menu (logo, pages, language, install app, your profile) and a full footer on every page; privacy page and 404 page.
+- Welcome dialog on the first visit: name, then either rasi + nakshatra (quick) or birth date, time and place (full). Saved only in the browser; change or forget from the menu.
+- Today's rasi palan for all 12 rasis on the home page; tap your rasi to personalise.
+- WhatsApp and native share on day and month cards.
+- SEO: shared head tags (robots, icons, preconnect), WebSite schema, x-default hreflang, privacy page in the sitemap; `docs/site_chrome.py` keeps menu, footer and head in sync.
+
 ## 1.2.0 (2026-12)
 ### Added
 - **How is today (இன்று எப்படி?):** `forecast.py today` gives the day's panchangam with end times, Rahu kalam, Yamagandam, Kuligai, Abhijit, and for the person tarabalam, chandrabalam, chandrashtamam, the running dasa-bhukti-antara and a day rating.
