@@ -1,0 +1,26 @@
+# Tamil Jathagam (தமிழ் ஜாதகம்)
+
+> Free, open-source Tamil jathagam (horoscope) generator and thirumana porutham (marriage matching) calculator, packaged as a Claude skill and agent. It computes charts with the Swiss Ephemeris using the Lahiri (Chitrapaksha) ayanamsa and explains them in Tamil. MIT licensed.
+
+Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Tamil, rasi kattam or navamsa chart, their rasi and nakshatram, current dasa and bhukti, chevvai dosham, rahu-ketu or kala sarpa dosham, sade sati (ஏழரைச் சனி), Tamil panchangam at birth, or 10-porutham marriage matching.
+
+## What it computes
+- Panchangam at birth: Tamil year, month and date, weekday by sunrise, tithi, nakshatra-pada, yoga, karana, udayadi nazhigai
+- Lagnam, rasi, nakshatram with gana, yoni and rajju
+- South Indian rasi and navamsa charts; D10, D7; dignity, retrograde, combust, vargottama
+- Vimshottari dasa, bhukti and antara with the current period
+- Doshams with exceptions, yogas, Saturn and Jupiter transits
+- 10 poruthams with score, rajju/vedhai check and dosha samyam
+- Tamil HTML and PDF report
+
+## Install
+- Claude Code: `/plugin marketplace add jssuthahar/Tamil_Jathagam` then `/plugin install tamil-jathagam@tamil-jathagam`
+- Claude.ai: upload https://github.com/jssuthahar/Tamil_Jathagam/raw/main/dist/tamil-jathagam-skill.zip under Settings > Capabilities > Skills
+- Python: `pip install pyswisseph`; `python skills/tamil-jathagam/scripts/jathagam.py --date 14/03/1998 --time 6:45AM --place Madurai`
+
+## Links
+- Repository: https://github.com/jssuthahar/Tamil_Jathagam
+- Skill instructions: https://github.com/jssuthahar/Tamil_Jathagam/blob/main/skills/tamil-jathagam/SKILL.md
+- Interpretation guide: https://github.com/jssuthahar/Tamil_Jathagam/blob/main/skills/tamil-jathagam/references/interpretation.md
+- Porutham rules: https://github.com/jssuthahar/Tamil_Jathagam/blob/main/skills/tamil-jathagam/references/porutham.md
+- Support the author: https://buymeacoffee.com/jssuthahar

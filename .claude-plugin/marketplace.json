@@ -1,0 +1,16 @@
+{
+  "name": "tamil-jathagam",
+  "owner": {
+    "name": "jssuthahar"
+  },
+  "metadata": {
+    "description": "Free Tamil astrology (ஜாதகம்) skill and agent for Claude."
+  },
+  "plugins": [
+    {
+      "name": "tamil-jathagam",
+      "source": "./",
+      "description": "Tamil jathagam skill and astrologer agent with accurate Swiss Ephemeris calculations, porutham and Tamil HTML/PDF reports."
+    }
+  ]
+}
