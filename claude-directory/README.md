@@ -30,7 +30,7 @@ Claude needs code execution, and uses the [pyswisseph](https://pypi.org/project/
 
 ## Privacy
 
-Birth details are used only to compute the chart in your session. The skill stores nothing and sends birth data nowhere; Claude may look up the town's latitude and longitude with web search, which shares only the place name.
+See the [Privacy policy](PRIVACY.md). In short: Birth details are used only to compute the chart in your session. The skill stores nothing and sends birth data nowhere; Claude may look up the town's latitude and longitude with web search, which shares only the place name.
 
 ## Disclaimer
 
