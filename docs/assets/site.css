@@ -1,0 +1,56 @@
+/* Shared styles: Tamil jathagam booklet look (kumkum red, turmeric, white) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0b0e);--ink:light-dark(#1d1013,#f6ece6);--mute:light-dark(#6b5a5d,#bca9a6);--red:light-dark(#a3122a,#ff6b7d);--turbg:light-dark(#fff4cc,#2a1a10);--line:light-dark(#e6d6d2,#3d2328);--cell:#fffdf6;--field:light-dark(#ffffff,#24121a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Tamil",Catamaran,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Catamaran,"Noto Sans Tamil",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:800}
+h2{font-size:clamp(22px,2.8vw,30px);font-weight:800;color:var(--red);margin:0 0 14px}
+h3{font-size:18px;font-weight:700;margin:0 0 4px}
+a{color:var(--red)}
+p{max-width:70ch}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:#f4b400;color:#1d1013;border-top:10px solid #a3122a}
+.top a{color:#7a0d1f}
+.crumb{font-size:14px;margin:0 0 8px}
+.alt{background:var(--turbg)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--bg)}
+.card p{margin:4px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;background:var(--turbg);color:var(--red);border:1px solid var(--line);margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.kt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(70px,auto));background:#a3122a;border:3px solid #a3122a;gap:2px;aspect-ratio:1/1}
+.kt .h{background:var(--cell);color:#1d1013;padding:5px 6px;display:flex;flex-direction:column;overflow:hidden}
+.kt small{font-size:13px;color:#6b5a5d;line-height:1.2}
+.kt .p{margin-top:auto;font-weight:600;font-size:clamp(13px,1.6vw,15px);line-height:1.3}
+.kt .lg{background:linear-gradient(to top right,var(--cell) calc(50% - 1px),#a3122a calc(50% - 1px) calc(50% + 1px),var(--cell) calc(50% + 1px))}
+.kt .lg .p{color:#a3122a}
+.kt .c{grid-column:2/4;grid-row:2/4;background:#fff4cc;color:#1d1013;display:grid;place-content:center;text-align:center;padding:8px}
+.kt .c b{font:800 clamp(20px,2.6vw,28px)/1.1 Catamaran,sans-serif;color:#a3122a}
+.kt .c span{font-size:13px}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:24px;font:600 16px/1 "Noto Sans Tamil",sans-serif;text-decoration:none;border:2px solid #a3122a;cursor:pointer}
+.btn.p{background:#a3122a;color:#fff}.btn.s{background:#fff8dc;color:#a3122a}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d1013;outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select{width:100%;min-height:44px;font:16px "Noto Sans Tamil",system-ui,sans-serif;padding:8px 10px;border:1.5px solid #7a5a3a;border-radius:6px;background:#fffdf6;color:#1d1013}
+.note{font-size:14px;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;min-height:32px}
+details p{margin:8px 0 0}
+article p,article li{font-size:17px}
+article li{margin-bottom:6px;max-width:70ch}
+.cta{border:2px solid var(--red);border-radius:10px;padding:16px 18px;background:var(--bg)}
+footer{background:#f4b400;color:#1d1013;border-top:10px solid #a3122a;font-size:15px}
+footer a{color:#7a0d1f;font-weight:600}
+nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.noprint{display:none!important}.card,tr,.kt{break-inside:avoid}}

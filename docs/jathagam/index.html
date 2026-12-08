@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>இலவச தமிழ் ஜாதகம் கணிப்பு | Free Tamil Jathagam Online</title>
+<meta name="description" content="பிறந்த தேதி, நேரம், ஊர் கொடுத்து இலவசமாக தமிழ் ஜாதகம் கணிக்கவும்: ராசி கட்டம், நவாம்சம், லக்னம், நட்சத்திரம், பஞ்சாங்கம், தசா புக்தி, செவ்வாய் தோஷம், ஏழரைச் சனி. Free Tamil jathagam online, computed in your browser.">
+<meta name="keywords" content="tamil jathagam online, free tamil jathagam, jathagam kanippu, ஜாதகம் கணிப்பு, இலவச ஜாதகம், rasi kattam, navamsam, lagnam, nakshatra finder, dasa bhukti calculator, chevvai dosham check">
+<link rel="canonical" href="https://jssuthahar.github.io/Tamil_Jathagam/jathagam/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="இலவச தமிழ் ஜாதகம் கணிப்பு • Free Tamil Jathagam Online">
+<meta property="og:description" content="ராசி கட்டம், நவாம்சம், பஞ்சாங்கம், தசா புக்தி, தோஷம்: உங்கள் browser-லேயே கணக்கீடு.">
+<meta property="og:url" content="https://jssuthahar.github.io/Tamil_Jathagam/jathagam/">
+<meta property="og:image" content="https://jssuthahar.github.io/Tamil_Jathagam/assets/og.png">
+<meta property="og:locale" content="ta_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a3122a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"இலவச தமிழ் ஜாதகம் கணிப்பு (Free Tamil Jathagam Online)","url":"https://jssuthahar.github.io/Tamil_Jathagam/jathagam/","applicationCategory":"LifestyleApplication","operatingSystem":"Any (web browser)","inLanguage":"ta","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Computes a Tamil jathagam in the browser: lagnam, rasi, nakshatram, South Indian rasi and navamsa charts, panchangam at birth, Vimshottari dasa-bhukti, chevvai and rahu-ketu dosham, sade sati.","author":{"@type":"Person","name":"jssuthahar","url":"https://github.com/jssuthahar"}}
+</script>
+<style>
+/* VOICE everyday tool, warm and exact: the family jathagam notebook, filled in live
+   IDEA the printed jathagam booklet whose kattam fills in as you type the birth details
+   PICTURE the rasi and navamsa kattams drawn large beside the form
+   COLOUR white ground, kumkum #a3122a, turmeric #f4b400, ink #1d1013; night maroon #1a0b0e
+   TYPE Catamaran 800 display + Noto Sans Tamil text
+   LAYOUT form card left, rasi kattam right on a laptop; on a phone: title, kattam, form */
+.tool{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.form{background:#fff8dc;color:#1d1013;border:2px solid #a3122a;border-radius:10px;padding:16px}
+.form .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.form .one{margin-bottom:10px}
+.form label{color:#1d1013}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#a3122a;border:2px solid #a3122a;border-radius:6px;overflow:hidden;margin-top:14px}
+.facts div{background:#fff8dc;color:#1d1013;padding:8px 10px}
+.facts b{display:block;font:800 18px/1.2 Catamaran,"Noto Sans Tamil",sans-serif;color:#a3122a}
+.facts span{font-size:13px;color:#4a3a2c}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.nowbox{border:2px solid var(--red);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+.nowbox b.big{font:800 clamp(20px,2.6vw,26px)/1.2 Catamaran,"Noto Sans Tamil",sans-serif;color:var(--red);display:block}
+.err{color:#a3122a;font-weight:600;min-height:1.4em;margin:6px 0 0}
+#res[hidden]{display:none}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.tool .pic{order:-1}}
+@media(max-width:560px){.charts{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.form .row{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <p class="crumb"><a href="../">தமிழ் ஜாதகம்</a> › ஜாதகம் கணிப்பு</p>
+  <h1>இலவச தமிழ் ஜாதகம் கணிப்பு</h1>
+  <p style="margin:8px 0 0">பிறந்த தேதி, நேரம், ஊர் கொடுங்கள். கணக்கீடு உங்கள் browser-லேயே நடக்கும்; விவரங்கள் எங்கும் அனுப்பப்படாது.</p>
+ </div>
+</header>
+
+<main>
+<section class="band">
+ <div class="wrap tool">
+  <form class="form noprint" id="f" novalidate>
+   <div class="row">
+    <div><label for="name">பெயர்</label><input id="name" autocomplete="off" placeholder="பெயர் (விருப்பம்)"></div>
+    <div><label for="gender">பாலினம்</label><select id="gender"><option value="F">பெண்</option><option value="M">ஆண்</option></select></div>
+   </div>
+   <div class="row">
+    <div><label for="date">பிறந்த தேதி</label><input id="date" type="date" required min="1900-01-01" max="2100-12-31"></div>
+    <div><label for="time">பிறந்த நேரம்</label><input id="time" type="time" required></div>
+   </div>
+   <div class="one"><label for="place">பிறந்த ஊர்</label><select id="place"></select></div>
+   <div class="row">
+    <div><label for="lat">அட்சரேகை (Latitude)</label><input id="lat" type="number" step="0.0001" min="-66" max="66" inputmode="decimal"></div>
+    <div><label for="lon">தீர்க்கரேகை (Longitude)</label><input id="lon" type="number" step="0.0001" min="-180" max="180" inputmode="decimal"></div>
+   </div>
+   <div class="row">
+    <div><label for="tz">நேர மண்டலம் (UTC +)</label><input id="tz" type="number" step="0.25" value="5.5" inputmode="decimal"></div>
+    <div style="display:flex;align-items:end"><button class="btn p" type="submit" style="width:100%">ஜாதகம் கணிக்க</button></div>
+   </div>
+   <p class="err" id="err" role="alert"></p>
+   <p class="note" style="margin:0">பட்டியலில் இல்லாத ஊருக்கு "வேறு ஊர்" தேர்வு செய்து அட்சரேகை, தீர்க்கரேகை கொடுக்கவும். நேரம் 24 மணி நேர வடிவில் அல்லது AM/PM-உடன்.</p>
+  </form>
+  <div class="pic">
+   <div class="kt" id="rasi" role="img" aria-label="ராசி கட்டம்"></div>
+   <p class="cap" id="sample">ராசி கட்டம் (D-1). மூலைவிட்டக் கோடு = லக்னம். (வ) = வக்ரம்.</p>
+   <div class="facts" id="facts"></div>
+  </div>
+ </div>
+</section>
+
+<div id="res">
+<section class="band alt">
+ <div class="wrap grid2">
+  <div><h2>நவாம்சம் (D-9)</h2><div class="kt" id="nav" role="img" aria-label="நவாம்ச கட்டம்"></div></div>
+  <div><h2>பிறந்த நேர பஞ்சாங்கம்</h2><div class="scroll"><table><tbody id="pan"></tbody></table></div></div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2>கிரக நிலைகள்</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>கிரகம்</th><th>ராசி</th><th>பாகை</th><th>நட்சத்திரம், பாதம்</th><th>பாவம்</th><th>நவாம்சம்</th><th>நிலை</th></tr></thead><tbody id="gt"></tbody></table></div>
+ </div>
+</section>
+<section class="band alt">
+ <div class="wrap">
+  <h2>விம்சோத்தரி தசா புக்தி</h2>
+  <div class="nowbox" id="now"></div>
+  <div class="grid2">
+   <div><h3 id="bh-title">புக்திகள்</h3><div class="scroll"><table><thead><tr><th>புக்தி</th><th>தொடக்கம்</th><th>முடிவு</th></tr></thead><tbody id="bt"></tbody></table></div></div>
+   <div><h3>மகா தசைகள்</h3><div class="scroll"><table><thead><tr><th>தசை</th><th>வருடம்</th><th>தொடக்கம்</th><th>முடிவு</th></tr></thead><tbody id="md"></tbody></table></div></div>
+  </div>
+ </div>
+</section>
+<section class="band">
+ <div class="wrap">
+  <h2>தோஷம், கோசாரம்</h2>
+  <div class="cards" id="dosh"></div>
+ </div>
+</section>
+<section class="band alt">
+ <div class="wrap grid2">
+  <div class="cta">
+   <h3>விரிவான பலன், கேள்வி-பதில் வேண்டுமா?</h3>
+   <p>திருமண காலம், தொழில், குடும்பம், அடுத்த ஆண்டுகளின் பலன்கள், திருமணப் பொருத்தம் ஆகியவற்றை Claude-ல் உள்ள எங்கள் இலவச Tamil Jathagam skill, agent மூலம் கேளுங்கள்.</p>
+   <p style="margin-top:10px"><a class="btn p" href="https://github.com/jssuthahar/Tamil_Jathagam">Skill, agent பெறுக</a></p>
+  </div>
+  <div class="noprint">
+   <h3>சேமிக்க, பகிர</h3>
+   <p class="note">அச்சிட அல்லது PDF ஆக சேமிக்க "அச்சிடுக" அழுத்தவும். கடைசியாகக் கொடுத்த விவரங்கள் இந்தச் சாதனத்தில் மட்டும் நினைவில் இருக்கும்.</p>
+   <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn s" type="button" id="print">அச்சிடுக / PDF</button><button class="btn s" type="button" id="copy">சுருக்கம் நகலெடு</button><button class="btn s" type="button" id="forget">விவரங்களை அழி</button></p>
+   <p class="note" id="copied" role="status"></p>
+  </div>
+ </div>
+</section>
+</div>
+
+<section class="band noprint">
+ <div class="wrap">
+  <h2>மேலும் படிக்க</h2>
+  <nav class="links"><a href="../articles/chevvai-dosham.html">செவ்வாய் தோஷம் என்றால் என்ன?</a><a href="../articles/thirumana-porutham.html">10 திருமணப் பொருத்தங்கள்</a><a href="../articles/27-nakshatrangal.html">27 நட்சத்திரங்கள்</a><a href="../articles/ezharai-sani.html">ஏழரைச் சனி</a><a href="../articles/dasa-bhukti.html">தசா புக்தி என்றால் என்ன?</a></nav>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <p style="margin:0">கணக்கீடு: astronomy-engine (VSOP87/ELP), லஹிரி அயனாம்சம், முழு ராசி பாவ முறை, சராசரி ராகு-கேது. ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல.</p>
+  <p style="margin:8px 0 0">பயனுள்ளதாக இருந்ததா? ஆதரிக்க ஒரு காபி ☕ <a href="https://buymeacoffee.com/jssuthahar">buymeacoffee.com/jssuthahar</a> • <a href="https://github.com/jssuthahar/Tamil_Jathagam">GitHub</a> • MIT</p>
+ </div>
+</footer>
+
+<script src="../assets/astronomy.browser.min.js"></script><!-- astronomy-engine 2.1.19, MIT, Don Cross -->
+<script src="../assets/jathagam.js"></script>
+<script>
+{
+const PLACES=[["Chennai", 13.0827, 80.2707], ["Madurai", 9.9252, 78.1198], ["Coimbatore", 11.0168, 76.9558], ["Tiruchirappalli", 10.7905, 78.7047], ["Salem", 11.6643, 78.146], ["Tirunelveli", 8.7139, 77.7567], ["Thanjavur", 10.787, 79.1378], ["Pudukkottai", 10.3797, 78.8205], ["Vellore", 12.9165, 79.1325], ["Erode", 11.341, 77.7172], ["Tiruppur", 11.1085, 77.3411], ["Thoothukudi", 8.7642, 78.1348], ["Dindigul", 10.3673, 77.9803], ["Karur", 10.9601, 78.0766], ["Kanchipuram", 12.8342, 79.7036], ["Kumbakonam", 10.9617, 79.3881], ["Nagercoil", 8.1833, 77.4119], ["Kanyakumari", 8.0883, 77.5385], ["Sivakasi", 9.4533, 77.8024], ["Virudhunagar", 9.568, 77.9624], ["Ramanathapuram", 9.3639, 78.8395], ["Sivaganga", 9.8433, 78.4809], ["Karaikudi", 10.0735, 78.7732], ["Nagapattinam", 10.7672, 79.8449], ["Tiruvarur", 10.7661, 79.6344], ["Mayiladuthurai", 11.1018, 79.6521], ["Cuddalore", 11.748, 79.7714], ["Villupuram", 11.9401, 79.4861], ["Tiruvannamalai", 12.2253, 79.0747], ["Namakkal", 11.2189, 78.1674], ["Krishnagiri", 12.5186, 78.2137], ["Dharmapuri", 12.1211, 78.1582], ["Hosur", 12.7409, 77.8253], ["Ooty", 11.4102, 76.695], ["Theni", 10.0104, 77.4768], ["Perambalur", 11.232, 78.8806], ["Ariyalur", 11.1401, 79.0786], ["Puducherry", 11.9416, 79.8083], ["Kallakurichi", 11.7376, 78.9597], ["Tenkasi", 8.9594, 77.3152], ["Chengalpattu", 12.6819, 79.9888], ["Tiruvallur", 13.1231, 79.912], ["Ranipet", 12.9273, 79.3333], ["Tirupattur", 12.4955, 78.573], ["Bengaluru", 12.9716, 77.5946], ["Mumbai", 19.076, 72.8777], ["Delhi", 28.6139, 77.209], ["Hyderabad", 17.385, 78.4867], ["Kolkata", 22.5726, 88.3639], ["Thiruvananthapuram", 8.5241, 76.9366], ["Kochi", 9.9312, 76.2673], ["Mysuru", 12.2958, 76.6394], ["Tirupati", 13.6288, 79.4192], ["Pune", 18.5204, 73.8567], ["Colombo", 6.9271, 79.8612], ["Jaffna", 9.6615, 80.0255], ["Singapore", 1.3521, 103.8198], ["Kuala Lumpur", 3.139, 101.6869]];
+const ZONE8=["Singapore","Kuala Lumpur"];
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MON=["ஜன","பிப்","மார்","ஏப்","மே","ஜூன்","ஜூலை","ஆக","செப்","அக்","நவ","டிச"];
+const td=(s)=>{const [y,m,d]=s.split("-");return `${+d} ${MON[m-1]} ${y}`};
+const sel=$("place");
+sel.innerHTML=PLACES.map((p,i)=>`<option value="${i}">${esc(p[0])}</option>`).join("")+'<option value="x">வேறு ஊர் (அட்சரேகை/தீர்க்கரேகை)</option>';
+sel.addEventListener("change",()=>{const p=PLACES[sel.value];if(p){$("lat").value=p[1];$("lon").value=p[2];$("tz").value=ZONE8.includes(p[0])?8:5.5}});
+const GRID=[[11,0,1,2],[10,-1,-1,3],[9,-1,-1,4],[8,7,6,5]];
+function kattam(el,r,key,title,lag){
+  const cells={};for(const k in r.P){const x=r.P[k];(cells[x[key]]=cells[x[key]]||[]).push(x.ta+(x.retro?" (வ)":""))}
+  let h="",c=false;
+  GRID.forEach((row,ri)=>row.forEach((s,ci)=>{if(s<0){if(!c){h+=`<div class="c"><b>${title}</b><span>${esc(r.input.name||"")}</span></div>`;c=true}return}
+   h+=`<div class="h${s===lag?" lg":""}" style="grid-row:${ri+1};grid-column:${ci+1}"><small>${Jathagam.RASI_TA[s]}</small><div class="p">${(cells[s]||[]).join("<br>")}</div></div>`}));
+  el.innerHTML=h;
+}
+let last=null;
+function render(r){
+  last=r;
+  kattam($("rasi"),r,"sign","ராசி",r.lagna.sign);
+  kattam($("nav"),r,"nav","நவாம்சம்",r.P.Lagna.nav);
+  const cur=r.dasa.cur;
+  $("facts").innerHTML=[[r.lagna.ta,"லக்னம்"],[r.rasi.ta,"ராசி"],[r.nakshatra.ta+" "+r.nakshatra.pada,"நட்சத்திரம், பாதம்"],[Jathagam.PTA[r.lagna.lord],"லக்னாதிபதி"],[Jathagam.PTA[r.rasi.lord],"ராசியாதிபதி"],[cur.dasa?cur.dasa.ta+"–"+cur.bhukti.ta:"-","இப்போதைய தசை–புக்தி"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+  const p=r.panchangam;
+  $("pan").innerHTML=[["தமிழ் வருடம், மாதம்",`${p.year}, ${p.month} ${p.date}`],["கிழமை",p.weekday],["திதி",p.paksha+" "+p.tithi],["நட்சத்திரம்",`${r.nakshatra.ta} (${r.nakshatra.en}), ${r.nakshatra.pada}ம் பாதம்`],["யோகம்",p.yoga],["கரணம்",p.karana],["சூரிய உதயம்",p.sunrise],["உதயாதி நாழிகை",p.nazhigai],["கணம், யோனி",r.nakshatra.gana+", "+r.nakshatra.yoni],["ரஜ்ஜு",r.nakshatra.rajju],["பிறப்பு தசை",r.dasa.balance]].map(([a,b])=>`<tr><th>${a}</th><td>${esc(b)}</td></tr>`).join("");
+  const order=["Lagna","Sun","Moon","Mars","Mercury","Jupiter","Venus","Saturn","Rahu","Ketu"];
+  const heads=["கிரகம்","ராசி","பாகை","நட்சத்திரம், பாதம்","பாவம்","நவாம்சம்","நிலை"];
+  $("gt").innerHTML=order.map(k=>{const x=r.P[k];const st=[x.dignity,x.retro?"வக்ரம்":"",x.combust?"அஸ்தங்கம்":"",x.vargottama?"வர்கோத்தமம்":""].filter(Boolean).join(", ");
+   return "<tr>"+[x.ta,Jathagam.RASI_TA[x.sign],x.dms,Jathagam.NAK_TA[x.nak]+" "+x.pada,x.house,Jathagam.RASI_TA[x.nav],st].map((v,i)=>`<td data-l="${heads[i]}"${i===2?' class="n"':""}>${esc(v)}</td>`).join("")+"</tr>"}).join("");
+  if(cur.dasa){
+   $("now").innerHTML=`<span class="tag">இன்று</span><b class="big">${cur.dasa.ta} தசை, ${cur.bhukti.ta} புக்தி</b><p style="margin:6px 0 0">தசை ${td(cur.dasa.start)} முதல் ${td(cur.dasa.end)} வரை; புக்தி ${td(cur.bhukti.start)} முதல் ${td(cur.bhukti.end)} வரை.</p>`;
+   $("bh-title").textContent=cur.dasa.ta+" தசையின் புக்திகள்";
+   $("bt").innerHTML=cur.dasa.bhuktis.map(b=>`<tr${b===cur.bhukti?' style="font-weight:600;color:var(--red)"':""}><td>${b.ta}</td><td class="n">${td(b.start)}</td><td class="n">${td(b.end)}</td></tr>`).join("");
+  } else { $("now").innerHTML=""; $("bt").innerHTML=""; }
+  $("md").innerHTML=r.dasa.list.map(m=>`<tr${m===cur.dasa?' style="font-weight:600;color:var(--red)"':""}><td>${m.ta}</td><td class="n">${m.years}</td><td class="n">${td(m.start)}</td><td class="n">${td(m.end)}</td></tr>`).join("");
+  const d=r.doshas,t=r.transits;
+  const cards=[["செவ்வாய் தோஷம்: "+d.chevvai.status,"செவ்வாய் இடம்: "+Object.entries(d.chevvai.houses).map(([k,v])=>k+" "+v).join(", ")+(d.chevvai.exceptions.length?". விதிவிலக்கு: "+d.chevvai.exceptions.join("; "):"")],
+   ["ராகு–கேது தோஷம்: "+d.rahuKetu.status,d.rahuKetu.details.join("; ")||"லக்னம், சந்திரனிலிருந்து 1, 2, 7, 8ம் இடங்களில் ராகு-கேது இல்லை."],
+   ["கால சர்ப்பம்: "+d.kalaSarpa,"எல்லா கிரகங்களும் ராகு-கேது அச்சின் ஒரு பக்கம் உள்ளனவா என்ற ஆய்வு."],
+   ["புனர்பூ (சந்திரன்-சனி): "+d.punarphoo,"திருமண விஷயங்களில் நிதானத்தைக் குறிக்கலாம்; பயப்படத் தேவையில்லை."],
+   ["இன்றைய சனி: "+t.sani,`சனி ${t.saturn} (ராசிக்கு ${t.saturnFromMoon}), குரு ${t.jupiter} (ராசிக்கு ${t.jupiterFromMoon}); குரு பலம் ${t.guruBalam?"உண்டு":"இல்லை"}.`]];
+  $("dosh").innerHTML=cards.map(([a,b])=>`<div class="card"><span class="tag">${esc(a)}</span><p>${esc(b)}</p></div>`).join("")+(r.lagna.nearCusp?'<div class="card"><span class="tag">பிறந்த நேரம் கவனம்</span><p>லக்னம் ராசி எல்லைக்கு அருகில் உள்ளது; சில நிமிடங்கள் மாறினால் லக்னம் மாறலாம். நேரத்தை உறுதிப்படுத்தவும்.</p></div>':"");
+}
+function readForm(){
+  const dv=$("date").value,tv=$("time").value,lat=parseFloat($("lat").value),lon=parseFloat($("lon").value),tz=parseFloat($("tz").value);
+  if(!dv||!tv) return "பிறந்த தேதியும் நேரமும் தேவை.";
+  if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>66) return "சரியான அட்சரேகை, தீர்க்கரேகை கொடுக்கவும்.";
+  if(!isFinite(tz)) return "நேர மண்டலம் தேவை.";
+  const [y,m,d]=dv.split("-").map(Number),[hh,mm]=tv.split(":").map(Number);
+  return {name:$("name").value.trim(),gender:$("gender").value,y,m,d,hh,mm,lat,lon,tz,place:sel.value};
+}
+function run(save){
+  const o=readForm();
+  if(typeof o==="string"){$("err").textContent=o;return}
+  $("err").textContent="";
+  try{ render(Jathagam.compute(Object.assign({},o,{on:new Date()}))); }
+  catch(e){ $("err").textContent="கணக்கிட முடியவில்லை: "+e.message; return; }
+  $("sample").textContent="ராசி கட்டம் (D-1). மூலைவிட்டக் கோடு = லக்னம். (வ) = வக்ரம்.";
+  if(save){try{localStorage.setItem("tj-last",JSON.stringify(o))}catch(e){}}
+}
+$("f").addEventListener("submit",(e)=>{e.preventDefault();run(true);$("rasi").scrollIntoView({behavior:"smooth",block:"start"})});
+$("print").addEventListener("click",()=>window.print());
+$("forget").addEventListener("click",()=>{try{localStorage.removeItem("tj-last")}catch(e){};$("copied").textContent="இந்தச் சாதனத்திலிருந்து விவரங்கள் அழிக்கப்பட்டன."});
+$("copy").addEventListener("click",async()=>{if(!last)return;const r=last,c=r.dasa.cur;
+  const txt=`${r.input.name?r.input.name+" ":""}ஜாதகம்: லக்னம் ${r.lagna.ta}, ராசி ${r.rasi.ta}, நட்சத்திரம் ${r.nakshatra.ta} ${r.nakshatra.pada}ம் பாதம். இப்போது ${c.dasa?c.dasa.ta+" தசை, "+c.bhukti.ta+" புக்தி":""}. செவ்வாய் தோஷம்: ${r.doshas.chevvai.status}. https://jssuthahar.github.io/Tamil_Jathagam/jathagam/`;
+  try{await navigator.clipboard.writeText(txt);$("copied").textContent="நகலெடுக்கப்பட்டது."}catch(e){$("copied").textContent=txt}});
+let saved=null;try{saved=JSON.parse(localStorage.getItem("tj-last")||"null")}catch(e){}
+const init=saved||{name:"",gender:"F",y:1998,m:3,d:14,hh:6,mm:45,place:"1",lat:9.9252,lon:78.1198,tz:5.5};
+$("name").value=init.name;$("gender").value=init.gender;
+$("date").value=`${init.y}-${String(init.m).padStart(2,"0")}-${String(init.d).padStart(2,"0")}`;
+$("time").value=`${String(init.hh).padStart(2,"0")}:${String(init.mm).padStart(2,"0")}`;
+sel.value=init.place??"x";$("lat").value=init.lat;$("lon").value=init.lon;$("tz").value=init.tz;
+run(false);
+if(!saved) $("sample").textContent="மாதிரி ஜாதகம்: 14 மார்ச் 1998, காலை 6:45, மதுரை. உங்கள் விவரங்களைக் கொடுத்து கணிக்கவும்.";
+}
+</script>
+</body>
+</html>

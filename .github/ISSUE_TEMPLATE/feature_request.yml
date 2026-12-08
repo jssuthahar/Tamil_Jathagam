@@ -1,0 +1,14 @@
+name: Idea or feature (புதிய யோசனை)
+description: Suggest a new reading, chart, language or tool.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? (உங்கள் யோசனை)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful, and which tradition or reference does it follow?

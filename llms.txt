@@ -12,11 +12,25 @@ Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Ta
 - Doshams with exceptions, yogas, Saturn and Jupiter transits
 - 10 poruthams with score, rajju/vedhai check and dosha samyam
 - Tamil HTML and PDF report
+- Past, present and future predictions by dasa-bhukti and transits
 
 ## Install
 - Claude Code: `/plugin marketplace add jssuthahar/Tamil_Jathagam` then `/plugin install tamil-jathagam@tamil-jathagam`
 - Claude.ai: upload https://github.com/jssuthahar/Tamil_Jathagam/raw/main/dist/tamil-jathagam-skill.zip under Settings > Capabilities > Skills
 - Python: `pip install pyswisseph`; `python skills/tamil-jathagam/scripts/jathagam.py --date 14/03/1998 --time 6:45AM --place Madurai`
+
+## Free web calculator and guides
+- In-browser jathagam calculator (no data leaves the browser): https://jssuthahar.github.io/Tamil_Jathagam/jathagam/
+- Chevvai dosham: https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html
+- 10 thirumana poruthams: https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html
+- 27 nakshatras: https://jssuthahar.github.io/Tamil_Jathagam/articles/27-nakshatrangal.html
+- Ezharai sani (sade sati): https://jssuthahar.github.io/Tamil_Jathagam/articles/ezharai-sani.html
+- Dasa bhukti: https://jssuthahar.github.io/Tamil_Jathagam/articles/dasa-bhukti.html
+
+## Predictions and memory
+- predict.py scores each dasa-bhukti period for career, finance, marriage, education, property, children, travel and health, using planet strength, house lordship, dasa-bhukti relation and Jupiter/Saturn transits, and labels it past, present or future.
+- The agent first checks two or three past periods with the person, then reads the present and what is next, and offers numbered follow-up topics.
+- profile.py saves charts, life events and notes locally (~/.tamil-jathagam/profiles), only with consent.
 
 ## Links
 - Repository: https://github.com/jssuthahar/Tamil_Jathagam
