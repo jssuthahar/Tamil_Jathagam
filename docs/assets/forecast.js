@@ -12,6 +12,10 @@
   const TARA_V = [0, 1, -1, 1, -1, 1, -1, 1, 1];
   const CH_GOOD = [1, 3, 6, 7, 10, 11], CH_BAD = { 8: -2, 12: -1, 4: -0.5, 5: -0.5 };
   const RAHU = [8, 2, 7, 5, 6, 4, 3], YAMA = [5, 4, 3, 2, 1, 7, 6], KULI = [7, 6, 5, 4, 3, 2, 1]; // by JS weekday, Sun=0
+  // Gowri panchangam (Tamil), by JS weekday (Sun=0); same tables as forecast.py
+  const GOWRI = { U: ["உத்தி", "Uthi"], A: ["அமிர்தம்", "Amirtham"], R: ["ரோகம்", "Rogam"], L: ["லாபம்", "Laabam"], D: ["தனம்", "Dhanam"], S: ["சுகம்", "Sugam"], C: ["சோரம்", "Soram"], V: ["விஷம்", "Visham"] };
+  const GOWRI_DAY = ["UARLDSCV", "AVRLDSCU", "RLDSCUVA", "LDSCVUAR", "DSCUAVRL", "SCUVARLD", "CUVARLDS"];
+  const GOWRI_NIGHT = ["DSCVUARL", "SCUAVRLD", "CUVARLDS", "UARLDSCV", "AVRLDSCU", "RLDSCUVA", "LDSCUVAR"];
   const DAY_LORD = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
 
   const moonLon = (d) => J.sidereal("Moon", d), sunLon = (d) => J.sidereal("Sun", d);
@@ -75,7 +79,24 @@
     if (tara === 0) score -= 0.5;
     const ashtama = intervals(rise, nrise, (d) => signOf("Moon", d), (ms + 7) % 12);
     const iso = isoDay(day.y, day.m, day.d);
+    const npart = (nrise - set) / 8, gd = [], gn = [];
+    for (let k = 0; k < 8; k++) {
+      gd.push([GOWRI_DAY[wd][k], add(rise, k * part), add(rise, (k + 1) * part)]);
+      gn.push([GOWRI_NIGHT[wd][k], add(set, k * npart), add(set, (k + 1) * npart)]);
+    }
+    const goodSpans = (rows, skip) => {
+      const out = [];
+      rows.forEach(([c, a, b], k) => {
+        if (!"UALDS".includes(c) || skip.includes(k)) return;
+        if (out.length && Math.abs(out[out.length - 1][1] - a) < 1000) out[out.length - 1][1] = b; else out.push([a, b]);
+      });
+      return out.map(([a, b]) => `${hm(a, tz)}–${hm(b, tz)}`);
+    };
+    const gRow = ([c, a, b]) => ({ code: c, ta: GOWRI[c][0], en: GOWRI[c][1], time: `${hm(a, tz)}–${hm(b, tz)}`, good: "UALDS".includes(c), from: a, to: b });
+    const gowri = { day: gd.map(gRow), night: gn.map(gRow) };
+    const nalla = { day: goodSpans(gd, [RAHU[wd] - 1, YAMA[wd] - 1]), night: goodSpans(gn, []) };
     return {
+      gowri, nalla,
       date: iso, weekday: wd, pan, sunrise: hm(rise, tz), sunset: hm(set, tz),
       tithi: t0, tithiUntil: until(tithiEnd), nak: n0, nakUntil: until(nakEnd),
       rahu: seg(RAHU[wd]), yama: seg(YAMA[wd]), kuli: seg(KULI[wd]),
@@ -216,5 +237,71 @@
     return { no: k[0], kural: k[1], meaning: L === "en" ? k[3] : k[2], tip: TIP[L][tone ?? 1] };
   }
 
-  root.JathagamForecast = { today, monthPlan, periodsOn, motivation, TXT, span, untilTxt, KURAL };
+
+  // ---- அருள்வாக்கு: a blessing in a divine voice, shaped by the person's work (website only)
+  const JOBS = {
+    it: { ic: "💻", ta: "IT / மென்பொருள்", en: "IT / software",
+      a: { ta: ["புதிய project-ஐயும் முக்கிய meeting-ஐயும்", "இன்றைய code-ஐயும் task-களையும் ஒவ்வொன்றாக", "deploy, release போன்ற பெரிய முடிவுகளை இரண்டு முறை சரிபார்த்து", "கடினமான வேலையை நாளைக்கு வைத்து, இன்று கற்றலிலும் ஓய்விலும்"],
+           en: ["your new project and key meetings", "today's code and tasks one by one", "big steps like a deploy or release, after checking twice,", "hard work for tomorrow; spend today on learning and rest, and"] },
+      good: { ta: "interview, appraisal, release, புதிய வேலை முயற்சி", en: "interviews, appraisals, releases, job moves" } },
+    biz: { ic: "🏪", ta: "சொந்தத் தொழில் / வியாபாரம்", en: "Own business / trade",
+      a: { ta: ["புதிய ஆர்டரையும் புதிய வாடிக்கையாளரையும்", "இன்றைய விற்பனையையும் கணக்கையும் நேர்மையாக", "பெரிய முதலீடு, கடன் போன்றவற்றை ஆலோசித்து", "பெரிய பண முடிவுகளைத் தள்ளிவைத்து, இன்று உறவுகளைப் பலப்படுத்துவதில்"],
+           en: ["new orders and new customers", "today's sales and accounts honestly", "big investments or loans, after advice,", "big money decisions for later; build relationships today, and"] },
+      good: { ta: "கடை திறப்பு, புதிய ஒப்பந்தம், முதலீடு", en: "openings, new deals, investments" } },
+    govt: { ic: "🏛️", ta: "அரசு வேலை", en: "Government job",
+      a: { ta: ["மேலதிகாரியிடம் உங்கள் கோரிக்கையையும் புதிய பொறுப்பையும்", "இன்றைய கோப்புகளையும் கடமைகளையும் பொறுமையாக", "கையெழுத்திடும் ஆவணங்களைக் கவனமாகப் படித்து", "வாக்குவாதங்களைத் தவிர்த்து, அமைதியான மனதுடன் கடமையில்"],
+           en: ["your request to seniors and new duties", "today's files and duties patiently", "documents you sign, reading them carefully,", "arguments aside; do your duty with a calm mind, and"] },
+      good: { ta: "பதவி உயர்வு கோரிக்கை, இடமாற்ற விண்ணப்பம், தேர்வு", en: "promotion requests, transfer applications, exams" } },
+    pvt: { ic: "🏢", ta: "தனியார் வேலை", en: "Private job",
+      a: { ta: ["உங்கள் புதிய யோசனையையும் முக்கியப் பேச்சையும்", "இன்றைய இலக்குகளை ஒவ்வொன்றாக", "முக்கிய மின்னஞ்சல்களையும் வாக்குறுதிகளையும் யோசித்து", "சண்டைகளைத் தவிர்த்து, இன்று உங்கள் வேலையை அமைதியாக"],
+           en: ["your new idea and important talks", "today's targets one by one", "important emails and promises, after thinking,", "quarrels aside; do your work quietly today, and"] },
+      good: { ta: "interview, சம்பள உயர்வு பேச்சு, புதிய பொறுப்பு", en: "interviews, salary talks, new roles" } },
+    student: { ic: "🎓", ta: "மாணவர்", en: "Student",
+      a: { ta: ["கடினமான பாடத்தையும் புதிய முயற்சியையும்", "இன்றைய பாடங்களை ஒவ்வொன்றாக", "தேர்வுக்கு முன் மீண்டும் ஒருமுறை திருப்பிப் படித்து", "கவனச்சிதறலைத் தவிர்த்து, இன்று திருப்புதலிலும் நல்ல தூக்கத்திலும்"],
+           en: ["the hardest subject and new efforts", "today's lessons one by one", "your revision once more before the exam,", "distractions aside; revise and sleep well today, and"] },
+      good: { ta: "தேர்வு, விண்ணப்பம், புதிய படிப்பு தொடக்கம்", en: "exams, applications, starting a new course" } },
+    home: { ic: "🏡", ta: "இல்லத்தரசி / குடும்பம்", en: "Homemaker / family",
+      a: { ta: ["குடும்பத்தின் நல்ல காரியங்களையும் சுப திட்டங்களையும்", "இன்றைய வீட்டுப் பணிகளை அன்புடன்", "செலவுகளையும் பேச்சையும் கவனத்துடன்", "சிறு மனவருத்தங்களை விட்டு, இன்று உங்களையும் கவனித்துக்கொள்வதில்"],
+           en: ["family plans and good functions", "today's home work with love", "spending and words with care", "small hurts aside; care for yourself too today, and"] },
+      good: { ta: "சுப காரியம், பொருள் வாங்குதல், பயணம்", en: "functions, purchases, trips" } },
+    farm: { ic: "🌾", ta: "விவசாயம்", en: "Farming",
+      a: { ta: ["விதைப்பையும் புதிய முயற்சியையும்", "இன்றைய வயல் வேலைகளை ஒவ்வொன்றாக", "விற்பனை, கடன் போன்றவற்றை ஆலோசித்து", "பெரிய முடிவுகளைத் தள்ளிவைத்து, இன்று கருவிகளையும் உடலையும் பேணுவதில்"],
+           en: ["sowing and new efforts", "today's field work one by one", "selling or borrowing, after advice,", "big decisions for later; care for your tools and body today, and"] },
+      good: { ta: "விதைப்பு, அறுவடை விற்பனை, கால்நடை வாங்குதல்", en: "sowing, selling the harvest, buying livestock" } },
+    health: { ic: "🩺", ta: "மருத்துவம் / செவிலியர்", en: "Doctor / nurse / health",
+      a: { ta: ["உங்கள் சேவையையும் புதிய பொறுப்பையும்", "ஒவ்வொரு நோயாளியையும் பொறுமையாக", "முக்கிய முடிவுகளை இரண்டு முறை சரிபார்த்து", "உங்கள் சொந்த ஓய்வுக்கும் நேரம் தந்து, இன்று சேவையில்"],
+           en: ["your service and new responsibilities", "each patient patiently", "key decisions, checking twice,", "time for your own rest too; serve today, and"] },
+      good: { ta: "கிளினிக் தொடக்கம், புதிய பணி, தேர்வு", en: "opening a clinic, new posts, exams" } },
+    teach: { ic: "📚", ta: "ஆசிரியர்", en: "Teacher",
+      a: { ta: ["புதிய பாடத்தையும் புதிய முயற்சியையும்", "இன்றைய வகுப்புகளை அன்புடன்", "மாணவர்களிடம் பேசும் சொற்களைக் கவனத்துடன்", "அதிக வேலைப்பளுவைக் குறைத்து, இன்று பொறுமையுடன்"],
+           en: ["new lessons and new efforts", "today's classes with love", "your words to students with care", "the extra load aside; teach with patience today, and"] },
+      good: { ta: "புதிய வகுப்பு, எழுத்து, தேர்வு", en: "new classes, writing, exams" } },
+    seek: { ic: "🔍", ta: "வேலை தேடுகிறேன்", en: "Looking for a job",
+      a: { ta: ["விண்ணப்பங்களையும் interview-ஐயும்", "இன்று ஒரு புதிய திறனை ஒவ்வொரு படியாக", "வேலை வாய்ப்புகளை நன்கு விசாரித்து", "மனம் தளராமல், இன்று தயாரிப்பிலும் கற்றலிலும்"],
+           en: ["your applications and interviews", "one new skill, step by step today", "job offers, checking them well,", "without losing heart; prepare and learn today, and"] },
+      good: { ta: "interview, விண்ணப்பம், புதிய வேலை சேர்தல்", en: "interviews, applications, joining a job" } },
+    retired: { ic: "🌿", ta: "ஓய்வு பெற்றவர்", en: "Retired",
+      a: { ta: ["ஆன்மிகப் பயணத்தையும் நல்ல காரியங்களையும்", "இன்றைய நாளை அமைதியாக", "பண முடிவுகளையும் உடல்நலத்தையும் கவனத்துடன்", "அலைச்சலைக் குறைத்து, இன்று வழிபாட்டிலும் ஓய்விலும்"],
+           en: ["a pilgrimage and good deeds", "today calmly", "money matters and health with care", "rushing aside; spend today in prayer and rest, and"] },
+      good: { ta: "கோயில் பயணம், தானம், குடும்ப விழா", en: "temple trips, giving, family functions" } },
+  };
+  const ARUL = {
+    ta: { open: ["என் அன்புக் குழந்தையே,", "என் அருமைப் பிள்ளையே,", "கேள் என் குழந்தையே,", "என் அன்பே,", "நம்பிக்கையுள்ள என் குழந்தையே,"],
+      tone: ["இன்று என் முழு அருள் உன்மேல் இருக்கிறது. {a} தயங்காமல் தொடங்கு.", "இன்று நல்ல வழி உனக்குத் திறந்திருக்கிறது. {a} செய்; ஒவ்வொரு அடியிலும் நான் உடன் இருக்கிறேன்.", "இன்று நிதானமே உன் பலம். {a} செய்; அவசரம் வேண்டாம், நான் உன்னைக் காக்கிறேன்.", "இன்று உனக்கு ஓய்வின் நாள். {a} நாளைய வெற்றிக்கு விதை விதை; இந்தக் கணமும் கடந்து போகும்."],
+      close: ["நான் எப்போதும் உன்னுடன் இருக்கிறேன்.", "உன் உழைப்பு வீண் போகாது.", "நம்பிக்கையுடன் நட; வழி தானே திறக்கும்.", "உன் நல்ல மனமே உன் பெரும் பலம்.", "புன்னகையுடன் தொடங்கு; நாள் இனிதாகும்."],
+      head: "இன்றைய அருள்வாக்கு", forJob: (j) => `${j} அன்பருக்கு` },
+    en: { open: ["My dear child,", "Beloved one,", "Listen, my child,", "My dear,", "Faithful one,"],
+      tone: ["Today my full grace is upon you. Begin {a} without hesitation.", "Today the good path is open to you. Do {a}; I walk with you at every step.", "Today calm is your strength. Handle {a}; no hurry, I am protecting you.", "Today is a day to rest. Leave {a} sow seeds for tomorrow's success; this moment too shall pass."],
+      close: ["I am always with you.", "Your effort will not be wasted.", "Walk with faith; the way will open.", "Your good heart is your greatest strength.", "Begin with a smile; the day will be sweet."],
+      head: "Today's blessing", forJob: (j) => `for ${j}` },
+  };
+  function arul(date, tone, job, L) {
+    const A = ARUL[L], jb = JOBS[job] || null, k = Math.floor(Date.UTC(date.y, date.m - 1, date.d) / DAY);
+    const tn = tone ?? 1;
+    const act = jb ? jb.a[L][tn] : (L === "en" ? ["what matters most", "your work one step at a time", "important steps carefully", "heavy tasks for tomorrow; rest today, and"] : ["முக்கியமான வேலையை", "உங்கள் வேலையை ஒவ்வொரு படியாக", "முக்கிய முடிவுகளைக் கவனமாக", "பெரிய வேலைகளை நாளைக்கு வைத்து, இன்று ஓய்விலும் வழிபாட்டிலும்"])[tn];
+    const text = `${A.open[k % 5]} ${A.tone[tn].replace("{a}", act)} ${A.close[(k + tn) % 5]}`.replace(/,\s*([;.])/g, "$1");
+    return { head: A.head, sub: jb ? A.forJob(jb[L]) : "", text, ic: jb ? jb.ic : "🙏", good: jb ? jb.good[L] : "" };
+  }
+
+  root.JathagamForecast = { arul, JOBS, today, monthPlan, periodsOn, motivation, TXT, span, untilTxt, KURAL };
 })(typeof self !== "undefined" ? self : this);

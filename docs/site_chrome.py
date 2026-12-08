@@ -49,6 +49,7 @@ def nav(pre: str) -> str:
    <li><a href="{pre}jathagam/" data-k="jathagam" data-en="Jathagam">ஜாதகம்</a></li>
    <li><a href="{pre}porutham/" data-k="porutham" data-en="Matching">பொருத்தம்</a></li>
    <li><a href="{pre}rasi-palan/" data-k="rasi-palan" data-en="Rasi palan">ராசி பலன்</a></li>
+   <li><a href="{pre}calendar/" data-k="calendar" data-en="Calendar">காலண்டர்</a></li>
    <li><a href="{pre}panchangam/" data-k="panchangam" data-en="Panchangam">பஞ்சாங்கம்</a></li>
    <li><a href="{pre}#learn" data-k="articles" data-en="Guides">கட்டுரைகள்</a></li>
   </ul>
@@ -76,12 +77,19 @@ def footer(pre: str) -> str:
   <div class="tjfoot-brand">
    <a class="brand" href="{pre or './'}"><img src="{pre}icons/icon-192.png" alt="" width="44" height="44" loading="lazy"><span>தமிழ் ஜாதகம்<small>Free Tamil Jathagam</small></span></a>
    <p data-en="Free, open-source Tamil horoscope: jathagam, daily and monthly forecast, marriage matching. Calculated on your device with the Swiss Ephemeris method (Lahiri). No sign-up, no ads.">இலவச, திறந்த மூல தமிழ் ஜாதகம்: ஜாதகம், இன்றைய, மாத பலன், திருமணப் பொருத்தம். லஹிரி அயனாம்சத்தில் உங்கள் கைபேசியிலேயே கணக்கு. பதிவு இல்லை, விளம்பரம் இல்லை.</p>
+   <div class="tjapp" aria-label="App">
+    <button type="button" class="tjapp-b" data-app="android"><span class="ic" aria-hidden="true">🤖</span><span><small data-en="Free app for">இலவச app</small><b>Android</b></span>
+     <span class="tjapp-qr" role="tooltip"><img src="{pre}assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan with your phone camera, then tap Install">கைபேசி கேமராவில் scan செய்து Install தொடுங்கள்</em></span></button>
+    <button type="button" class="tjapp-b" data-app="ios"><span class="ic" aria-hidden="true">📱</span><span><small data-en="Free app for">இலவச app</small><b>iPhone</b></span>
+     <span class="tjapp-qr" role="tooltip"><img src="{pre}assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan, open in Safari, Share → Add to Home Screen">Scan செய்து Safari-ல் திறந்து, Share → Add to Home Screen</em></span></button>
+   </div>
    <p class="tjfoot-coffee"><a href="https://buymeacoffee.com/jssuthahar" rel="noopener">☕ <span data-en="Buy me a coffee">ஒரு காபி வாங்கிக் கொடுங்கள்</span></a></p>
   </div>
   <div><h2 data-en="Tools">கருவிகள்</h2><ul>
    <li><a href="{pre}#inru" data-en="How is today?">இன்று எப்படி?</a></li>
    <li><a href="{pre}jathagam/" data-en="Jathagam calculator">ஜாதகம் கணிப்பு</a></li>
    <li><a href="{pre}porutham/" data-en="Marriage matching">திருமணப் பொருத்தம்</a></li>
+   <li><a href="{pre}calendar/" data-en="Tamil calendar">தமிழ் காலண்டர்</a></li>
    <li><a href="{pre}panchangam/" data-en="Today's panchangam">இன்றைய பஞ்சாங்கம்</a></li>
    <li><a href="{pre}rasi-palan/" data-en="Weekly rasi palan">வார ராசி பலன்</a></li>
    <li><a href="{pre}?ask=year" data-en="12-month plan">12 மாத பலன்</a></li>
@@ -105,7 +113,7 @@ def footer(pre: str) -> str:
 
 
 PAGES = [("index.html", ""), ("jathagam/index.html", "../"), ("porutham/index.html", "../"),
-         ("rasi-palan/index.html", "../"), ("privacy/index.html", "../"), ("404.html", ""), ("panchangam/index.html", "../")] + \
+         ("rasi-palan/index.html", "../"), ("privacy/index.html", "../"), ("404.html", ""), ("panchangam/index.html", "../"), ("calendar/index.html", "../")] + \
     [(f"rasi/{s}/index.html", "../../") for s, _ in RASI]
 
 

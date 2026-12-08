@@ -160,6 +160,7 @@ footer a{color:#7a0d1f;font-weight:600}
    <li><a href="jathagam/" data-k="jathagam" data-en="Jathagam">ஜாதகம்</a></li>
    <li><a href="porutham/" data-k="porutham" data-en="Matching">பொருத்தம்</a></li>
    <li><a href="rasi-palan/" data-k="rasi-palan" data-en="Rasi palan">ராசி பலன்</a></li>
+   <li><a href="calendar/" data-k="calendar" data-en="Calendar">காலண்டர்</a></li>
    <li><a href="panchangam/" data-k="panchangam" data-en="Panchangam">பஞ்சாங்கம்</a></li>
    <li><a href="#learn" data-k="articles" data-en="Guides">கட்டுரைகள்</a></li>
   </ul>
@@ -209,7 +210,18 @@ footer a{color:#7a0d1f;font-weight:600}
   <h2 id="rasi-inru-h">இன்றைய ராசி பலன்: 12 ராசிகளுக்கும் <small style="font-size:.6em;color:#6b5a5d">(Today's rasi palan for all 12 signs)</small></h2>
   <p style="margin:0 0 16px">இன்றைய சந்திரன், குரு, சனி நிலைகளை வைத்துக் கணக்கிட்டது. உங்கள் ராசியைத் தொட்டு, நட்சத்திரத்தையும் சேர்த்தால் உங்களுக்கே உரிய இன்றைய, மாத பலன் கிடைக்கும். <a href="rasi-palan/">இந்த வார ராசி பலன் →</a></p>
   <div id="tj-rasi12" aria-live="polite"></div>
-  <p style="margin:16px 0 0"><a class="btn s" href="panchangam/">📅 இன்றைய பஞ்சாங்கம், ராகு காலம், நல்ல நேரம் →</a></p>
+  <p style="margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px"><a class="btn s" href="calendar/">🗓️ தமிழ் காலண்டர் →</a><a class="btn s" href="panchangam/">📅 இன்றைய பஞ்சாங்கம், ராகு காலம், நல்ல நேரம் →</a></p>
+ </div>
+</section>
+
+<section class="band alt tj-appband" id="app" aria-labelledby="app-h">
+ <div class="wrap" style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
+  <div style="max-width:560px"><h2 id="app-h" style="margin:0" data-en="Get the free app">📲 இலவச app பதிவிறக்கம்</h2>
+   <p style="margin:8px 0 0" data-en="Install on Android or iPhone: opens in one tap, works offline, today's forecast every morning. No Play Store login, no ads, under 1 MB.">Android, iPhone இரண்டிலும் நிறுவலாம்: ஒரே தொடுதலில் திறக்கும், இணையம் இல்லாமலும் வேலை செய்யும், தினமும் காலையில் இன்றைய பலன். விளம்பரம் இல்லை, 1 MB-க்கும் குறைவு.</p></div>
+  <div class="tjapp light">
+   <button type="button" class="tjapp-b" data-app="android"><span class="ic" aria-hidden="true">🤖</span><span><small data-en="Free app for">இலவச app</small><b>Android</b></span><span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan with your phone camera, then tap Install">கைபேசி கேமராவில் scan செய்து Install தொடுங்கள்</em></span></button>
+   <button type="button" class="tjapp-b" data-app="ios"><span class="ic" aria-hidden="true">📱</span><span><small data-en="Free app for">இலவச app</small><b>iPhone</b></span><span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan, open in Safari, Share → Add to Home Screen">Scan செய்து Safari-ல் திறந்து, Share → Add to Home Screen</em></span></button>
+  </div>
  </div>
 </section>
 
@@ -278,12 +290,19 @@ footer a{color:#7a0d1f;font-weight:600}
   <div class="tjfoot-brand">
    <a class="brand" href="./"><img src="icons/icon-192.png" alt="" width="44" height="44" loading="lazy"><span>தமிழ் ஜாதகம்<small>Free Tamil Jathagam</small></span></a>
    <p data-en="Free, open-source Tamil horoscope: jathagam, daily and monthly forecast, marriage matching. Calculated on your device with the Swiss Ephemeris method (Lahiri). No sign-up, no ads.">இலவச, திறந்த மூல தமிழ் ஜாதகம்: ஜாதகம், இன்றைய, மாத பலன், திருமணப் பொருத்தம். லஹிரி அயனாம்சத்தில் உங்கள் கைபேசியிலேயே கணக்கு. பதிவு இல்லை, விளம்பரம் இல்லை.</p>
+   <div class="tjapp" aria-label="App">
+    <button type="button" class="tjapp-b" data-app="android"><span class="ic" aria-hidden="true">🤖</span><span><small data-en="Free app for">இலவச app</small><b>Android</b></span>
+     <span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan with your phone camera, then tap Install">கைபேசி கேமராவில் scan செய்து Install தொடுங்கள்</em></span></button>
+    <button type="button" class="tjapp-b" data-app="ios"><span class="ic" aria-hidden="true">📱</span><span><small data-en="Free app for">இலவச app</small><b>iPhone</b></span>
+     <span class="tjapp-qr" role="tooltip"><img src="assets/qr-app.svg" alt="QR code" width="140" height="140" loading="lazy"><em data-en="Scan, open in Safari, Share → Add to Home Screen">Scan செய்து Safari-ல் திறந்து, Share → Add to Home Screen</em></span></button>
+   </div>
    <p class="tjfoot-coffee"><a href="https://buymeacoffee.com/jssuthahar" rel="noopener">☕ <span data-en="Buy me a coffee">ஒரு காபி வாங்கிக் கொடுங்கள்</span></a></p>
   </div>
   <div><h2 data-en="Tools">கருவிகள்</h2><ul>
    <li><a href="#inru" data-en="How is today?">இன்று எப்படி?</a></li>
    <li><a href="jathagam/" data-en="Jathagam calculator">ஜாதகம் கணிப்பு</a></li>
    <li><a href="porutham/" data-en="Marriage matching">திருமணப் பொருத்தம்</a></li>
+   <li><a href="calendar/" data-en="Tamil calendar">தமிழ் காலண்டர்</a></li>
    <li><a href="panchangam/" data-en="Today's panchangam">இன்றைய பஞ்சாங்கம்</a></li>
    <li><a href="rasi-palan/" data-en="Weekly rasi palan">வார ராசி பலன்</a></li>
    <li><a href="?ask=year" data-en="12-month plan">12 மாத பலன்</a></li>

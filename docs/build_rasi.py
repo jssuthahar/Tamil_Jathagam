@@ -245,7 +245,7 @@ def panchangam_page() -> str:
     url = SITE + "panchangam/"
     faq = [("இன்று ராகு காலம் எப்போது?", "ராகு காலம் கிழமையைப் பொறுத்து சூரிய உதயம் முதல் அஸ்தமனம் வரையிலான பகல் நேரத்தின் 8 பாகங்களில் ஒன்று. இந்தப் பக்கம் உங்கள் ஊரின் சூரிய உதயத்தைக் கொண்டு சரியான நேரத்தைக் காட்டுகிறது."),
            ("இன்று சந்திராஷ்டமம் எந்த ராசிக்கு?", "சந்திரன் இருக்கும் ராசிக்கு 8ம் ராசியாக உள்ள ராசிக்கு சந்திராஷ்டமம். இந்தப் பக்கம் இன்றைய ராசியையும் அதன் நட்சத்திரங்களையும் நேரத்துடன் காட்டுகிறது."),
-           ("நல்ல நேரம் எப்போது?", "அபிஜித் முகூர்த்தம் (மதிய நேரத்தைச் சுற்றிய சுமார் 48 நிமிடம்) பொதுவாக நல்ல நேரமாகக் கருதப்படுகிறது; புதன்கிழமை தவிர்க்கப்படுகிறது. ராகு காலம், எமகண்டம் தவிர்த்துத் தொடங்கலாம்."),
+           ("இன்று நல்ல நேரம் எப்போது?", "கௌரி பஞ்சாங்கத்தில் அமிர்தம், உத்தி, லாபம், தனம், சுகம் ஆகிய பகுதிகள் நல்ல நேரம்; ராகு காலம், எமகண்டம் வரும் பகுதிகளை நீக்கி இந்தப் பக்கம் பகல், இரவு நல்ல நேரங்களைக் காட்டுகிறது. அபிஜித் முகூர்த்தமும் (மதியம் சுமார் 48 நிமிடம்) நல்லது; புதன்கிழமை தவிர்க்கப்படுகிறது."),
            ("இந்தப் பஞ்சாங்கம் எப்படி கணக்கிடப்படுகிறது?", "சூரியன், சந்திரன் நிலைகளை astronomy-engine மூலம் கணக்கிட்டு, லஹிரி அயனாம்சத்தில் திதி, நட்சத்திரம், யோகம், கரணம் காணப்படுகின்றன. எல்லாம் உங்கள் உலாவியிலேயே.")]
     faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "தமிழ் ஜாதகம்", "item": SITE},
@@ -317,6 +317,79 @@ def panchangam_page() -> str:
 """
 
 
+def calendar_page() -> str:
+    url = SITE + "calendar/"
+    faq = [("இன்றைய தமிழ் தேதி என்ன?", "இந்தக் காலண்டரில் இன்றைய நாள் வட்டமிட்டுக் காட்டப்படும். ஒவ்வொரு கட்டத்திலும் ஆங்கிலத் தேதியுடன் தமிழ் மாதமும் தேதியும், திதி, நட்சத்திரம் உள்ளன. சூரியன் ராசி மாறும் நேரத்தைக் கணக்கிட்டு தமிழ் மாதம் தொடங்குகிறது."),
+           ("அமாவாசை, பௌர்ணமி, ஏகாதசி, பிரதோஷம் எப்போது?", "ஒவ்வொரு மாதத்தின் விசேஷ நாட்கள் (அமாவாசை, பௌர்ணமி, ஏகாதசி, பிரதோஷம், சஷ்டி, சங்கடஹர சதுர்த்தி, கிருத்திகை, மாத சிவராத்திரி, தமிழ் மாதப் பிறப்பு) காலண்டருக்குக் கீழே பட்டியலாக உள்ளன. சூரிய உதய நேரத் திதியை வைத்து குறிக்கப்படுகிறது; பிரதோஷம் மாலை நேரத் திதியை வைத்து."),
+           ("இன்று நல்ல நேரம் எப்போது?", "எந்த நாளைத் தொட்டாலும் அந்த நாளின் நல்ல நேரம் (கௌரி பஞ்சாங்கம்), ராகு காலம், எமகண்டம், குளிகை, சந்திராஷ்டமம் காட்டப்படும். எல்லாம் உங்கள் ஊரின் சூரிய உதயத்தைப் பொறுத்து."),
+           ("இந்தக் காலண்டர் இலவசமா?", "ஆம், முழுவதும் இலவசம். பதிவு தேவையில்லை. கணக்கீடுகள் உங்கள் உலாவியிலேயே நடக்கின்றன; இணையம் இல்லாமலும் app ஆக நிறுவிப் பயன்படுத்தலாம்.")]
+    faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "தமிழ் ஜாதகம்", "item": SITE},
+                                                             {"@type": "ListItem", "position": 2, "name": "தமிழ் காலண்டர்", "item": url}]}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "தமிழ் காலண்டர் (Tamil Calendar) 2026, 2027", "url": url, "inLanguage": ["ta", "en"]}, faq_ld, crumbs]}, ensure_ascii=False)
+    faq_html = "".join(f"<details{' open' if i == 0 else ''}><summary>{e(q)}</summary><p>{e(a)}</p></details>" for i, (q, a) in enumerate(faq))
+    return f"""<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>தமிழ் காலண்டர் 2026, 2027: இன்றைய தமிழ் தேதி, நல்ல நேரம் | Tamil Calendar Online</title>
+<meta name="description" content="இலவச ஆன்லைன் தமிழ் காலண்டர்: ஒவ்வொரு நாளின் தமிழ் தேதி, திதி, நட்சத்திரம், நல்ல நேரம், ராகு காலம், அமாவாசை, பௌர்ணமி, ஏகாதசி, பிரதோஷம், கிருத்திகை, சஷ்டி நாட்கள். Free Tamil daily calendar with nalla neram.">
+<meta name="keywords" content="தமிழ் காலண்டர், tamil calendar, tamil calendar 2026, tamil calendar 2027, tamil daily calendar, இன்றைய தமிழ் தேதி, today tamil date, நல்ல நேரம், nalla neram today, அமாவாசை, பௌர்ணமி, ஏகாதசி, பிரதோஷம், கௌரி பஞ்சாங்கம்">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="தமிழ் காலண்டர்: இன்றைய தமிழ் தேதி, நல்ல நேரம்">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}assets/og.png">
+<meta property="og:locale" content="ta_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{ld}</script>
+<style>
+.pc-ctl{{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:16px}}.pc-ctl label{{display:grid;gap:4px;font-weight:600;font-size:14px}}
+.pc-ctl select{{min-height:46px;padding:0 12px;border:1.5px solid #e4c98a;border-radius:12px;background:#fff;color:#1d1013;font:inherit}}
+.rp-box{{background:#fffdf5;color:#1d1013;border:2px solid #a3122a;border-radius:14px;padding:16px 18px;box-shadow:6px 6px 0 #f4b400}}
+.rp-box .tjc-hero{{margin:-16px -18px 12px;border-radius:12px 12px 0 0}}
+.cal-wrap{{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}}
+@media(max-width:900px){{.cal-wrap{{grid-template-columns:minmax(0,1fr)}}}}
+.rp-others{{display:flex;flex-wrap:wrap;gap:8px}}.rp-others a{{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #e4c98a;background:#fff;color:#7a0d1f;font-weight:600;text-decoration:none}}
+</style>
+</head>
+<body data-title-en="Tamil Calendar Online | Today's Tamil date, Nalla Neram">
+<header class="band top">
+ <div class="wrap">
+  <p class="crumb"><a href="../" data-en="Tamil Jathagam">தமிழ் ஜாதகம்</a> › <span data-en="Tamil calendar">தமிழ் காலண்டர்</span></p>
+  <h1 data-en="Tamil calendar">தமிழ் காலண்டர்</h1>
+  <p style="margin:8px 0 0" data-en="Every day's Tamil date, tithi, star and special days. Tap any day for its good time, Rahu kalam and full panchangam.">ஒவ்வொரு நாளின் தமிழ் தேதி, திதி, நட்சத்திரம், விசேஷ நாட்கள். எந்த நாளைத் தொட்டாலும் அந்த நாளின் நல்ல நேரம், ராகு காலம், முழு பஞ்சாங்கம்.</p>
+ </div>
+</header>
+<main>
+<section class="band alt">
+ <div class="wrap" id="cal-root">
+  <div class="pc-ctl"><label><span data-en="Town">ஊர்</span><select id="cal-place"></select></label></div>
+  <div class="cal-wrap">
+   <div><div class="rp-box tj-cal" id="cal-grid" aria-live="polite"><p>கணக்கிடுகிறது… (calculating)</p></div><div id="cal-fest"></div></div>
+   <div><div class="rp-box" id="cal-day" aria-live="polite"></div></div>
+  </div>
+ </div>
+</section>
+<section class="band" id="faq">
+ <div class="wrap" style="max-width:860px">
+  <h2>அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>{faq_html}
+  <h2 style="margin-top:28px">மேலும்</h2><nav class="rp-others"><a href="../panchangam/">🕉️ இன்றைய பஞ்சாங்கம்</a><a href="../rasi-palan/">♈ ராசி பலன்</a><a href="../jathagam/">🪐 ஜாதகம் கணிக்க</a></nav>
+ </div>
+</section>
+</main>
+<script src="../assets/astronomy.browser.min.js"></script>
+<script src="../assets/jathagam.js"></script>
+<script src="../assets/predict.js"></script>
+<script src="../assets/forecast.js"></script>
+</body>
+</html>
+"""
+
+
 if __name__ == "__main__":
     for r in range(12):
         d = DOCS / "rasi" / SLUG[r]
@@ -326,6 +399,9 @@ if __name__ == "__main__":
     (DOCS / "panchangam").mkdir(exist_ok=True)
     (DOCS / "panchangam" / "index.html").write_text(panchangam_page(), encoding="utf-8")
     print("wrote panchangam")
+    (DOCS / "calendar").mkdir(exist_ok=True)
+    (DOCS / "calendar" / "index.html").write_text(calendar_page(), encoding="utf-8")
+    print("wrote calendar")
     import site_chrome
     for f, pre in site_chrome.PAGES:
         if (DOCS / f).exists():

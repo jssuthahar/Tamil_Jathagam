@@ -81,3 +81,18 @@ Open every full answer with a short overview: lagna, rasi, star; the running das
 tone; the next good period; today's rating. `scripts/chart_image.py` draws a shareable card
 (rasi and navamsa kattams with the name and key facts) as PNG or SVG; `report.py --image` puts
 it on the page.
+
+## நல்ல நேரம் (Gowri panchangam)
+Divide sunrise→sunset and sunset→next sunrise into 8 parts each. Names by weekday (Tamil Gowri table):
+
+| கிழமை | பகல் | இரவு |
+|---|---|---|
+| ஞாயிறு | உத்தி, அமிர்தம், ரோகம், லாபம், தனம், சுகம், சோரம், விஷம் | தனம், சுகம், சோரம், விஷம், உத்தி, அமிர்தம், ரோகம், லாபம் |
+| திங்கள் | அமிர்தம், விஷம், ரோகம், லாபம், தனம், சுகம், சோரம், உத்தி | சுகம், சோரம், உத்தி, அமிர்தம், விஷம், ரோகம், லாபம், தனம் |
+| செவ்வாய் | ரோகம், லாபம், தனம், சுகம், சோரம், உத்தி, விஷம், அமிர்தம் | சோரம், உத்தி, விஷம், அமிர்தம், ரோகம், லாபம், தனம், சுகம் |
+| புதன் | லாபம், தனம், சுகம், சோரம், விஷம், உத்தி, அமிர்தம், ரோகம் | உத்தி, அமிர்தம், ரோகம், லாபம், தனம், சுகம், சோரம், விஷம் |
+| வியாழன் | தனம், சுகம், சோரம், உத்தி, அமிர்தம், விஷம், ரோகம், லாபம் | அமிர்தம், விஷம், ரோகம், லாபம், தனம், சுகம், சோரம், உத்தி |
+| வெள்ளி | சுகம், சோரம், உத்தி, விஷம், அமிர்தம், ரோகம், லாபம், தனம் | ரோகம், லாபம், தனம், சுகம், சோரம், உத்தி, விஷம், அமிர்தம் |
+| சனி | சோரம், உத்தி, விஷம், அமிர்தம், ரோகம், லாபம், தனம், சுகம் | லாபம், தனம், சுகம், சோரம், உத்தி, விஷம், அமிர்தம், ரோகம் |
+
+நல்ல நேரம் = அமிர்தம், உத்தி, லாபம், தனம், சுகம்; leave out the parts that are Rahu kalam or Yamagandam. `forecast.py today` returns `nalla_neram` and `gowri`.
