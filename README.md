@@ -79,6 +79,7 @@ skills/tamil-jathagam/
   assets/report.css      report styling
   examples/              readings.sample.json
 dist/                    tamil-jathagam-skill.zip (for claude.ai upload)
+claude-directory/        instructions-only edition submitted to the Claude plugin directory
 docs/                    website (GitHub Pages): SEO meta, JSON-LD, sitemap, llms.txt
 llms.txt                 summary for AI answer engines
 LICENSE                  MIT
