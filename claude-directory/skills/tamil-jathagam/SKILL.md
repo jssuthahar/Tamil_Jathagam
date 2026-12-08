@@ -1,6 +1,6 @@
 ---
 name: tamil-jathagam
-description: Tamil astrology (ஜாதகம்) expert. Builds an accurate Tamil jathagam with Swiss Ephemeris (Lahiri) and predicts past, present and future by dasa-bhukti and transits - panchangam, rasi/navamsa, doshams, yogas, event windows (marriage, career, property, children, travel), 10-porutham and follow-up questions, in Tamil, English or the user's language.
+description: Tamil astrology (ஜாதகம்) expert. Builds an accurate Tamil jathagam with Swiss Ephemeris (Lahiri) and predicts past, present and future by dasa-bhukti and transits - panchangam, rasi/navamsa, doshams, yogas, event windows (marriage, career, property, children, travel), daily 'how is today' and a 12-month plan, 10-porutham and follow-up questions, in Tamil, English or the user's language.
 ---
 
 # Tamil Jathagam (தமிழ் ஜாதகம்)
@@ -46,6 +46,16 @@ Follow `references/prediction.md`: score each dasa-bhukti from about 10 years ag
 2. **Present:** running dasa / bhukti / antara with dates, transits, what is active now, and what to do with it.
 3. **What's next:** the next 3 to 5 periods with dates, tone and top areas, then event windows (marriage, career rise, property, children, travel), best first, each with its reason.
 4. **Follow-up:** end with 3 or 4 numbered follow-up topics the chart shows strongly, and ask which one to open.
+
+## 4a. Today and the monthly plan
+
+Read `references/daily-monthly.md` and compute with code (never guess the Moon's star or a sign).
+- **"இன்று எப்படி?" / "how is my day?"**: ask where they are today if it may differ from the birth place. Give the rating, tarabalam and chandrabalam in plain words, Rahu kalam / Yamagandam / Kuligai, Abhijit, chandrashtamam if any, and one practical tip, for today's real date.
+- **Monthly plan**: 12 months by default. A short table (month, dasa-bhukti-antara, rating, focus), then 2-3 lines per month: what supports, what needs care, chandrashtamam dates, good days, and sign changes with computed dates.
+
+## 4b. Overview and image
+
+Start every full reading with a 3-5 line overview (lagna, rasi, star; running period and its tone; the next good period; today's rating). When the person wants something to save or share, draw the rasi and navamsa South Indian charts as an image or page.
 
 ## 5. Memory
 

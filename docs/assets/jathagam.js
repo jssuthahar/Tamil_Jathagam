@@ -269,5 +269,5 @@
     return { girl: { nak: gNak, pada: gPada, sign: gs }, boy: { nak: bNak, pada: bPada, sign: bs }, sameStar: gNak === bNak, rows, score, outOf: 10, rajjuVedhaiOk: must, verdict };
   }
 
-  return { compute, porutham, starSign, sidereal, lagna, RASI_TA, RASI_EN, NAK_TA, NAK_EN, PTA, LORD };
+  return { compute, porutham, starSign, sidereal, lagna, sunEvent, panchangam, RASI_TA, RASI_EN, NAK_TA, NAK_EN, PTA, LORD, DL, DY, WEEK };
 });

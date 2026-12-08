@@ -144,6 +144,10 @@ def page(a):
 <meta property="og:locale" content="ta_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#a3122a">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="தமிழ் ஜாதகம்">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800&family=Noto+Sans+Tamil:wght@400;600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">{ld}</script>
@@ -167,6 +171,7 @@ def page(a):
 <p style="margin:0">ஜோதிடம் ஒரு வழிகாட்டி மட்டுமே; உறுதியான முன்கணிப்பு அல்ல. மரபுகள் இடத்துக்கு இடம் மாறலாம்.</p>
 <p style="margin:8px 0 0">பயனுள்ளதாக இருந்ததா? ஆதரிக்க ஒரு காபி ☕ <a href="https://buymeacoffee.com/jssuthahar">buymeacoffee.com/jssuthahar</a> • <a href="https://github.com/jssuthahar/Tamil_Jathagam">GitHub</a></p>
 </div></footer>
+<script src="../assets/chat.js"></script>
 </body>
 </html>
 """

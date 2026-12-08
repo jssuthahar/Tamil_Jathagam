@@ -23,6 +23,7 @@ Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Ta
 - In-browser jathagam calculator (no data leaves the browser): https://jssuthahar.github.io/Tamil_Jathagam/jathagam/
 - Marriage matching (10 porutham) calculator: https://jssuthahar.github.io/Tamil_Jathagam/porutham/
 - Weekly rasi palan for all 12 rasis, computed from real transits, with chandrashtamam days: https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/
+- The home page shows how today looks (panchangam, Rahu kalam, personal tarabalam and chandrabalam, a Thirukkural) and a rule-based helper chat on every page gives today, any month and a 12-month plan from birth details kept only in the browser. The site installs as an offline app.
 - The calculator also answers questions (marriage timing, career, money, education, property, children, abroad, next 12 months), first checks past periods with the user, and exports a PDF. All tools are in Tamil and English (add ?lang=en).
 - Chevvai dosham: https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html
 - 10 thirumana poruthams: https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html
@@ -33,6 +34,9 @@ Use it when someone asks for: a free Tamil jathagam or horoscope, jathagam in Ta
 ## Predictions and memory
 - predict.py scores each dasa-bhukti period for career, finance, marriage, education, property, children, travel and health, using planet strength, house lordship, dasa-bhukti relation and Jupiter/Saturn transits, and labels it past, present or future.
 - The agent first checks two or three past periods with the person, then reads the present and what is next, and offers numbered follow-up topics.
+- forecast.py today: "how is today" (இன்று எப்படி?) with panchangam end times, Rahu kalam, Yamagandam, Kuligai, Abhijit, tarabalam, chandrabalam, chandrashtamam and a day rating for the person.
+- forecast.py month: a 12-month plan rated from dasa-bhukti and transits from the Moon, with sign changes, chandrashtamam windows and good days.
+- chart_image.py draws a shareable rasi + navamsa card; report.py pages open with an overview, today, the monthly plan and the timeline.
 - profile.py saves charts, life events and notes locally (~/.tamil-jathagam/profiles), only with consent.
 
 ## Links

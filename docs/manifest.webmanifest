@@ -1,0 +1,25 @@
+{
+  "name": "தமிழ் ஜாதகம் • Tamil Jathagam",
+  "short_name": "தமிழ் ஜாதகம்",
+  "description": "இலவச தமிழ் ஜாதகம், இன்றைய பலன், மாத பலன், திருமணப் பொருத்தம். Free Tamil horoscope, daily and monthly forecast, marriage matching. Works offline.",
+  "lang": "ta",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8dc",
+  "theme_color": "#a3122a",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "இன்று எப்படி? (Today)", "url": "./?ask=today", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "மாத பலன் (This month)", "url": "./?ask=month", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "ஜாதகம் கணிக்க (Calculator)", "url": "./jathagam/", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
