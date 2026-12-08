@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://jssuthahar.github.io/Tamil_Jathagam/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/jathagam/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/porutham/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/chevvai-dosham.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/thirumana-porutham.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/27-nakshatrangal.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/ezharai-sani.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
+  <url><loc>https://jssuthahar.github.io/Tamil_Jathagam/articles/dasa-bhukti.html</loc><lastmod>2026-12-08</lastmod><priority>0.8</priority></url>
 </urlset>

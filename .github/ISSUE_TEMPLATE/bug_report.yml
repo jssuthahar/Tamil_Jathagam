@@ -1,0 +1,24 @@
+name: Wrong result or bug (தவறான கணக்கு / பிழை)
+description: A planet position, panchangam, dasa or porutham looks wrong, or a script fails.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not post your own full birth details publicly. Use a sample or a public figure's chart if you can."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? (என்ன நடந்தது?)
+      description: The command or question, what you got, and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference (ஒப்பீடு)
+      description: Which almanac or software gives the value you expected (e.g. a Thirukanitha panchangam), with the value.
+  - type: input
+    id: version
+    attributes:
+      label: Version and where you ran it
+      placeholder: "1.1.0, Claude Code / Claude.ai / Copilot / Python / website"

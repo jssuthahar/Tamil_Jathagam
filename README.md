@@ -1,10 +1,12 @@
 # தமிழ் ஜாதகம் • Tamil Jathagam
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-a3122a)](https://buymeacoffee.com/jssuthahar)
+[![tests](https://github.com/jssuthahar/Tamil_Jathagam/actions/workflows/tests.yml/badge.svg)](https://github.com/jssuthahar/Tamil_Jathagam/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-a3122a)](https://buymeacoffee.com/jssuthahar)
 
 **Free Tamil jathagam (ஜாதகம்) generator, Tamil horoscope calculator and thirumana porutham (marriage matching) tool**, packaged as an open Claude **skill** and **agent**. Website: **[jssuthahar.github.io/Tamil_Jathagam](https://jssuthahar.github.io/Tamil_Jathagam/)**
 
 A free, open Claude skill and agent for Tamil astrology (ஜாதகம்). It computes accurate charts with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) instead of guessing, and answers in Tamil.
+
+**Try it free in your browser:** [jssuthahar.github.io/Tamil_Jathagam/jathagam/](https://jssuthahar.github.io/Tamil_Jathagam/jathagam/) (no sign-up, nothing leaves your browser). Also free: [marriage matching](https://jssuthahar.github.io/Tamil_Jathagam/porutham/) and [weekly rasi palan](https://jssuthahar.github.io/Tamil_Jathagam/rasi-palan/). Tamil and English; the Claude agent answers in any language.
 
 இலவச தமிழ் ஜாதக skill மற்றும் agent. கிரக நிலைகளை ஊகிக்காமல் Swiss Ephemeris மூலம் லஹிரி அயனாம்சத்தில் துல்லியமாகக் கணக்கிட்டு, தமிழில் பலன் சொல்லும்.
 
@@ -20,6 +22,8 @@ A free, open Claude skill and agent for Tamil astrology (ஜாதகம்). It
 - **கோசாரம்**: sade sati / ashtama sani phase and guru balam for any date
 - **திருமணப் பொருத்தம்**: all 10 poruthams with the total, rajju/vedhai check and dosha samyam
 - **Life questions**: marriage timing, spouse direction and profession, family, parents, career, education (method in `references/interpretation.md`)
+- **கடந்த, நிகழ், எதிர்காலம் (predictions)**: every dasa-bhukti period scored for career, finance, marriage, education, property, children, travel and health from planet strength, house lordship and Jupiter/Saturn transits; the agent checks a few past periods with you first, then tells you the present and what is next, and offers follow-up topics
+- **நினைவு (memory)**: with your consent, saves family charts, life events and notes so the next reading continues where you left off
 - **Report**: a Tamil HTML jathagam (turmeric and kumkum booklet style) and an A4 PDF
 
 ## Install / நிறுவுதல்
@@ -60,6 +64,9 @@ python jathagam.py --date 1990-11-02 --time 21:10 --lat 13.08 --lon 80.27 --form
 python report.py chart.json --readings ../examples/readings.sample.json --out jathagam.html --pdf jathagam.pdf
 python porutham.py --girl "2000-04-12 07:15 Madurai" --boy "1996-09-30 18:40 Chennai"
 python porutham.py --girl-star Rohini:2 --boy-star Hasta:1
+python predict.py --date 14/03/1998 --time 6:45AM --place Madurai --from 2024 --to 2030
+python profile.py save --name "Kumar" --chart chart.json --relation self   # only with consent
+python profile.py event "Kumar" --date 2023-06-01 --text "new job in Chennai"
 ```
 `python jathagam.py --list-places` shows the built-in towns; anywhere else, pass `--lat`, `--lon` and `--tz`.
 
@@ -74,20 +81,21 @@ For the PDF, Chrome or Chromium must be installed, along with a Tamil font such 
 agents/                  tamil-jathagam-astrologer.md
 skills/tamil-jathagam/
   SKILL.md               the skill instructions
-  scripts/               jathagam_core.py, jathagam.py, porutham.py, report.py
-  references/            interpretation.md, porutham.md, remedies.md
+  scripts/               jathagam_core.py, jathagam.py, porutham.py, report.py, predict.py, profile.py
+  references/            interpretation.md, prediction.md, porutham.md, remedies.md
   assets/report.css      report styling
   examples/              readings.sample.json
 dist/                    tamil-jathagam-skill.zip (for claude.ai upload)
 claude-directory/        instructions-only edition submitted to the Claude plugin directory
-docs/                    website (GitHub Pages): SEO meta, JSON-LD, sitemap, llms.txt
+docs/                    website (GitHub Pages): calculator (jathagam/), Tamil guides (articles/), SEO, llms.txt
+tests/                   pytest suite (run in GitHub Actions)
 llms.txt                 summary for AI answer engines
 LICENSE                  MIT
 ```
 
 ## Privacy / தனியுரிமை
 
-Birth details are used only to compute the chart on your own machine (or in your Claude/Copilot session). The scripts make no network calls and store nothing. The agent may look up a town's latitude and longitude with web search, which sends only the place name. Generated reports carry `noindex` so they are not listed by search engines.
+Birth details are used only to compute the chart on your own machine (or in your Claude/Copilot session). The scripts make no network calls. `profile.py` saves a chart only when you ask, in `~/.tamil-jathagam/profiles` on your own machine (file mode 600), and `profile.py delete` removes it. The website calculator runs entirely in your browser. The agent may look up a town's latitude and longitude with web search, which sends only the place name. Generated reports carry `noindex` so they are not listed by search engines.
 
 ## Method
 

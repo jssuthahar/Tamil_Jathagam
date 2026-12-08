@@ -19,7 +19,12 @@
 <meta property="og:url" content="https://jssuthahar.github.io/Tamil_Jathagam/">
 <meta property="og:locale" content="ta_IN">
 <meta property="og:locale:alternate" content="en_IN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://jssuthahar.github.io/Tamil_Jathagam/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="இலவச தமிழ் ஜாதகம் • Free Tamil Jathagam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jssuthahar.github.io/Tamil_Jathagam/assets/og.png">
 <meta name="twitter:title" content="Free Tamil Jathagam • இலவச தமிழ் ஜாதகம்">
 <meta name="twitter:description" content="Accurate Tamil horoscope, dasa, dosham and porutham in Tamil. Open-source Claude skill and agent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +38,7 @@
    "@id": "https://jssuthahar.github.io/Tamil_Jathagam/#app",
    "name": "Tamil Jathagam (தமிழ் ஜாதகம்)",
    "alternateName": ["Free Tamil Jathagam", "Tamil Horoscope Calculator", "Thirumana Porutham Calculator"],
+   "image": "https://jssuthahar.github.io/Tamil_Jathagam/assets/og.png",
    "description": "Free, open-source Tamil jathagam (horoscope) generator and thirumana porutham calculator, packaged as a Claude skill and agent. Computes panchangam, South Indian rasi and navamsa charts, Vimshottari dasa-bhukti, doshams, yogas and transits with the Swiss Ephemeris (Lahiri ayanamsa) and explains them in Tamil.",
    "applicationCategory": "LifestyleApplication",
    "operatingSystem": "Windows, macOS, Linux (Claude Code, Claude.ai, Python 3)",
@@ -44,7 +50,7 @@
    "downloadUrl": "https://github.com/jssuthahar/Tamil_Jathagam",
    "codeRepository": "https://github.com/jssuthahar/Tamil_Jathagam",
    "author": {"@type": "Person", "name": "jssuthahar", "url": "https://github.com/jssuthahar"},
-   "featureList": ["Panchangam at birth", "Rasi and navamsa South Indian charts", "Vimshottari dasa, bhukti and antara", "Chevvai dosham with exceptions", "Rahu-Ketu and kala sarpa dosham", "Yogas", "Sade sati and guru balam transits", "10-porutham marriage matching", "Tamil HTML and PDF report"]
+   "featureList": ["Panchangam at birth", "Rasi and navamsa South Indian charts", "Vimshottari dasa, bhukti and antara", "Chevvai dosham with exceptions", "Rahu-Ketu and kala sarpa dosham", "Yogas", "Sade sati and guru balam transits", "10-porutham marriage matching", "Tamil HTML and PDF report", "Free in-browser jathagam calculator with questions and answers and PDF export", "Free in-browser 10-porutham marriage matching", "Weekly rasi palan for 12 rasis from real transits, with chandrashtamam", "Tamil and English website; the agent answers in any language", "Past, present and future predictions by dasa-bhukti and transits", "Follow-up questions and consent-based memory of saved charts"]
   },
   {
    "@type": "FAQPage",
@@ -133,7 +139,8 @@ footer a{color:#7a0d1f;font-weight:600}
    <h1>இலவச தமிழ் ஜாதகம்<br>Free Tamil Jathagam</h1>
    <p class="lede">பிறந்த தேதி, நேரம், ஊர் மட்டும் போதும். ராசி கட்டம், நவாம்சம், பஞ்சாங்கம், தசா புக்தி, தோஷம், 10 பொருத்தம் அனைத்தும் Swiss Ephemeris கணக்கீட்டில், தமிழில் பலனுடன். An open-source Claude skill and agent.</p>
    <div class="btns">
-    <a class="btn p" href="https://github.com/jssuthahar/Tamil_Jathagam">GitHub-ல் பெறுக</a>
+    <a class="btn p" href="jathagam/">இலவச ஜாதகம் கணிக்க</a>
+    <a class="btn s" href="https://github.com/jssuthahar/Tamil_Jathagam">GitHub-ல் பெறுக</a>
     <a class="btn s" href="https://github.com/jssuthahar/Tamil_Jathagam/raw/main/dist/tamil-jathagam-skill.zip">Skill zip பதிவிறக்கம்</a>
    </div>
 <pre><code>/plugin marketplace add jssuthahar/Tamil_Jathagam
@@ -156,12 +163,31 @@ footer a{color:#7a0d1f;font-weight:600}
    <div class="card"><h3>விம்சோத்தரி தசா புக்தி</h3><p>பிறப்பு தசை இருப்பு, ஒவ்வொரு தசை, புக்தி, அந்தரம்; இப்போது நடக்கும் காலம் தேதியுடன்.</p></div>
    <div class="card"><h3>தோஷம், யோகம்</h3><p>செவ்வாய் தோஷம் (விதிவிலக்குகளுடன்), ராகு-கேது, கால சர்ப்பம், புனர்பூ; கஜகேசரி, ராஜ, தன யோகங்கள்.</p></div>
    <div class="card"><h3>திருமணப் பொருத்தம்</h3><p>10 பொருத்தமும் மதிப்பெண்ணுடன், ரஜ்ஜு-வேதை சோதனை, தோஷ சாம்யம்.</p></div>
+   <div class="card"><h3>கடந்த, நிகழ், எதிர்கால பலன்</h3><p>தசா புக்தி, குரு-சனி கோசாரம் கொண்டு ஒவ்வொரு காலத்திற்கும் தொழில், பணம், திருமணம், கல்வி, வீடு மதிப்பீடு; கடந்த நிகழ்வுகளைக் கேட்டு சரிபார்த்து அடுத்து என்ன என்று சொல்லும்.</p></div>
+   <div class="card"><h3>நினைவில் வைக்கும்</h3><p>உங்கள் அனுமதியுடன் குடும்ப ஜாதகங்களையும் நடந்த நிகழ்வுகளையும் சேமித்து, அடுத்த முறை தொடர்ந்து பேசும்.</p></div>
    <div class="card"><h3>கேள்வி-பதில், அறிக்கை</h3><p>திருமண காலம், துணை, தொழில், குடும்பம் பற்றிய பலன்கள்; பகிரக்கூடிய HTML, PDF ஜாதகம்.</p></div>
   </div>
  </div>
 </section>
 
-<section class="band alt" id="how">
+<section class="band alt" id="learn">
+ <div class="wrap">
+  <h2>இலவசமாகக் கணிக்க, படிக்க (Calculator &amp; guides)</h2>
+  <p>Claude இல்லாமலே இந்தத் தளத்திலேயே ஜாதகம் கணிக்கலாம்; கணக்கீடு உங்கள் browser-லேயே நடக்கும், எந்தத் தரவும் அனுப்பப்படாது.</p>
+  <div class="grid">
+   <div class="card"><h3><a href="jathagam/">இலவச ஜாதக கணிப்பான், கேள்வி-பதில் (Calculator &amp; Q&amp;A)</a></h3></div>
+   <div class="card"><h3><a href="porutham/">திருமணப் பொருத்தம் (Marriage matching)</a></h3></div>
+   <div class="card"><h3><a href="rasi-palan/">இந்த வார ராசி பலன் (Weekly rasi palan)</a></h3></div>
+   <div class="card"><h3><a href="articles/chevvai-dosham.html">செவ்வாய் தோஷம் என்றால் என்ன?</a></h3></div>
+   <div class="card"><h3><a href="articles/thirumana-porutham.html">10 திருமணப் பொருத்தங்கள்</a></h3></div>
+   <div class="card"><h3><a href="articles/27-nakshatrangal.html">27 நட்சத்திரங்கள்</a></h3></div>
+   <div class="card"><h3><a href="articles/ezharai-sani.html">ஏழரைச் சனி</a></h3></div>
+   <div class="card"><h3><a href="articles/dasa-bhukti.html">தசா புக்தி என்றால் என்ன?</a></h3></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
  <div class="wrap">
   <h2>எப்படி பயன்படுத்துவது (How to use)</h2>
   <ol class="steps">

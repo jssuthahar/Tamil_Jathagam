@@ -4,3 +4,4 @@ __pycache__/
 chart.json
 *-jathagam.html
 *-jathagam.pdf
+.pytest_cache/
